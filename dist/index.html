@@ -50,7 +50,10 @@ p {
 }
 .tela {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   margin: 0 auto;
   max-width: 520px;
   display: flex;
@@ -59,13 +62,19 @@ p {
 }
 .pano {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--cenario) center 62%/cover;
 }
 .pano::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--veu);
   transition: opacity .4s;
 }
@@ -468,7 +477,7 @@ dialog .botao {
     let ctx = null;
     const acordar = () => {
       try {
-        ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+        ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
         ctx.resume();
       } catch {
         ctx = null;
@@ -527,6 +536,7 @@ dialog .botao {
     };
     const capitulo = (i) => cfg.capitulos.find((c) => i >= c.de && i <= c.ate);
     function abrir(chave) {
+      var _a2, _b;
       const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
       const nivel = diario ? doDia() : NIVEIS2[i];
       const salvo = dados.partidas[chave];
@@ -541,8 +551,8 @@ dialog .botao {
         dica: null,
         anotar: false,
         passado: [],
-        v: salvo?.v?.length === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
-        notas: salvo?.notas?.length === n2 ? [...salvo.notas] : Array(n2).fill(0)
+        v: ((_a2 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a2.length) === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
+        notas: ((_b = salvo == null ? void 0 : salvo.notas) == null ? void 0 : _b.length) === n2 ? [...salvo.notas] : Array(n2).fill(0)
       };
       if (!diario) dados.ultimo = i;
       gravar();
@@ -650,7 +660,7 @@ dialog .botao {
       p.sel = d[0];
       atualizar();
       const nomes = d[1].map((k) => cfg.pistaTexto(p.nivel.pistas[k]));
-      avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
+      avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
       som.tocar("dica");
     }
     function montarCasas() {
@@ -776,9 +786,10 @@ dialog .botao {
     }
     function pintarNiveis() {
       $("lista").innerHTML = cfg.capitulos.map((c) => {
+        var _a2;
         let feitos = 0, bolas = "";
         for (let i = c.de; i <= c.ate; i++) {
-          const ok = dados.feitos["n" + i], meio = !ok && dados.partidas["n" + i]?.v.some((x) => x !== VAZIO);
+          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x) => x !== VAZIO));
           feitos += ok ? 1 : 0;
           bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
         }
@@ -860,19 +871,28 @@ dialog .botao {
       avisar("Tabuleiro limpo. Desfazer traz tudo de volta.");
     };
     addEventListener("keydown", (e) => {
+      var _a2;
       if (document.body.dataset.tela !== "jogo" || document.querySelector("dialog[open]")) return;
       if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO);
       else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $("desfazer").click();
       else {
-        const v = cfg.atalho?.(e.key, p.nivel.n);
+        const v = (_a2 = cfg.atalho) == null ? void 0 : _a2.call(cfg, e.key, p.nivel.n);
         if (v !== void 0) colocar(v);
       }
+    });
+    addEventListener("voltar", (e) => {
+      const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
+      if (janela) janela.close();
+      else if (tela === "jogo") ir("niveis");
+      else if (tela === "niveis") ir("inicio");
+      else return;
+      e.preventDefault();
     });
     addEventListener("hashchange", mostrar);
     new ResizeObserver(ajustar).observe($("palco"));
     cfg.pronto.then(() => {
       mostrar();
-      rolando ||= requestAnimationFrame(laco);
+      rolando || (rolando = requestAnimationFrame(laco));
     });
   }
 
@@ -1063,6 +1083,16 @@ dialog .botao {
     semente = (semente * 16807 + 11) % 2147483647;
     return semente / 2147483647;
   };
+  var _a;
+  (_a = CanvasRenderingContext2D.prototype).roundRect ?? (_a.roundRect = function(x, y, w, h, r) {
+    const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
+    this.moveTo(x + a, y);
+    this.arcTo(x + w, y, x + w, y + h, b);
+    this.arcTo(x + w, y + h, x, y + h, c);
+    this.arcTo(x, y + h, x, y, d);
+    this.arcTo(x, y, x + w, y, a);
+    this.closePath();
+  });
   var Quadro = class {
     constructor(canvas, nivel, calmo) {
       this.canvas = canvas;
@@ -1100,7 +1130,7 @@ dialog .botao {
       g.roundRect(x, y, w, h, r);
     }
     sprite(im, x, y, tam, giro = 0, alfa = 1, porAltura = false) {
-      if (!im?.naturalWidth) return;
+      if (!(im == null ? void 0 : im.naturalWidth)) return;
       const k = tam / (porAltura ? im.naturalHeight : Math.max(im.naturalWidth, im.naturalHeight));
       const w = im.naturalWidth * k, h = im.naturalHeight * k, g = this.g;
       g.save();
@@ -1226,7 +1256,8 @@ dialog .botao {
     por(e) {
       super.por(e);
       e.v.forEach((x, j) => {
-        if (x !== (this.antes?.v[j] ?? VAZIO2)) this.nasceu[j] = this.t;
+        var _a2;
+        if (x !== (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO2)) this.nasceu[j] = this.t;
       });
       if (this.agua && !this.agua.festa) {
         if (e.sel !== this.agua.origem || e.v[e.sel] === VAZIO2) this.agua = null;
@@ -1249,7 +1280,8 @@ dialog .botao {
       this.festa = this.t;
     }
     nivelAgua(j) {
-      const o = this.agua?.ordem.get(j);
+      var _a2;
+      const o = (_a2 = this.agua) == null ? void 0 : _a2.ordem.get(j);
       return o === void 0 ? 0 : suave((this.t - this.agua.t0 - QUEDA - o * PASSO_AGUA) / 0.34);
     }
     desenhar() {
@@ -1391,6 +1423,7 @@ dialog .botao {
       }
     }
     rotulo(j) {
+      var _a2;
       const { c, e, g } = this, x = this.topoX(j), y = this.topoY(j), v = e.v[j], pista = this.nivel.pistas[j];
       if (v !== VAZIO2) {
         const k = this.calmo ? 1 : quique((this.t - this.nasceu[j]) / 0.35);
@@ -1402,7 +1435,7 @@ dialog .botao {
         m.forEach((k, i) => this.texto(k, x + c * (0.3 + 0.24 * (i % col)), y + c * (0.52 + 0.25 * Math.floor(i / col)), tam, "#6b5a2e", null, 0, 800));
       }
       if (pista !== void 0) {
-        const est = e.estados[j], r = Math.max(10.5, c * 0.185), foco = e.foco?.pistas.includes(j);
+        const est = e.estados[j], r = Math.max(10.5, c * 0.185), foco = (_a2 = e.foco) == null ? void 0 : _a2.pistas.includes(j);
         const cx = x + r + c * 0.035, cy = y + r + c * 0.035;
         g.beginPath();
         g.moveTo(cx, cy - r * 1.32);
@@ -1419,13 +1452,14 @@ dialog .botao {
       }
     }
     marcas() {
+      var _a2;
       const { g, c, e, t } = this, contorno = (j, cor, l) => {
         g.strokeStyle = cor;
         g.lineWidth = l;
         this.caixa(this.topoX(j) + 1.5, this.topoY(j) + 1.5, c - 3, c - 3, c * 0.1);
         g.stroke();
       };
-      for (const j of e.foco?.casas ?? []) contorno(j, e.foco.erro ? "#d63628" : `rgba(255,196,0,${this.calmo ? 1 : 0.6 + 0.4 * Math.sin(t * 5)})`, 5);
+      for (const j of ((_a2 = e.foco) == null ? void 0 : _a2.casas) ?? []) contorno(j, e.foco.erro ? "#d63628" : `rgba(255,196,0,${this.calmo ? 1 : 0.6 + 0.4 * Math.sin(t * 5)})`, 5);
       if (e.sel >= 0) {
         contorno(e.sel, "rgba(16,50,60,.55)", 6);
         contorno(e.sel, "#fff", 3);

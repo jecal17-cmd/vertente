@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vertente</string>
+    <string name="title_activity_main">Vertente</string>
+    <string name="package_name">com.bentevi.vertente</string>
+    <string name="custom_url_scheme">com.bentevi.vertente</string>
+</resources>

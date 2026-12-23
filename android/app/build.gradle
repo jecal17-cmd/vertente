@@ -1,0 +1,73 @@
+apply plugin: 'com.android.application'
+
+// Versão: versionName vem do package.json; versionCode precisa SEMPRE aumentar a cada envio para a Play.
+// No GitHub Actions ele vem do número da execução; localmente, use -PversionCode=N.
+def pacote = new groovy.json.JsonSlurper().parse(file('../../package.json'))
+def codigoVersao = (project.findProperty('versionCode') ?: System.getenv('VERSION_CODE') ?: '1') as Integer
+
+// Assinatura (chave de upload da Play). Lida de variáveis de ambiente ou de android/chave.properties (nunca vai para o git).
+def chaveProps = new Properties()
+def chaveArq = rootProject.file('chave.properties')
+if (chaveArq.exists()) chaveArq.withInputStream { chaveProps.load(it) }
+def chave = { String nome -> System.getenv(nome) ?: chaveProps.getProperty(nome) }
+def temChave = chave('ANDROID_KEYSTORE_PATH') && file(chave('ANDROID_KEYSTORE_PATH')).exists()
+
+android {
+    namespace = "com.bentevi.vertente"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.bentevi.vertente"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode codigoVersao
+        versionName pacote.version
+        aaptOptions {
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        // Chave fixa e pública, só para o APK de teste: assim uma versão nova instala por cima da antiga.
+        teste {
+            storeFile file('teste.keystore')
+            storePassword 'teste123'
+            keyAlias 'teste'
+            keyPassword 'teste123'
+        }
+        if (temChave) {
+            release {
+                storeFile file(chave('ANDROID_KEYSTORE_PATH'))
+                storePassword chave('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias chave('ANDROID_KEY_ALIAS')
+                keyPassword chave('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.teste
+            applicationIdSuffix ".teste"   // convive no celular com a versão da Play
+        }
+        release {
+            if (temChave) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'

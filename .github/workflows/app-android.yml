@@ -1,0 +1,111 @@
+# Gera o app Android de Vertente.
+# - Sempre: confere os níveis, gera um APK de teste e joga uma partida com ele em dois emuladores.
+# - Com a chave de upload nos "Secrets" do repositório: gera também o AAB assinado para a Google Play. Veja docs/android.md.
+# Roda sozinho a cada mudança no código, ou em: aba Actions → "App Android" → Run workflow.
+name: App Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, android]
+    paths-ignore: ['docs/**', '**.md', 'dist/**']
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # versionCode precisa aumentar a cada envio para a Play: usa o número da execução deste fluxo
+      VERSION_CODE: ${{ github.run_number }}
+      TEM_CHAVE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Confere regras, níveis e solução única
+        run: npm test
+
+      - name: Monta o app (www/ → android/)
+        run: npm run app:sync
+
+      - name: Compila (APK de teste)
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Compila (AAB assinado para a Play)
+        if: env.TEM_CHAVE == 'true'
+        working-directory: android
+        env:
+          CHAVE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$CHAVE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
+          ./gradlew --no-daemon bundleRelease
+
+      - name: Junta os arquivos
+        run: |
+          mkdir -p saida
+          cp android/app/build/outputs/apk/debug/app-debug.apk "saida/vertente-teste-${VERSION_CODE}.apk"
+          if [ "$TEM_CHAVE" = "true" ]; then cp android/app/build/outputs/bundle/release/app-release.aab "saida/vertente-play-${VERSION_CODE}.aab"; fi
+          "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2" dump badging saida/*.apk | grep -E "^(package|sdkVersion|targetSdk|application-label:|uses-permission)"
+          ls -la saida
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vertente-android-${{ github.run_number }}
+          path: saida/
+          retention-days: 90
+
+  emulador:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vertente-android-${{ github.run_number }}
+          path: saida
+      - name: Libera a aceleração do emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Joga uma partida no Android (API ${{ matrix.api }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: node tools/testar_apk.mjs saida/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telas-api-${{ matrix.api }}
+          path: telas/
+          retention-days: 14

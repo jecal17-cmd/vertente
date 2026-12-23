@@ -1,0 +1,17 @@
+{
+  "appId": "com.bentevi.vertente",
+  "appName": "Vertente",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#D6ECEC",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

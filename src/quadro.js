@@ -15,6 +15,17 @@ export const suave = (x) => { x = limitar(x); return x * x * (3 - 2 * x); };
 export const quique = (x) => { x = limitar(x); return x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
 export const sorteio = (semente) => () => { semente = (semente * 16807 + 11) % 2147483647; return semente / 2147483647; };
 
+// Navegadores de antes de 2022 (Android sem atualizar) não têm roundRect.
+CanvasRenderingContext2D.prototype.roundRect ??= function (x, y, w, h, r) {
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
+  this.moveTo(x + a, y);
+  this.arcTo(x + w, y, x + w, y + h, b);
+  this.arcTo(x + w, y + h, x, y + h, c);
+  this.arcTo(x, y + h, x, y, d);
+  this.arcTo(x, y, x + w, y, a);
+  this.closePath();
+};
+
 export class Quadro {
   constructor(canvas, nivel, calmo) {
     this.canvas = canvas;

@@ -1,14 +1,16 @@
 // Junta tudo num único dist/index.html, que abre com dois cliques e funciona sem internet.
 // node tools/montar.mjs          monta uma vez
 // node tools/montar.mjs --ver    monta, serve em http://localhost:8000 e remonta a cada mudança
+// node tools/montar.mjs --app    monta www/index.html, que o Capacitor leva para o app Android
 import { build, context } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { TEXTOS } from "../src/textos.js";
 
+const APP = process.argv.includes("--app"), SAIDA = APP ? "www" : "dist";
 const opcoes = {
-  entryPoints: { app: "src/jogo.js", estilo: "src/tudo.css" },
-  bundle: true, write: false, outdir: "dist", charset: "utf8", format: "iife", target: "es2022",
+  entryPoints: { app: APP ? "src/android.js" : "src/jogo.js", estilo: "src/tudo.css" },
+  bundle: true, write: false, outdir: "dist", charset: "utf8", format: "iife", target: "chrome80",
   loader: { ".webp": "dataurl", ".jpg": "dataurl", ".png": "dataurl", ".woff2": "dataurl" },
 };
 
@@ -21,9 +23,9 @@ async function gravar(saida) {
   html = html.replace(/\{\{(\w+)\}\}/g, (_, k) => trocas[k]);
   html = html.replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${css}</style>`);
   html = html.replace('<script src="app.js"></script>', () => `<script>\n${js.replaceAll("</script", "<\\/script")}</script>`);
-  await mkdir("dist", { recursive: true });
-  await writeFile("dist/index.html", html);
-  console.log("dist/index.html", Math.round(html.length / 1024) + " KB");
+  await mkdir(SAIDA, { recursive: true });
+  await writeFile(SAIDA + "/index.html", html);
+  console.log(SAIDA + "/index.html", Math.round(html.length / 1024) + " KB");
 }
 
 if (process.argv.includes("--ver")) {

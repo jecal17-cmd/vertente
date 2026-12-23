@@ -2,3 +2,7 @@ node_modules/
 __pycache__/
 .DS_Store
 /g6
+# app Android: pasta gerada e chave da Play
+www/
+*.jks
+chave.properties

@@ -130,7 +130,7 @@ export function iniciar(cfg) {
     const nomes = d[1].map((k) => cfg.pistaTexto(p.nivel.pistas[k]));
     avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna."
       : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.`
-        : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)}: elas decidem a casa marcada.`
+        : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.`
           : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
     som.tocar("dica");
   }
@@ -308,6 +308,15 @@ export function iniciar(cfg) {
     if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO);
     else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $("desfazer").click();
     else { const v = cfg.atalho?.(e.key, p.nivel.n); if (v !== undefined) colocar(v); }
+  });
+  // Botão Voltar do Android (ver android.js): fecha a janela aberta ou sobe uma tela; no início, deixa o app sair.
+  addEventListener("voltar", (e) => {
+    const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
+    if (janela) janela.close();
+    else if (tela === "jogo") ir("niveis");
+    else if (tela === "niveis") ir("inicio");
+    else return;
+    e.preventDefault();
   });
   addEventListener("hashchange", mostrar);
   new ResizeObserver(ajustar).observe($("palco"));
