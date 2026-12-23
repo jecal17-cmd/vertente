@@ -65,10 +65,14 @@ sh("cmd connectivity airplane-mode enable");
 sh("settings put global hide_error_dialogs 1");            // avisos do próprio emulador ficam por cima do app
 adb("install", "-r", APK);
 sh("logcat -c");
+const inicio = Date.now();
 abrir();
 await ligar();
 await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo iniciar");
 console.log("  Android", sh("getprop ro.build.version.release"), "|", await js("navigator.userAgent.match(/Chrome.[0-9]+/)[0]"), "| tela", await js("innerWidth+'x'+innerHeight+' @'+devicePixelRatio"));
+// uma tela lisa vira um PNG pequeno: espera a primeira imagem aparecer e mede
+await ate(() => adb("exec-out", "screencap", "-p").length > 300e3, "a tela inicial aparecer", 40);
+console.log(`  tela inicial visível em ${((Date.now() - inicio) / 1000).toFixed(1)} s (o emulador é bem mais lento que um celular)`);
 await espera(1500);
 foto("1-inicio");
 passo("abre em modo avião");

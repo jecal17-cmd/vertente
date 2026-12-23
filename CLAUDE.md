@@ -1,6 +1,6 @@
 # Vertente: contexto do projeto
 
-Quebra-cabeça de lógica para celular, da Bentevi Apps. A água que escorre revela as alturas do terreno. Estado: protótipo web jogável, ainda sem empacotar para a Play Store.
+Quebra-cabeça de lógica para celular, da Bentevi Apps. A água que escorre revela as alturas do terreno. Estado: protótipo jogável no navegador e em APK de teste, ainda fora da Play Store.
 
 Ao terminar uma mudança, explique em português simples o que mudou e diga o comando exato para testar.
 
@@ -22,7 +22,8 @@ Ao terminar uma mudança, explique em português simples o que mudou e diga o co
 - `src/regras.js`: funções puras. Não pode importar nada de tela. O jogo e os testes usam as mesmas.
 - `src/visual.js`: classe `Visual`, só desenha. Recebe o estado por `por()`, o toque por `animar(j)` e o fim por `vitoria()`. bloco() desenha o terraço, poca() a água parada, quedas() as cascatas, chuva() a festa do fim.
 - `src/base.js`: tudo que é igual nos três jogos (Vertente, Cobertura e Correnteza). O que varia entra pelo objeto `cfg` montado em `src/jogo.js`.
-- `base.js`, `quadro.js`, `som.js`, `estilo.css`, `index.html` e `tools/montar.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
+- `base.js`, `quadro.js`, `som.js`, `estilo.css`, `android.js`, `index.html`, `tools/montar.mjs` e `tools/testar_apk.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
+- `src/android.js`: só entra no app Android. Trata o botão Voltar e repete cada gravação no armazenamento nativo, porque o localStorage do Android demora a ir para o disco.
 - `src/niveis.js` é gerado. Para mudar níveis, altere `tools/gerar_niveis.py` e rode `python3 tools/gerar_niveis.py src/niveis.js tools/niveis6x6.json` (precisa de Python com numpy).
 
 Formato de um nível: `n` (tamanho), `pistas` (casa: valor), `solucao`, `dicas` (casa e as pistas que a decidem, na ordem), `grau` (quantas pistas se cruza de uma vez), `passos`. As casas são numeradas de 0, da esquerda para a direita e de cima para baixo.
@@ -33,6 +34,7 @@ Formato de um nível: `n` (tamanho), `pistas` (casa: valor), `solucao`, `dicas` 
 - Cores e fontes só em `src/tema.css`; textos de tela só em `src/textos.js` e `src/jogo.js`.
 - Respeite `calmo` (pessoa que pediu menos movimento): tudo precisa ser legível parado.
 - Alvos de toque com 44 px ou mais. A tela precisa caber em 360 × 640.
+- O código precisa rodar no Chrome 80 (Android antigo). Evite `gap` em flex e funções de JavaScript mais novas que isso; o esbuild só converte a sintaxe.
 - Salvamento em localStorage na chave `vertente:v1`. Se mudar o formato, converta o que já existe.
 
 ## Antes de dizer que terminou
@@ -40,3 +42,4 @@ Formato de um nível: `n` (tamanho), `pistas` (casa: valor), `solucao`, `dicas` 
 1. `npm test`
 2. `npm run build` (o `dist/index.html` vai no commit, porque é o que se abre com dois cliques)
 3. Abra e jogue um nível de cada capítulo, em tela de celular.
+4. Depois do envio, confira se o fluxo **App Android** passou: é ele que gera o APK (ver `docs/android.md`)

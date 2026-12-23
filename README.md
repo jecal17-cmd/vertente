@@ -16,9 +16,11 @@ Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa,
 
 O protótipo tem 32 níveis em 4 capítulos (4×4, 5×5, 5×5 difícil e 6×6) e 60 desafios do dia. Há dica em dois toques (o primeiro mostra onde olhar, o segundo preenche), desfazer, anotações, som e salvamento automático no aparelho.
 
-## Abrir agora
+## Jogar agora
 
-Baixe `dist/index.html` e abra com dois cliques. É um arquivo só, com imagens e fontes dentro, e funciona sem internet.
+**No Android:** baixe [vertente.apk](https://github.com/jecal17-cmd/vertente/raw/apk/vertente.apk) pelo celular e abra. Detalhes em [docs/android.md](docs/android.md).
+
+**No computador:** baixe `dist/index.html` e abra com dois cliques. É um arquivo só, com imagens e fontes dentro, e funciona sem internet.
 
 ## Mexer no código
 
@@ -36,6 +38,7 @@ npm test         # confere regras, níveis e solução única
 ```
 index.html             estrutura das telas
 src/
+  android.js           extras do app Android
   jogo.js              ponto de partida: capítulos, lições, teclas, sons, demonstração
   textos.js            nome, chamada e regras exibidas
   tema.css             cores e fontes
@@ -45,11 +48,14 @@ src/
   base.js              telas, partida, dica, desfazer, salvamento
   quadro.js som.js estilo.css
 tools/
-  montar.mjs           junta tudo em dist/index.html
+  montar.mjs           junta tudo em dist/index.html (ou em www/, para o app)
   gerar_niveis.py      gera e gradua os níveis
     gerar_6x6.c        gera os tabuleiros 6×6 (opcional, precisa de gcc)
     niveis6x6.json     os 6×6 já prontos
   recortar.py          recorta a folha de sprites
+  icones_android.py    ícone do app
+  testar_apk.mjs       instala o APK e joga uma partida
+android/               projeto do app Android
 tests/                 testes automáticos
 arte/                  imagens originais do Gemini
 docs/                  produto, regras e níveis, arte, próximos passos
@@ -70,6 +76,7 @@ docs/                  produto, regras e níveis, arte, próximos passos
 
 - [Produto](docs/produto.md): para quem é, mercado, dinheiro, métricas e riscos
 - [Regras e níveis](docs/regras-e-niveis.md): regra formal, raciocínios e como a dificuldade é medida
+- [App Android](docs/android.md): instalar, gerar APK novo e publicar na Play
 - [Arte](docs/arte.md): pedidos feitos ao Gemini e recorte
 - [Próximos passos](docs/proximos-passos.md)
 - [CLAUDE.md](CLAUDE.md): contexto para continuar o projeto no Claude Code

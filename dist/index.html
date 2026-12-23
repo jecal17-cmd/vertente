@@ -39,6 +39,9 @@ button {
   cursor: pointer;
   touch-action: manipulation;
 }
+button:focus {
+  outline: 0;
+}
 button:focus-visible {
   outline: 3px solid var(--acento);
   outline-offset: 2px;
@@ -246,12 +249,13 @@ svg.ic {
   color: var(--ruim);
 }
 #teclas {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 7px;
   margin: 8px 0 10px;
 }
 .tecla {
-  flex: 1;
   min-width: 0;
   height: 58px;
   border-radius: 14px;
@@ -278,11 +282,12 @@ svg.ic {
   box-shadow: inset 0 0 0 2px var(--acento);
 }
 .ferramentas {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 7px;
 }
 .ferramenta {
-  flex: 1;
   min-height: 54px;
   border-radius: 14px;
   background: var(--cartao);

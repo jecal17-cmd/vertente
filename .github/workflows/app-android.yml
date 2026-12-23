@@ -8,7 +8,7 @@ name: App Android
 on:
   workflow_dispatch:
   push:
-    branches: [main, android]
+    branches-ignore: [apk, apk-falhou]
     paths-ignore: ['docs/**', '**.md', 'dist/**']
 
 permissions:
