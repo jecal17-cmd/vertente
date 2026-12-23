@@ -1,0 +1,77 @@
+# Vertente
+
+A água que escorre revela as alturas do terreno.
+
+Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa, dedução pura, sem chute: todo tabuleiro tem uma única solução.
+
+![Tela inicial e partida](docs/telas/telas.png)
+
+![Animação do jogo](docs/telas/animacao.gif)
+
+## Como se joga
+
+1. Cada linha e cada coluna tem as alturas de 1 a N, sem repetir.
+2. Quando a água cai numa casa, ela escorre para toda vizinha (acima, abaixo, esquerda, direita) mais baixa, e dali continua descendo.
+3. A pista diz quantas casas ficam molhadas, contando a primeira.
+
+O protótipo tem 32 níveis em 4 capítulos (4×4, 5×5, 5×5 difícil e 6×6) e 60 desafios do dia. Há dica em dois toques (o primeiro mostra onde olhar, o segundo preenche), desfazer, anotações, som e salvamento automático no aparelho.
+
+## Abrir agora
+
+Baixe `dist/index.html` e abra com dois cliques. É um arquivo só, com imagens e fontes dentro, e funciona sem internet.
+
+## Mexer no código
+
+Precisa do [Node.js](https://nodejs.org) 22 ou mais novo.
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:8000 e remonta a cada mudança; recarregue a página
+npm run build    # gera dist/index.html
+npm test         # confere regras, níveis e solução única
+```
+
+## Onde fica cada coisa
+
+```
+index.html             estrutura das telas
+src/
+  jogo.js              ponto de partida: capítulos, lições, teclas, sons, demonstração
+  textos.js            nome, chamada e regras exibidas
+  tema.css             cores e fontes
+  regras.js            as regras do jogo, sem nada de tela
+  visual.js            desenho e animação do tabuleiro (canvas)
+  niveis.js            níveis gerados; não edite à mão
+  base.js              telas, partida, dica, desfazer, salvamento
+  quadro.js som.js estilo.css
+tools/
+  montar.mjs           junta tudo em dist/index.html
+  gerar_niveis.py      gera e gradua os níveis
+    gerar_6x6.c        gera os tabuleiros 6×6 (opcional, precisa de gcc)
+    niveis6x6.json     os 6×6 já prontos
+  recortar.py          recorta a folha de sprites
+tests/                 testes automáticos
+arte/                  imagens originais do Gemini
+docs/                  produto, regras e níveis, arte, próximos passos
+```
+
+## Mudanças comuns
+
+| Quero mudar | Onde |
+|---|---|
+| Cores e fontes | src/tema.css |
+| Textos das regras e nome | src/textos.js |
+| Lições e nomes dos capítulos | src/jogo.js |
+| Altura visual de cada degrau | `DEGRAU` em src/visual.js |
+| Velocidade da água | `PASSO_AGUA` em src/visual.js |
+| Cor de cada altura | `TOPO` e `LADO` em src/visual.js |
+
+## Documentação
+
+- [Produto](docs/produto.md): para quem é, mercado, dinheiro, métricas e riscos
+- [Regras e níveis](docs/regras-e-niveis.md): regra formal, raciocínios e como a dificuldade é medida
+- [Arte](docs/arte.md): pedidos feitos ao Gemini e recorte
+- [Próximos passos](docs/proximos-passos.md)
+- [CLAUDE.md](CLAUDE.md): contexto para continuar o projeto no Claude Code
+
+O código está visível, mas sem licença aberta: todos os direitos reservados. As fontes são livres (SIL Open Font License).
