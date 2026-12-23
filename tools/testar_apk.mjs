@@ -93,18 +93,28 @@ await ate(async () => (await janela()) === "fim", "a vitória aparecer", 8);
 foto("5-fim");
 passo("nível 1 vencido");
 
-voltar(); await ate(async () => (await janela()) === "", "Voltar fechar o aviso de vitória");
+// fecha à força logo depois de jogar: nada pode se perder
+await js("document.querySelector('#fim [data-fechar]').click()");
+await tocar("#limpar"); await tocar("#desfazer");
+const guardado = () => js(`JSON.stringify(JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")})).partidas)`);
+const antes = await guardado();
+await espera(400);
+sh(`am force-stop ${PACOTE}`);
+abrir();
+await ligar();
+await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo reabrir");
+assert.match(await js("document.getElementById('jogar').textContent"), /Continuar: .* 2$/);
+assert.equal(await guardado(), antes, "a última jogada se perdeu");
+passo("progresso guardado mesmo fechando o app à força logo em seguida");
+await tocar("#jogar"); await ate(async () => (await tela()) === "jogo", "continuar no nível 2");
+await js("document.querySelector('[data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
+
+voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela");
 voltar(); await ate(async () => (await tela()) === "niveis", "Voltar ir para os níveis");
 await espera(400); foto("6-niveis");
 voltar(); await ate(async () => (await tela()) === "inicio", "Voltar ir para o início");
 voltar(); await ate(() => !sh("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'").includes(PACOTE), "Voltar sair do app");
 passo("botão Voltar em todas as telas");
-
-sh(`am force-stop ${PACOTE}`);
-abrir();
-await ligar();
-assert.match(await ate(() => js("document.getElementById('jogar').textContent"), "reabrir"), /Continuar: .* 2$/);
-passo("progresso guardado depois de fechar o app");
 
 const log = sh("logcat -d -v brief *:E");
 assert.ok(!log.includes("FATAL EXCEPTION"), "o app fechou sozinho:\n" + log.slice(0, 2000));

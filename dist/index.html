@@ -518,10 +518,12 @@ dialog .botao {
     } catch {
     }
     const gravar = () => {
+      const valor = JSON.stringify(dados);
       try {
-        localStorage.setItem(CHAVE, JSON.stringify(dados));
+        localStorage.setItem(CHAVE, valor);
       } catch {
       }
+      dispatchEvent(new CustomEvent("gravou", { detail: { chave: CHAVE, valor } }));
     };
     const som = criarSom(cfg.sons, () => dados.som);
     let p = null;

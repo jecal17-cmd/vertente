@@ -10,7 +10,11 @@ export function iniciar(cfg) {
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0, viuRegras: false };
   try { dados = { ...dados, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento: joga sem salvar */ }
-  const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch { /* idem */ } };
+  const gravar = () => {
+    const valor = JSON.stringify(dados);
+    try { localStorage.setItem(CHAVE, valor); } catch { /* idem */ }
+    dispatchEvent(new CustomEvent("gravou", { detail: { chave: CHAVE, valor } }));
+  };
   const som = criarSom(cfg.sons, () => dados.som);
 
   let p = null;            // partida atual

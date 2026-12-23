@@ -1,5 +1,6 @@
 # Gera o app Android de Vertente.
 # - Sempre: confere os níveis, gera um APK de teste e joga uma partida com ele em dois emuladores.
+#   Se passar em tudo, o APK vai para o ramo "apk", de onde se baixa direto pelo celular.
 # - Com a chave de upload nos "Secrets" do repositório: gera também o AAB assinado para a Google Play. Veja docs/android.md.
 # Roda sozinho a cada mudança no código, ou em: aba Actions → "App Android" → Run workflow.
 name: App Android
@@ -109,3 +110,25 @@ jobs:
           name: telas-api-${{ matrix.api }}
           path: telas/
           retention-days: 14
+
+  entrega:
+    needs: [android, emulador]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: tudo
+      # O ramo "apk" guarda só a última versão aprovada, sem histórico, para o repositório não engordar.
+      - name: Deixa o APK aprovado no ramo apk
+        run: |
+          mkdir pronto && cd pronto
+          cp ../tudo/vertente-android-*/*-teste-*.apk vertente.apk
+          cp -r ../tudo/telas-api-35 telas
+          printf '# Vertente: APK de teste\n\nVersão gerada pela execução %s do fluxo App Android, a partir de %s.\n\n[Baixar vertente.apk](https://github.com/%s/raw/apk/vertente.apk)\n' "$GITHUB_RUN_NUMBER" "${GITHUB_SHA::7}" "$GITHUB_REPOSITORY" > README.md
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "APK de teste ${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk
