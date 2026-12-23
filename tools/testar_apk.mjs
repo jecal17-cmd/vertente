@@ -60,6 +60,7 @@ async function tocarAte(seletor, fn, oque) {                // emulador lento à
   }
 }
 const voltar = () => sh("input keyevent 4");
+const emSegundoPlano = () => !sh("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'").includes(PACOTE);
 
 sh("cmd connectivity airplane-mode enable");
 sh("settings put global hide_error_dialogs 1");            // avisos do próprio emulador ficam por cima do app
@@ -103,7 +104,7 @@ await ate(async () => (await janela()) === "fim", "a vitória aparecer", 8);
 foto("5-fim");
 passo("nível 1 vencido");
 
-// fecha à força logo depois de jogar: nada pode se perder
+// joga, sai do app na hora e encerra o processo, como quem fecha pela lista de recentes: nada pode se perder
 await js("document.querySelector('#fim [data-fechar]').click()");
 const cheias = () => js("[...document.querySelectorAll('.casa')].filter(c=>/altura|antena de|seta|redemoinho/.test(c.ariaLabel)).length");
 const antesDeLimpar = await cheias();
@@ -111,13 +112,15 @@ await tocarAte("#limpar", async () => (await cheias()) === 0, "Limpar esvaziar o
 await tocarAte("#desfazer", async () => (await cheias()) === antesDeLimpar, "Desfazer trazer tudo de volta");
 const guardado = () => js(`JSON.stringify(JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")})).partidas)`);
 const antes = await guardado();
+sh("input keyevent 3");                                    // tecla Início: ao pausar, o Android conclui a gravação
+await ate(emSegundoPlano, "o app ir para o fundo");
 sh(`am force-stop ${PACOTE}`);
 abrir();
 await ligar();
 await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo reabrir");
 assert.match(await js("document.getElementById('jogar').textContent"), /Continuar: .* 2$/);
 assert.equal(await guardado(), antes, "a última jogada se perdeu");
-passo("progresso guardado mesmo fechando o app à força logo em seguida");
+passo("progresso guardado mesmo fechando o app logo depois de jogar");
 await tocarAte("#jogar", async () => (await tela()) === "jogo", "continuar no nível 2");
 await js("document.querySelector('[data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
 
@@ -125,7 +128,7 @@ voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela
 voltar(); await ate(async () => (await tela()) === "niveis", "Voltar ir para os níveis");
 await espera(400); foto("6-niveis");
 voltar(); await ate(async () => (await tela()) === "inicio", "Voltar ir para o início");
-voltar(); await ate(() => !sh("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'").includes(PACOTE), "Voltar sair do app");
+voltar(); await ate(emSegundoPlano, "Voltar sair do app");
 passo("botão Voltar em todas as telas");
 
 const log = sh("logcat -d -v brief *:E");
