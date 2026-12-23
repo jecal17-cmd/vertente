@@ -53,9 +53,16 @@ async function tocar(seletor) {                            // toque de verdade, 
   const topo = sobra ? +(sh("dumpsys window").match(/statusBars[^\n]*frame=\[0,0\]\[\d+,(\d+)\]/)?.[1] ?? 0) : 0;
   sh(`input tap ${Math.round(r[0] * r[2])} ${Math.round(r[1] * r[2] + topo)}`);
 }
+async function tocarAte(seletor, fn, oque) {                // emulador lento às vezes engole um toque: tenta até 3 vezes
+  for (let i = 1; ; i++) {
+    await tocar(seletor);
+    try { return await ate(fn, oque, 8); } catch (e) { if (i === 3) throw e; console.log(`  toque ${i} em ${seletor} não teve efeito; janela em foco: ${sh("dumpsys window | grep mCurrentFocus")}`); }
+  }
+}
 const voltar = () => sh("input keyevent 4");
 
 sh("cmd connectivity airplane-mode enable");
+sh("settings put global hide_error_dialogs 1");            // avisos do próprio emulador ficam por cima do app
 adb("install", "-r", APK);
 sh("logcat -c");
 abrir();
@@ -66,8 +73,7 @@ await espera(1500);
 foto("1-inicio");
 passo("abre em modo avião");
 
-await tocar("#jogar");
-await ate(async () => (await tela()) === "jogo" && (await janela()) === "regras", "o toque em Jogar abrir o nível 1");
+await tocarAte("#jogar", async () => (await tela()) === "jogo" && (await janela()) === "regras", "o toque em Jogar abrir o nível 1");
 await espera(2500);
 foto("2-regras");
 voltar();
@@ -95,10 +101,12 @@ passo("nível 1 vencido");
 
 // fecha à força logo depois de jogar: nada pode se perder
 await js("document.querySelector('#fim [data-fechar]').click()");
-await tocar("#limpar"); await tocar("#desfazer");
+const cheias = () => js("[...document.querySelectorAll('.casa')].filter(c=>/altura|antena de|seta|redemoinho/.test(c.ariaLabel)).length");
+const antesDeLimpar = await cheias();
+await tocarAte("#limpar", async () => (await cheias()) === 0, "Limpar esvaziar o tabuleiro");
+await tocarAte("#desfazer", async () => (await cheias()) === antesDeLimpar, "Desfazer trazer tudo de volta");
 const guardado = () => js(`JSON.stringify(JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")})).partidas)`);
 const antes = await guardado();
-await espera(400);
 sh(`am force-stop ${PACOTE}`);
 abrir();
 await ligar();
@@ -106,7 +114,7 @@ await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo reabr
 assert.match(await js("document.getElementById('jogar').textContent"), /Continuar: .* 2$/);
 assert.equal(await guardado(), antes, "a última jogada se perdeu");
 passo("progresso guardado mesmo fechando o app à força logo em seguida");
-await tocar("#jogar"); await ate(async () => (await tela()) === "jogo", "continuar no nível 2");
+await tocarAte("#jogar", async () => (await tela()) === "jogo", "continuar no nível 2");
 await js("document.querySelector('[data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
 
 voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela");

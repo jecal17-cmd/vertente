@@ -113,6 +113,7 @@ jobs:
 
   entrega:
     needs: [android, emulador]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -121,14 +122,19 @@ jobs:
         with:
           path: tudo
       # O ramo "apk" guarda só a última versão aprovada, sem histórico, para o repositório não engordar.
-      - name: Deixa o APK aprovado no ramo apk
+      # Se o teste falhar, o APK não é trocado: vão só as telas, para o ramo "apk-falhou".
+      - name: Deixa o resultado no repositório
+        env:
+          RAMO: ${{ needs.emulador.result == 'success' && 'apk' || 'apk-falhou' }}
         run: |
           mkdir pronto && cd pronto
-          cp ../tudo/vertente-android-*/*-teste-*.apk vertente.apk
-          cp -r ../tudo/telas-api-35 telas
-          printf '# Vertente: APK de teste\n\nVersão gerada pela execução %s do fluxo App Android, a partir de %s.\n\n[Baixar vertente.apk](https://github.com/%s/raw/apk/vertente.apk)\n' "$GITHUB_RUN_NUMBER" "${GITHUB_SHA::7}" "$GITHUB_REPOSITORY" > README.md
-          git init -q -b apk
+          for a in ../tudo/telas-api-*; do cp -r "$a" .; done
+          if [ "$RAMO" = apk ]; then
+            cp ../tudo/vertente-android-*/*-teste-*.apk vertente.apk
+            printf '# Vertente: APK de teste\n\nVersão gerada pela execução %s do fluxo App Android, a partir de %s, e aprovada em Android 11 e 15.\n\n[Baixar vertente.apk](https://github.com/%s/raw/apk/vertente.apk)\n' "$GITHUB_RUN_NUMBER" "${GITHUB_SHA::7}" "$GITHUB_REPOSITORY" > README.md
+          fi
+          git init -q -b "$RAMO"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "APK de teste ${GITHUB_RUN_NUMBER}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk
+          git add -A && git commit -qm "Execução ${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$RAMO"
