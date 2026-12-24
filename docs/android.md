@@ -20,7 +20,7 @@ Uma versão nova instala por cima da antiga e mantém o progresso. O APK de test
 
 ## Gerar um APK novo
 
-Todo envio de código para o GitHub já gera. O fluxo **App Android** confere os níveis, compila, joga uma partida em emuladores com Android 11 e 15 e, se tudo passar, troca o arquivo do ramo `apk`. Também dá para rodar à mão: aba **Actions → App Android → Run workflow**.
+Todo envio de código para o GitHub já gera. O fluxo **App Android** confere os níveis e compila. Depois, em emuladores com Android 11 e 15, instala o APK novo por cima do que está em uso, confere se o progresso continuou, faz o tutorial e joga uma partida. Se tudo passar, troca o arquivo do ramo `apk`. Também dá para rodar à mão: aba **Actions → App Android → Run workflow**.
 
 Se o teste falhar, o APK anterior continua no lugar e as telas da falha vão para o ramo `apk-falhou`.
 

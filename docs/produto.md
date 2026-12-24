@@ -44,7 +44,7 @@ Medianas da [GameAnalytics](https://gamegrowthadvisor.com/blog/2026-03-17-mobile
 
 Dê o protótipo a 5 a 10 pessoas que jogam sudoku, sem explicar nada, e anote:
 
-1. Venceram o nível 1 sem ajuda?
+1. Terminaram o tutorial, ou pularam? Venceram o nível 1 sem ajuda?
 2. Em que nível pararam, e por quê (cansou, travou, enjoou)?
 3. Abriram outro tabuleiro logo depois, sem ninguém pedir?
 
