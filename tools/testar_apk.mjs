@@ -10,7 +10,15 @@ import { NIVEIS } from "../src/niveis.js";
 const [APK, ANTERIOR] = process.argv.slice(2);
 const { appId } = JSON.parse(readFileSync("capacitor.config.json", "utf8"));
 const PACOTE = appId + ".teste";
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 26 });
+// Emulador recém-ligado às vezes deixa um comando sem resposta: desiste depois de um tempo e tenta mais uma vez.
+function adb(...a) {
+  for (let i = 1; ; i++) {
+    try { return execFileSync("adb", a, { maxBuffer: 1 << 26, timeout: a[0] === "install" ? 150e3 : 40e3 }); } catch (e) {
+      if (e.code !== "ETIMEDOUT" || i === 2) throw e;
+      console.log(`  sem resposta, tentando de novo: adb ${a.join(" ")}`);
+    }
+  }
+}
 const sh = (c) => adb("shell", c).toString().trim();
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 mkdirSync("telas", { recursive: true });
@@ -40,7 +48,11 @@ async function ligar() {                                   // conversa com a pá
   };
   await cdp("Runtime.enable");
 }
-const cdp = (method, params = {}) => new Promise((ok) => { fila.set(++n, ok); ws.send(JSON.stringify({ id: n, method, params })); });
+const cdp = (method, params = {}) => new Promise((ok, falha) => {
+  const id = ++n, limite = setTimeout(() => { fila.delete(id); falha(new Error("a página não respondeu: " + (params.expression ?? method))); }, 20e3);
+  fila.set(id, (r) => { clearTimeout(limite); ok(r); });
+  ws.send(JSON.stringify({ id, method, params }));
+});
 async function js(expression) {
   const { result } = await cdp("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
   if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description);
@@ -79,6 +91,7 @@ async function fechar() {                                  // sai pela tecla In�
 sh("cmd connectivity airplane-mode enable");
 sh("settings put global hide_error_dialogs 1");            // avisos do próprio emulador ficam por cima do app
 sh("logcat -c");
+process.on("uncaughtException", (e) => { try { foto("falha"); } catch { /* sem tela */ } console.error(e); process.exit(1); });
 
 if (ANTERIOR && existsSync(ANTERIOR)) {
   adb("install", "-r", ANTERIOR);
