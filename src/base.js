@@ -1,5 +1,8 @@
 // Telas, partida, salvamento, dica e desfazer. Igual nos três jogos: o que muda vem em `cfg` (ver jogo.js).
+import { criarAbertura } from "./abertura.js";
 import { criarSom } from "./som.js";
+import { acharDica, encaixar, montarCasas, montarTeclas, rotularCasas, textoDica } from "./tabuleiro.js";
+import { criarTutorial } from "./tutorial.js";
 
 const $ = (id) => document.getElementById(id);
 const VAZIO = -1;
@@ -8,8 +11,10 @@ export function iniciar(cfg) {
   const { NIVEIS, DIARIOS, regras, Visual } = cfg;
   const CHAVE = cfg.id + ":v1";
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0, viuRegras: false };
+  let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0 };
   try { dados = { ...dados, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento: joga sem salvar */ }
+  // Quem já resolveu algum nível numa versão sem tutorial não é obrigado a passar por ele (2 = dispensada).
+  dados.aulas ??= Object.keys(dados.feitos).length ? Object.fromEntries(cfg.AULAS.filter((a) => a.antes === 0).map((a) => [a.id, 2])) : {};
   const gravar = () => {
     const valor = JSON.stringify(dados);
     try { localStorage.setItem(CHAVE, valor); } catch { /* idem */ }
@@ -18,7 +23,7 @@ export function iniciar(cfg) {
   const som = criarSom(cfg.sons, () => dados.som);
 
   let p = null;            // partida atual
-  let visual = null, demo = null, rolando = 0, esperaFim = 0;
+  let visual = null, demo = null, rolando = 0, esperaFim = 0, esperaAjuda = 0;
 
   // ---------- partida ----------
   const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -28,6 +33,11 @@ export function iniciar(cfg) {
   function abrir(chave) {
     const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
     const nivel = diario ? doDia() : NIVEIS[i];
+    const aulas = tutorial.pendentes(i);
+    if (aulas.length) {
+      const destino = diario ? "Jogar o desafio" : i ? `Jogar ${capitulo(i).nome} ${i - capitulo(i).de + 1}` : "Jogar o nível 1";
+      return tutorial.comecar(aulas, { texto: destino, pular: true, aoTerminar: () => abrir(chave) });
+    }
     const salvo = dados.partidas[chave];
     const n2 = nivel.n ** 2;
     p = {
@@ -35,17 +45,27 @@ export function iniciar(cfg) {
       v: salvo?.v?.length === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
       notas: salvo?.notas?.length === n2 ? [...salvo.notas] : Array(n2).fill(0),
     };
+    p.v = p.v.map((x, j) => (regras.editavel(nivel, j) ? x : VAZIO));   // partida salva antes de o nível ganhar pistas
     if (!diario) dados.ultimo = i;
     gravar();
     visual = new Visual($("tela"), nivel, calmo);
     clearTimeout(esperaFim);
-    montarCasas();
-    montarTeclas();
+    montarCasas($("casas"), nivel, tocarCasa);
+    montarTeclas($("teclas"), cfg.teclas(nivel.n), colocar);
+    if (i === 0 && p.v.every((x) => x === VAZIO)) p.foco = { casas: [], pistas: nivel.dicas[0][1] };   // o primeiro nível já diz por onde começar
     $("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
     ajustar();
     atualizar();
     ir("jogo");
-    if (!dados.viuRegras) { dados.viuRegras = true; gravar(); mostrarRegras(); }
+    oferecerAjuda();
+  }
+
+  // Nos três primeiros níveis, quem fica um tempo sem jogar vê o botão Dica chamar.
+  function oferecerAjuda() {
+    clearTimeout(esperaAjuda);
+    $("dica").classList.remove("chama");
+    if (p.diario || p.i > 2) return;
+    esperaAjuda = setTimeout(() => { if (location.hash === "#jogo" && !situacao().ok) $("dica").classList.add("chama"); }, 25000);
   }
 
   const situacao = () => regras.conferir(p.nivel, p.v);
@@ -58,6 +78,7 @@ export function iniciar(cfg) {
     dados.partidas[p.chave] = { v: p.v, notas: p.notas };
     gravar();
     atualizar();
+    oferecerAjuda();
   }
 
   function colocar(valor) {
@@ -103,87 +124,44 @@ export function iniciar(cfg) {
 
   // ---------- dica: primeiro mostra onde olhar, depois preenche ----------
   function dica() {
-    const s = p.nivel.solucao, vazia = (x) => x === VAZIO;
     if (situacao().ok) return;
+    oferecerAjuda();
     if (p.dica) {
-      const j = p.dica.casa;
+      const j = p.dica.casa, alvo = p.nivel.solucao[j];
       p.sel = j; p.anotar = false;
-      const alvo = s[j];
       p.dica = null; p.foco = null;
       if (p.v[j] !== alvo) colocar(alvo);
       return;
     }
-    const errada = p.v.findIndex((x, j) => !vazia(x) && regras.editavel(p.nivel, j) && x !== s[j]);
-    if (errada >= 0) {
-      p.foco = { casas: [errada], pistas: [], erro: true };
-      p.sel = errada;
+    const d = acharDica(cfg, p.nivel, p.v);
+    if (!d) return;
+    if (d.errada !== undefined) {
+      p.foco = { casas: [d.errada], pistas: [], erro: true };
+      p.sel = d.errada;
       atualizar();
       return avisar("Esta casa está errada. Apague e reveja as pistas em volta.", true);
     }
-    let d = p.nivel.dicas.find(([j]) => p.v[j] !== s[j]);
-    if (!d) {
-      const livres = s.map((x, j) => j).filter((j) => regras.editavel(p.nivel, j) && p.v[j] !== s[j] && !(cfg.soPositivas && s[j] === 0));
-      if (!livres.length) return;
-      const presos = (j) => new Set(regras.linhaColuna(p.nivel.n, j).map((k) => p.v[k]).filter((x) => !vazia(x))).size;
-      d = [livres.sort((a, b) => presos(b) - presos(a))[0], []];
-    }
-    p.dica = { casa: d[0] };
-    p.foco = { casas: [d[0]], pistas: d[1] };
-    p.sel = d[0];
+    p.dica = { casa: d.casa };
+    p.foco = { casas: [d.casa], pistas: d.pistas };
+    p.sel = d.casa;
     atualizar();
-    const nomes = d[1].map((k) => cfg.pistaTexto(p.nivel.pistas[k]));
-    avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna."
-      : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.`
-        : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.`
-          : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
+    visual.animar(-1);
+    avisar(textoDica(cfg, p.nivel, d.pistas) + " Toque em Dica de novo para preencher.");
     som.tocar("dica");
   }
 
   // ---------- desenho da tela de jogo ----------
-  function montarCasas() {
-    const n = p.nivel.n;
-    $("casas").innerHTML = "";
-    p.nivel.solucao.forEach((_, j) => {
-      const b = document.createElement("button");
-      b.className = "casa";
-      b.dataset.j = j;
-      b.onclick = () => {
-        p.sel = p.sel === j ? -1 : j;
-        if (p.foco && !p.foco.casas.includes(j)) { p.foco = null; p.dica = null; }
-        atualizar();
-        if (p.sel >= 0) { visual.animar(j); som.tocar("tocar", p.v[j]); }
-      };
-      b.onkeydown = (e) => {
-        const d = { ArrowUp: -n, ArrowDown: n, ArrowLeft: -1, ArrowRight: 1 }[e.key];
-        if (d === undefined || (Math.abs(d) === 1 && Math.floor((j + d) / n) !== Math.floor(j / n))) return;
-        const alvo = $("casas").children[j + d];
-        if (alvo) { e.preventDefault(); alvo.focus(); }
-      };
-      $("casas").append(b);
-    });
-  }
-
-  function montarTeclas() {
-    $("teclas").innerHTML = "";
-    for (const t of cfg.teclas(p.nivel.n)) {
-      const b = document.createElement("button");
-      b.className = "tecla";
-      b.innerHTML = t.html;
-      b.setAttribute("aria-label", t.nome);
-      b.dataset.v = t.v;
-      b.onclick = () => colocar(t.v);
-      $("teclas").append(b);
-    }
+  function tocarCasa(j) {
+    p.sel = p.sel === j ? -1 : j;
+    if (p.foco && !p.foco.casas.includes(j)) { p.foco = null; p.dica = null; }
+    atualizar();
+    if (p.sel >= 0) { visual.animar(j); som.tocar("tocar", p.v[j]); }
   }
 
   function atualizar() {
     const s = situacao(), n = p.nivel.n;
     visual.por({ v: p.v, notas: p.notas, sel: p.sel, foco: p.foco, ...s });
-    [...$("casas").children].forEach((b, j) => {
-      const pista = p.nivel.pistas[j], v = p.v[j];
-      b.setAttribute("aria-label", `Linha ${Math.floor(j / n) + 1}, coluna ${j % n + 1}` + (pista !== undefined ? `, pista ${cfg.pistaTexto(pista)}` : "") + (v === VAZIO ? "" : `, ${cfg.valorTexto(v)}`));
-      b.setAttribute("aria-pressed", p.sel === j);
-    });
+    rotularCasas($("casas"), cfg, p.nivel, p.v, p.sel);
     $("desfazer").classList.toggle("apagado", !p.passado.length);
     $("anotar").hidden = !cfg.anota;
     $("anotar").setAttribute("aria-pressed", p.anotar);
@@ -201,21 +179,14 @@ export function iniciar(cfg) {
     $("aviso").classList.toggle("ruim", !!ruim);
   }
 
-  function ajustar() {
-    if (!p || !visual) return;
-    const caixa = $("palco").getBoundingClientRect();
-    if (!caixa.width) return;
-    const { w, h } = visual.medir(caixa.width, caixa.height);
-    Object.assign($("quadro").style, { width: w + "px", height: h + "px" });
-    [...$("casas").children].forEach((b, j) => {
-      const r = visual.casa(j);
-      Object.assign(b.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
-    });
-  }
+  function ajustar() { if (p) encaixar($("palco"), $("quadro"), $("casas"), visual); }
 
   function laco(t) {
     if (!document.hidden) {
-      if (location.hash === "#jogo" && visual) visual.quadro(t / 1000);
+      const tela = document.body.dataset.tela;
+      if (tela === "jogo" && visual) visual.quadro(t / 1000);
+      if (tela === "aula") tutorial.quadro(t / 1000);
+      if (tela === "inicio") abertura(t / 1000);
       if (demo && $("regras").open) demo.passo(t / 1000);
     }
     rolando = requestAnimationFrame(laco);
@@ -250,7 +221,9 @@ export function iniciar(cfg) {
     const prox = NIVEIS.findIndex((_, i) => !dados.feitos["n" + i]);
     const i = prox < 0 ? 0 : prox;
     const c = capitulo(i);
-    $("jogar").textContent = Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
+    const novo = !tutorial.comecou();
+    $("jogar").innerHTML = novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
+    $("aprender-abrir").classList.toggle("novidade", !novo && tutorial.basicas.some((a) => dados.aulas[a.id] !== tutorial.FEITA));
     $("jogar").onclick = () => { som.acordar(); abrir("n" + i); };
     $("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
     $("som").setAttribute("aria-pressed", dados.som);
@@ -270,26 +243,51 @@ export function iniciar(cfg) {
     $("lista").querySelectorAll(".nivel").forEach((b) => { b.onclick = () => { som.acordar(); abrir("n" + b.dataset.i); }; });
   }
 
+  // Lista de aulas: as básicas primeiro, depois as que o jogo traz mais adiante.
+  function pintarAprender() {
+    const item = (a) => {
+      const feita = dados.aulas[a.id] === tutorial.FEITA, c = a.antes ? capitulo(a.antes) : null;
+      return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${c ? `<em>${c.nome} ${a.antes - c.de + 1}</em>` : ""}</span></button>`;
+    };
+    const depois = cfg.AULAS.filter((a) => a.antes);
+    $("aulas").innerHTML = `<section><h2>O básico</h2>${tutorial.basicas.map(item).join("")}</section>`
+      + (depois.length ? `<section><h2>Mais adiante</h2>${depois.map(item).join("")}</section>` : "");
+    $("aulas").querySelectorAll(".aula").forEach((b) => {
+      b.onclick = () => {
+        som.acordar();
+        const a = cfg.AULAS.find((x) => x.id === b.dataset.id), voltar = () => ir("aprender");
+        // tocar numa aula básica segue até a última; as outras são avulsas
+        const lista = a.antes ? [a] : tutorial.basicas.slice(tutorial.basicas.indexOf(a));
+        tutorial.comecar(lista, { texto: "Concluir", pular: false, aoTerminar: voltar, aoSair: voltar });
+      };
+    });
+  }
+
+  const TELAS = ["inicio", "niveis", "jogo", "aula", "aprender"];
   function ir(tela) {
     if (location.hash !== "#" + tela) location.hash = tela; else mostrar();
   }
   function mostrar() {
     let tela = location.hash.slice(1);
-    if (!["inicio", "niveis", "jogo"].includes(tela)) tela = "inicio";
+    if (!TELAS.includes(tela) || (tela === "aula" && !tutorial.ativo())) tela = "inicio";
     if (tela === "jogo" && !p) return abrir("n" + Math.min(dados.ultimo, NIVEIS.length - 1));
     document.body.dataset.tela = tela;
-    for (const t of ["inicio", "niveis", "jogo"]) $(t).hidden = t !== tela;
+    for (const t of TELAS) $(t).hidden = t !== tela;
     if (tela === "inicio") pintarInicio();
     if (tela === "niveis") pintarNiveis();
-    if (tela === "jogo") requestAnimationFrame(ajustar); else { clearTimeout(esperaFim); }
+    if (tela === "aprender") pintarAprender();
+    if (tela === "aula") requestAnimationFrame(tutorial.ajustar);
+    if (tela === "jogo") requestAnimationFrame(ajustar); else { clearTimeout(esperaFim); clearTimeout(esperaAjuda); }
     $(tela).scrollTop = 0;
   }
 
   // ---------- ligações ----------
+  const tutorial = criarTutorial({ cfg, calmo, som, dados, gravar, ir });
+  const abertura = criarAbertura($("vida"), cfg.cena, calmo);
   $("dia").onclick = () => { som.acordar(); abrir("d" + hoje()); };
   $("ver-niveis").onclick = () => ir("niveis");
   $("som").onclick = () => { dados.som = !dados.som; gravar(); pintarInicio(); som.acordar(); som.tocar("tocar", 3); };
-  document.querySelectorAll("[data-ir]").forEach((b) => { b.onclick = () => ir(b.dataset.ir); });
+  document.querySelectorAll("[data-ir]").forEach((b) => { b.onclick = () => { b.closest("dialog")?.close(); ir(b.dataset.ir); }; });
   document.querySelectorAll("[data-regras]").forEach((b) => { b.onclick = mostrarRegras; });
   document.querySelectorAll("[data-fechar]").forEach((b) => { b.onclick = () => b.closest("dialog").close(); });
   $("regras").addEventListener("close", () => { demo = null; });
@@ -298,7 +296,7 @@ export function iniciar(cfg) {
     if (!a) return avisar("Nada para desfazer.");
     p.v = a.v; p.notas = a.notas; p.foco = null; p.dica = null;
     dados.partidas[p.chave] = { v: p.v, notas: p.notas };
-    gravar(); atualizar(); som.tocar("apagar");
+    gravar(); atualizar(); oferecerAjuda(); som.tocar("apagar");
   };
   $("anotar").onclick = () => { p.anotar = !p.anotar; atualizar(); };
   $("dica").onclick = dica;
@@ -308,6 +306,7 @@ export function iniciar(cfg) {
     avisar("Tabuleiro limpo. Desfazer traz tudo de volta.");
   };
   addEventListener("keydown", (e) => {
+    if (document.body.dataset.tela === "aula") { const v = cfg.atalho?.(e.key, 9); if (v !== undefined) tutorial.tecla(v); return; }
     if (document.body.dataset.tela !== "jogo" || document.querySelector("dialog[open]")) return;
     if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO);
     else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $("desfazer").click();
@@ -318,7 +317,8 @@ export function iniciar(cfg) {
     const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
     if (janela) janela.close();
     else if (tela === "jogo") ir("niveis");
-    else if (tela === "niveis") ir("inicio");
+    else if (tela === "aula") tutorial.sair();
+    else if (tela === "niveis" || tela === "aprender") ir("inicio");
     else return;
     e.preventDefault();
   });

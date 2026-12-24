@@ -6,6 +6,7 @@
   --cenario:url("../assets/cenario.jpg"); --veu:rgb(214 236 236/.88); --fundo:#d6ecec;
   --tinta:#143c42; --tinta2:#3f646a; --titulo:#123c4a; --sombra-titulo:0 1px 14px rgb(255 255 255/.8);
   --acento:#0b6f8a; --acento-tinta:#fff; --botao2:#fdf8e8; --botao2-tinta:#143c42;
+  --trilho:rgb(20 60 66/.18);
   --cartao:#fdfbf1; --casa:#e4eedd; --feito:#4d9a4f; --feito-tinta:#fff;
   --tecla:#fdfbf1; --tecla-tinta:#143c42; --dialogo:#fdfbf1; --ruim:#b02a18; --raio:18px; --marca-raio:0 50% 50% 50%;
 }

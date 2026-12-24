@@ -11,12 +11,21 @@ h1,h2,p{margin:0}
 .pano{position:fixed;inset:0;background:var(--cenario) center 62%/cover}
 .pano::after{content:"";position:absolute;inset:0;background:var(--veu);transition:opacity .4s}
 body[data-tela=inicio] .pano::after{opacity:0}
+#vida{position:absolute;left:0;top:0;width:100%;height:100%}
 
 #inicio{justify-content:space-between}
 #inicio header{padding-top:7vh;text-align:center;color:var(--titulo)}
 #inicio h1{font:var(--peso-titulo) clamp(46px,15vw,72px)/1 var(--fonte-titulo);letter-spacing:var(--aperto);text-shadow:var(--sombra-titulo)}
 #inicio header p{margin:12px auto 0;max-width:19em;font-size:18px;font-weight:600;text-shadow:var(--sombra-titulo)}
 .botoes{display:grid;gap:10px}
+#inicio header{animation:chega .7s ease-out both}
+#inicio .botoes>*{animation:chega .55s ease-out both}
+#inicio .botoes>:nth-child(1){animation-delay:.15s}
+#inicio .botoes>:nth-child(2){animation-delay:.23s}
+#inicio .botoes>:nth-child(3){animation-delay:.31s}
+@keyframes chega{from{opacity:0;transform:translateY(18px)}}
+#jogar small{display:block;font-size:14px;font-weight:600;margin-top:2px}
+.novidade::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acento);margin-right:8px;vertical-align:1px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .botao{min-height:54px;border-radius:var(--raio);font-weight:700;font-size:17px;padding:8px 14px;background:var(--botao2);color:var(--botao2-tinta);transition:transform .12s}
 .botao.forte{min-height:64px;font-size:21px;background:var(--acento);color:var(--acento-tinta)}
@@ -28,7 +37,7 @@ body[data-tela=inicio] .pano::after{opacity:0}
 svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #som[aria-pressed=true] .mudo,#som[aria-pressed=false] .onda{display:none}
 
-#niveis{overflow-y:auto}
+#niveis,#aprender{overflow-y:auto}
 #lista{display:grid;gap:14px;padding:14px 0 24px}
 #lista section{background:var(--cartao);border-radius:var(--raio);padding:16px}
 #lista header{display:flex;justify-content:space-between;align-items:baseline}
@@ -40,6 +49,41 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;str
 .nivel.meio{border-color:var(--acento)}
 .nivel.ok{background:var(--feito);color:var(--feito-tinta)}
 
+#aulas{display:grid;gap:14px;padding:14px 0}
+#aulas section{background:var(--cartao);border-radius:var(--raio);padding:14px 12px 8px}
+#aulas h2{font:var(--peso-titulo) 21px/1.2 var(--fonte-titulo);padding:0 4px 6px}
+#aprender>.botao{margin-bottom:10px;flex:none}
+.aula{display:grid;grid-template-columns:44px 1fr;align-items:center;width:100%;min-height:62px;padding:6px 4px;text-align:left}
+.aula b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--casa);font-size:16px}
+.aula.ok b{background:var(--feito);color:var(--feito-tinta)}
+.aula span{color:var(--tinta2);font-size:15px;line-height:1.3}
+.aula strong{display:block;color:var(--tinta);font-size:17px}
+.aula em{display:block;font-style:normal;font-size:13px;font-weight:700}
+
+#aula-nome{text-align:center;font:var(--peso-titulo) 25px/1.2 var(--fonte-titulo);margin-top:4px}
+#aula .topo{grid-template-columns:64px 1fr 64px}
+#aula-pular{grid-column:3;height:48px;font-weight:700;font-size:16px;text-align:right;padding-right:4px}
+#aula-barra{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+#aula-barra i{height:7px;border-radius:4px;background:var(--trilho);overflow:hidden}
+#aula-barra b{display:block;height:100%;width:0;border-radius:4px;background:var(--acento);transition:width .35s}
+#aula-palco{flex:1;min-height:0;display:grid;place-items:center;margin:6px 0}
+#aula-quadro{position:relative}
+#aula-tela{display:block;width:100%;height:100%}
+#fala{min-height:104px;background:var(--cartao);border-radius:var(--raio);padding:12px 16px;display:grid;align-content:center;justify-items:center;text-align:center}
+#fala p{font-weight:600;font-size:17px;line-height:1.34}
+#fala.ruim p{color:var(--ruim)}
+#aula-ajuda{min-height:44px;padding:0 18px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#aula-acao{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin-top:10px;min-height:72px;align-items:center}
+#aula-acao .botao{min-height:60px;animation:chega .3s ease-out both}
+
+/* convite ao toque: anel que pulsa; parado, o anel continua visível */
+.chama{position:relative;z-index:1}
+.casa.chama{position:absolute}
+.chama::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;border:4px solid #ffc400;animation:anel 1.3s ease-in-out infinite}
+.casa.chama::before{content:"";position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:rgb(255 255 255/.75);box-shadow:0 0 0 3px rgb(0 0 0/.25);animation:toque 1.3s ease-in-out infinite}
+@keyframes anel{50%{transform:scale(1.07);opacity:.65}}
+@keyframes toque{0%{transform:scale(.55);opacity:0}40%{opacity:.8}100%{transform:scale(1.15);opacity:0}}
+
 #palco{flex:1;min-height:0;display:grid;place-items:center;margin:4px -8px}
 #quadro{position:relative}
 #tela,#demo{display:block;width:100%;height:100%}
@@ -50,7 +94,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;str
 .tecla{min-width:0;height:58px;border-radius:14px;background:var(--tecla);color:var(--tecla-tinta);font:700 26px/1 var(--fonte);display:grid;place-items:center;transition:transform .12s}
 .tecla img{height:46px;max-width:92%;object-fit:contain;pointer-events:none}
 .tecla.gasta{opacity:.38}
-#teclas.anotando .tecla{background:var(--casa);color:var(--tinta);font-size:19px;box-shadow:inset 0 0 0 2px var(--acento)}
+#teclas.anotando .tecla,#aula-acao.anotando .tecla{background:var(--casa);color:var(--tinta);font-size:19px;box-shadow:inset 0 0 0 2px var(--acento)}
 .ferramentas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
 .ferramenta{min-height:54px;border-radius:14px;background:var(--cartao);font-size:13px;font-weight:700;display:grid;place-items:center;align-content:center;gap:1px;transition:transform .12s}
 .ferramenta.apagado{color:var(--tinta2)}
@@ -66,5 +110,5 @@ dialog p{margin:10px 0;text-align:center}
 .vitrine{display:grid;place-items:center;margin-top:12px}
 #demo-texto{min-height:3em;font-weight:600}
 dialog .botao{width:100%;margin-top:8px}
-@media (max-height:640px){.tecla{height:50px}.ferramenta{min-height:46px}#aviso{min-height:38px;font-size:15px}}
+@media (max-height:640px){#fala{min-height:88px;padding:8px 14px}#fala p{font-size:16px}#aula-nome{font-size:21px;margin-top:0}.tecla{height:50px}.ferramenta{min-height:46px}#aviso{min-height:38px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

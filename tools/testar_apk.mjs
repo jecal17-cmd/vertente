@@ -1,11 +1,13 @@
 // Instala o APK de teste num emulador (ou celular ligado por USB) e joga uma partida de verdade.
-// node tools/testar_apk.mjs caminho/do/app.apk     (precisa do adb)
+// node tools/testar_apk.mjs novo.apk [anterior.apk]     (precisa do adb)
+// Com o APK anterior, primeiro joga nele e instala o novo por cima, para provar que o progresso continua.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { AULAS } from "../src/aulas.js";
 import { NIVEIS } from "../src/niveis.js";
 
-const APK = process.argv[2];
+const [APK, ANTERIOR] = process.argv.slice(2);
 const { appId } = JSON.parse(readFileSync("capacitor.config.json", "utf8"));
 const PACOTE = appId + ".teste";
 const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 26 });
@@ -62,14 +64,52 @@ async function tocarAte(seletor, fn, oque) {                // emulador lento à
 const voltar = () => sh("input keyevent 4");
 const emSegundoPlano = () => !sh("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'").includes(PACOTE);
 
+const guardado = () => js(`JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")}))`);
+const carregar = () => ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo iniciar");
+const { solucao, pistas } = NIVEIS[0];
+const jogadas = solucao.map((x, j) => [j, x]).filter(([j, x]) => !(appId.endsWith("cobertura") && (x === 0 || pistas[j] !== undefined)));
+const jogar = ([j, x]) => js(`(()=>{const c=document.querySelector('#casas .casa[data-j="${j}"]');if(c.getAttribute('aria-pressed')!=='true')c.click();document.querySelector('#teclas .tecla[data-v="${x}"]').click()})()`);
+async function fechar() {                                  // sai pela tecla Início e encerra o processo, como quem fecha pela lista de recentes
+  sh("input keyevent 3");                                  // ao pausar, o Android conclui a gravação
+  await ate(emSegundoPlano, "o app ir para o fundo");
+  ws?.close();
+  sh(`am force-stop ${PACOTE}`);
+}
+
 sh("cmd connectivity airplane-mode enable");
 sh("settings put global hide_error_dialogs 1");            // avisos do próprio emulador ficam por cima do app
-adb("install", "-r", APK);
 sh("logcat -c");
+
+if (ANTERIOR && existsSync(ANTERIOR)) {
+  adb("install", "-r", ANTERIOR);
+  const versao = () => sh(`dumpsys package ${PACOTE} | grep -E "versionCode|versionName"`).replace(/\s+/g, " ").replace(/ minSdk\S*| targetSdk\S*/g, "").trim();
+  const velha = versao();
+  abrir(); await ligar(); await carregar();
+  await js("document.getElementById('jogar').click()");
+  await espera(1200);
+  await js("document.querySelector('dialog[open] [data-fechar]')?.click(); if (document.body.dataset.tela === 'aula') document.getElementById('aula-pular').click()");
+  await ate(async () => (await tela()) === "jogo", "a versão anterior abrir o nível 1");
+  for (const q of jogadas) await jogar(q);
+  await ate(async () => (await guardado()).feitos.n0 === 1, "vencer o nível 1 na versão anterior");
+  const antes = await guardado();
+  await fechar();
+  adb("install", "-r", APK);                               // falha aqui se a assinatura ou o código da versão não servirem para atualizar
+  abrir(); await ligar(); await carregar();
+  await espera(1500); foto("0-atualizado");
+  assert.match(await js("document.getElementById('jogar').textContent"), /Continuar: .* 2$/, "o progresso não veio da versão anterior");
+  assert.deepEqual((await guardado()).partidas.n0, antes.partidas.n0);
+  await js("document.getElementById('jogar').click()");
+  await ate(async () => (await tela()) === "jogo", "quem já jogava seguir direto para o nível 2");
+  await fechar();
+  console.log(`  de ${velha}\n  para ${versao()}`);
+  passo("instala por cima da versão anterior e mantém o progresso");
+  sh(`pm clear ${PACOTE}`);                                // daqui em diante, como numa instalação nova
+} else adb("install", "-r", APK);
+
 const inicio = Date.now();
 abrir();
 await ligar();
-await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo iniciar");
+await carregar();
 console.log("  Android", sh("getprop ro.build.version.release"), "|", await js("navigator.userAgent.match(/Chrome.[0-9]+/)[0]"), "| tela", await js("innerWidth+'x'+innerHeight+' @'+devicePixelRatio"));
 // uma tela lisa vira um PNG pequeno: espera a primeira imagem aparecer e mede
 await ate(() => adb("exec-out", "screencap", "-p").length > 300e3, "a tela inicial aparecer", 40);
@@ -78,26 +118,44 @@ await espera(1500);
 foto("1-inicio");
 passo("abre em modo avião");
 
-await tocarAte("#jogar", async () => (await tela()) === "jogo" && (await janela()) === "regras", "o toque em Jogar abrir o nível 1");
-await espera(2500);
-foto("2-regras");
+// tutorial: o primeiro toque é de verdade; o resto vai pelo roteiro das aulas
+await tocarAte("#jogar", async () => (await tela()) === "aula", "o toque em Começar abrir o tutorial");
+await espera(1200); foto("2-tutorial");
+voltar(); await ate(async () => (await tela()) === "inicio", "Voltar sair do tutorial");
+await tocarAte("#jogar", async () => (await tela()) === "aula", "voltar ao tutorial");
+const naAula = (j) => js(`document.querySelector('#aula-casas .casa[data-j="${j}"]').click()`);
+const tecla = (x) => js(`document.querySelector('#aula-acao .tecla[data-v="${x}"]').click()`);
+for (const aula of AULAS.filter((a) => a.antes === 0)) for (const [i, p] of aula.passos.entries()) {
+  await ate(async () => (await js("document.getElementById('fala-texto').textContent")) === p.fala, `a aula ${aula.id} chegar ao passo ${i + 1}`);
+  if (p.toque !== undefined) { if (aula === AULAS[0] && !i) await tocar(`#aula-casas .casa[data-j="${p.toque}"]`); else await naAula(p.toque); }
+  if (p.conta) await tecla(p.conta[2]);
+  if (p.ponha) await tecla(p.ponha[1]);
+  if (p.anote) for (const x of p.anote[1]) await tecla(x);
+  if (p.marque) for (const j of p.marque.casas) { await naAula(j); await tecla(p.marque.valor); }
+  if (p.livre) for (let q = 0; q < 60 && !(await js("!!document.getElementById('aula-seguir')")) && (await js("!document.getElementById('aula-ajuda').hidden")); q++) await js("document.getElementById('aula-ajuda').click()");
+  await ate(() => js("!!document.getElementById('aula-seguir')"), `o passo ${i + 1} de ${aula.id} terminar`);
+  if (p.certo) assert.equal(await js("document.getElementById('fala-texto').textContent"), p.certo);
+  if (p.livre) { await espera(900); foto(`2-aula-${aula.id}`); }
+  await js("document.getElementById('aula-seguir').click()");
+}
+await ate(async () => (await tela()) === "jogo" && (await js("document.getElementById('titulo').textContent")).endsWith(" 1"), "o tutorial entregar o nível 1");
+passo("tutorial inteiro, com Voltar no meio");
+await js("document.querySelector('#jogo [data-regras]').click()");
+await ate(async () => (await janela()) === "regras", "abrir as regras");
+await espera(1500); foto("2-regras");
 voltar();
 await ate(async () => (await janela()) === "" && (await tela()) === "jogo", "Voltar fechar as regras");
-passo("toque em Jogar e Voltar nas regras");
+passo("regras em resumo");
 
 const fora = await js("[...document.querySelectorAll('#jogo button')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<-1||r.right>innerWidth+1||r.bottom>innerHeight+1||r.top<0)}).length");
 assert.equal(fora, 0, "há botões fora da tela");
-const { solucao, pistas } = NIVEIS[0];
-const jogadas = solucao.map((x, j) => [j, x]).filter(([j, x]) => !(appId.endsWith("cobertura") && (x === 0 || pistas[j] !== undefined)));
-await tocar(`.casa[data-j="${jogadas[0][0]}"]`);
-await tocar(`.tecla[data-v="${jogadas[0][1]}"]`);
-await ate(() => js(`JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")})).partidas.n0?.v[${jogadas[0][0]}]===${jogadas[0][1]}`), "a primeira jogada valer e ser salva");
+await tocar(`#casas .casa[data-j="${jogadas[0][0]}"]`);
+await tocar(`#teclas .tecla[data-v="${jogadas[0][1]}"]`);
+await ate(async () => (await guardado()).partidas.n0?.v[jogadas[0][0]] === jogadas[0][1], "a primeira jogada valer e ser salva");
 await espera(1200);
 foto("3-jogada");
 passo("primeira jogada com o dedo");
-for (const [j, x] of jogadas.slice(1)) {
-  await js(`(()=>{const c=document.querySelector('.casa[data-j="${j}"]');if(c.getAttribute('aria-pressed')!=='true')c.click();document.querySelector('.tecla[data-v="${x}"]').click()})()`);
-}
+for (const q of jogadas.slice(1)) await jogar(q);
 await espera(1300);
 foto("4-vitoria");
 await ate(async () => (await janela()) === "fim", "a vitória aparecer", 8);
@@ -106,23 +164,20 @@ passo("nível 1 vencido");
 
 // joga, sai do app na hora e encerra o processo, como quem fecha pela lista de recentes: nada pode se perder
 await js("document.querySelector('#fim [data-fechar]').click()");
-const cheias = () => js("[...document.querySelectorAll('.casa')].filter(c=>/altura|antena de|seta|redemoinho/.test(c.ariaLabel)).length");
+const cheias = () => js("[...document.querySelectorAll('#casas .casa')].filter(c=>/altura|antena de|seta|redemoinho/.test(c.ariaLabel)).length");
 const antesDeLimpar = await cheias();
 await tocarAte("#limpar", async () => (await cheias()) === 0, "Limpar esvaziar o tabuleiro");
 await tocarAte("#desfazer", async () => (await cheias()) === antesDeLimpar, "Desfazer trazer tudo de volta");
-const guardado = () => js(`JSON.stringify(JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")})).partidas)`);
 const antes = await guardado();
-sh("input keyevent 3");                                    // tecla Início: ao pausar, o Android conclui a gravação
-await ate(emSegundoPlano, "o app ir para o fundo");
-sh(`am force-stop ${PACOTE}`);
+await fechar();
 abrir();
 await ligar();
-await ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo reabrir");
+await carregar();
 assert.match(await js("document.getElementById('jogar').textContent"), /Continuar: .* 2$/);
-assert.equal(await guardado(), antes, "a última jogada se perdeu");
+assert.deepEqual(await guardado(), antes, "a última jogada se perdeu");
 passo("progresso guardado mesmo fechando o app logo depois de jogar");
 await tocarAte("#jogar", async () => (await tela()) === "jogo", "continuar no nível 2");
-await js("document.querySelector('[data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
+await js("document.querySelector('#jogo [data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
 
 voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela");
 voltar(); await ate(async () => (await tela()) === "niveis", "Voltar ir para os níveis");

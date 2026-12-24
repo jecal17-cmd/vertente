@@ -1,5 +1,7 @@
 // Liga as peças da Vertente: níveis, regras, visual, textos e sons.
+import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
+import { cena } from "./cena.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
 import { Visual, pronto } from "./visual.js";
@@ -8,7 +10,7 @@ const fontes = Promise.all(["900 30px 'Nunito Variable'", "400 30px 'Young Serif
 
 iniciar({
   id: "vertente",
-  NIVEIS, DIARIOS, regras, Visual,
+  NIVEIS, DIARIOS, AULAS, regras, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: true,
   capitulos: [
