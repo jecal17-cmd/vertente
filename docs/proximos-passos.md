@@ -2,7 +2,8 @@
 
 ## Agora
 
-- [x] Tutorial jogável e primeiros níveis mais suaves
+- [x] Tutorial jogável
+- [x] Nenhum nível exige chute; dica que explica o porquê; dificuldade que cresce por técnica
 - [ ] Testar com 5 a 10 pessoas (roteiro em [produto.md](produto.md))
 - [ ] Escolher qual dos três jogos segue
 

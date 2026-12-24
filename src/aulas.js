@@ -1,7 +1,7 @@
 // Aulas do tutorial: tabuleiros e falas. Não importa nada, para os testes lerem direto.
 //
 // Cada aula: id, nome, resumo, `antes` (0 = básica, antes da primeira partida; N = aparece antes do nível N + 1),
-// `nivel` (n, pistas, solucao, dicas), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
+// `nivel` (n, pistas, solucao), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
 //   toque: casa                    a pessoa toca na casa marcada (com `procure`, ela precisa achar a casa sozinha)
 //   ponha: [casa, valor]           escolhe o valor da casa; `erros` explica cada engano, com um `exemplo` de tabuleiro se ajudar
 //   conta: [casa, opções, certa]   prevê um número
@@ -34,6 +34,7 @@ export const AULAS = [
     passos: [
       { fala: "Cada linha tem as alturas 1, 2 e 3, sem repetir. Qual falta aqui?", ponha: [2, 1], casas: [0, 1], anima: -1, certo: "Certo: 3, 2 e 1." },
       { fala: "Nas colunas vale a mesma regra. E aqui?", ponha: [7, 3], casas: [1, 4], anima: -1, certo: "A coluna já tinha 2 e 1. Faltava o 3." },
+      { fala: "À linha faltam 2 e 3. À coluna faltam 1 e 2. Qual serve para as duas?", ponha: [3, 2], casas: [4, 0], anima: -1, certo: "É assim que se decide uma casa sem pista: cruzando linha e coluna." },
     ],
   },
   {
@@ -68,7 +69,7 @@ export const AULAS = [
   },
   {
     id: "vez", antes: 0, nome: "Sua vez", resumo: "Um terreno pequeno, sem ajuda",
-    nivel: { n: 3, pistas: { 0: 4, 1: 1 }, solucao: [3, 1, 2, 2, 3, 1, 1, 2, 3], dicas: [[1, [1]], [0, [0]], [2, []], [3, [0]]] },
+    nivel: { n: 3, pistas: { 0: 4, 1: 1 }, solucao: [3, 1, 2, 2, 3, 1, 1, 2, 3] },
     v: Array(9).fill(-1),
     passos: [
       { fala: "Agora é com você. Duas pistas bastam. Comece pela mais fácil.", livre: true, certo: "Você já sabe jogar. Os próximos terrenos são maiores." },

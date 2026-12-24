@@ -1,7 +1,8 @@
 // Telas, partida, salvamento, dica e desfazer. Igual nos três jogos: o que muda vem em `cfg` (ver jogo.js).
 import { criarAbertura } from "./abertura.js";
+import { comeco } from "./deducao.js";
 import { criarSom } from "./som.js";
-import { acharDica, encaixar, montarCasas, montarTeclas, rotularCasas, textoDica } from "./tabuleiro.js";
+import { acharDica, destacar, encaixar, montarCasas, montarTeclas, pintarMotivos, rotularCasas } from "./tabuleiro.js";
 import { criarTutorial } from "./tutorial.js";
 
 const $ = (id) => document.getElementById(id);
@@ -42,17 +43,16 @@ export function iniciar(cfg) {
     const n2 = nivel.n ** 2;
     p = {
       chave, i, diario, nivel, sel: -1, foco: null, dica: null, anotar: false, passado: [],
-      v: salvo?.v?.length === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
+      v: comeco(nivel).map((x, j) => (salvo?.v?.length === n2 && regras.editavel(nivel, j) ? salvo.v[j] : x)),
       notas: salvo?.notas?.length === n2 ? [...salvo.notas] : Array(n2).fill(0),
     };
-    p.v = p.v.map((x, j) => (regras.editavel(nivel, j) ? x : VAZIO));   // partida salva antes de o nível ganhar pistas
     if (!diario) dados.ultimo = i;
     gravar();
     visual = new Visual($("tela"), nivel, calmo);
     clearTimeout(esperaFim);
     montarCasas($("casas"), nivel, tocarCasa);
     montarTeclas($("teclas"), cfg.teclas(nivel.n), colocar);
-    if (i === 0 && p.v.every((x) => x === VAZIO)) p.foco = { casas: [], pistas: nivel.dicas[0][1] };   // o primeiro nível já diz por onde começar
+    if (i === 0 && intocado()) p.foco = acharDica(cfg, nivel, p.v).foco;   // o primeiro nível já diz por onde começar
     $("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
     ajustar();
     atualizar();
@@ -68,6 +68,7 @@ export function iniciar(cfg) {
     esperaAjuda = setTimeout(() => { if (location.hash === "#jogo" && !situacao().ok) $("dica").classList.add("chama"); }, 25000);
   }
 
+  const intocado = () => comeco(p.nivel).every((x, j) => x === p.v[j]);
   const situacao = () => regras.conferir(p.nivel, p.v);
 
   function mudar(fn) {
@@ -83,7 +84,7 @@ export function iniciar(cfg) {
 
   function colocar(valor) {
     if (p.sel < 0) return avisar("Toque numa casa primeiro.");
-    if (!regras.editavel(p.nivel, p.sel)) return avisar(cfg.textos.fixa);
+    if (!regras.editavel(p.nivel, p.sel)) return avisar(p.nivel.dadas.includes(p.sel) ? "Esta casa já veio pronta." : cfg.textos.fixa);
     const j = p.sel;
     if (p.anotar && valor !== VAZIO && cfg.anota) {
       if (p.v[j] !== VAZIO) return avisar("Apague a casa antes de anotar.");
@@ -122,38 +123,56 @@ export function iniciar(cfg) {
     esperaFim = setTimeout(() => { if (location.hash === "#jogo") $("fim").showModal(); }, calmo ? 300 : 2600);
   }
 
-  // ---------- dica: primeiro mostra onde olhar, depois preenche ----------
+  // ---------- dica: mostra onde olhar, depois explica o porquê e só então preenche ----------
   function dica() {
     if (situacao().ok) return;
     oferecerAjuda();
-    if (p.dica) {
-      const j = p.dica.casa, alvo = p.nivel.solucao[j];
-      p.sel = j; p.anotar = false;
-      p.dica = null; p.foco = null;
-      if (p.v[j] !== alvo) colocar(alvo);
-      return;
-    }
+    if (p.dica) return explicar();
     const d = acharDica(cfg, p.nivel, p.v);
     if (!d) return;
+    som.tocar("dica");
     if (d.errada !== undefined) {
       p.foco = { casas: [d.errada], pistas: [], erro: true };
       p.sel = d.errada;
       atualizar();
-      return avisar("Esta casa está errada. Apague e reveja as pistas em volta.", true);
+      return avisar(d.texto, true);
     }
-    p.dica = { casa: d.casa };
-    p.foco = { casas: [d.casa], pistas: d.pistas };
-    p.sel = d.casa;
+    p.dica = d;
+    p.foco = d.foco;
+    if (d.faixa) p.foco = { casas: [], pistas: [] };        // a casa certa só aparece na explicação
+    p.sel = d.faixa ? -1 : d.casa;
     atualizar();
     visual.animar(-1);
-    avisar(textoDica(cfg, p.nivel, d.pistas) + " Toque em Dica de novo para preencher.");
-    som.tocar("dica");
+    avisar(d.onde);
+  }
+  function explicar() {
+    const d = p.dica;
+    p.foco = d.foco; p.sel = d.casa;
+    atualizar();
+    visual.animar(-1);
+    pintarMotivos($("motivos"), cfg, p.nivel, d);
+    $("preencher").textContent = d.marcar ? "Marcar com o ponto" : "Preencher";
+    explicando(true);
+    $("preencher").focus({ preventScroll: true });
+  }
+  function explicando(sim) {
+    $("explica").hidden = !sim;
+    $("jogo").classList.toggle("explicando", sim);
+    destacar($("casas"), p.dica && (sim ? p.dica : { faixa: p.dica.faixa }));
+    ajustar();
+  }
+  function preencher() {
+    const d = p.dica;
+    p.anotar = false;
+    if (d.marcar) { mudar(() => { for (const j of d.marcar) p.v[j] = d.valor; }); som.tocar("colocar", d.valor); return; }
+    p.sel = d.casa;
+    colocar(d.valor);
   }
 
   // ---------- desenho da tela de jogo ----------
   function tocarCasa(j) {
     p.sel = p.sel === j ? -1 : j;
-    if (p.foco && !p.foco.casas.includes(j)) { p.foco = null; p.dica = null; }
+    if (p.dica ? p.dica.casa !== j : p.foco && !p.foco.casas.includes(j)) { p.foco = null; p.dica = null; }
     atualizar();
     if (p.sel >= 0) { visual.animar(j); som.tocar("tocar", p.v[j]); }
   }
@@ -166,11 +185,15 @@ export function iniciar(cfg) {
     $("anotar").hidden = !cfg.anota;
     $("anotar").setAttribute("aria-pressed", p.anotar);
     $("teclas").classList.toggle("anotando", p.anotar);
+    $("dica").lastChild.textContent = p.dica ? "Por quê?" : "Dica";
+    explicando(false);
     const usados = {};
     p.v.forEach((x) => { usados[x] = (usados[x] || 0) + 1; });
     [...$("teclas").children].forEach((b) => b.classList.toggle("gasta", !!cfg.anota && usados[b.dataset.v] >= n));
     const licao = !p.diario && cfg.licoes[p.i];
-    avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa ? cfg.lerCasa(p.nivel, p.v, p.sel) || licao || "" : licao || (p.v.every((x) => x === VAZIO) ? cfg.textos.comeco : ""), s.repetidas.size > 0);
+    const cumpridas = cfg.anota && !s.completo && !intocado() && Object.values(s.estados).every((e) => e === "ok");
+    avisar(s.repetidas.size ? cfg.textos.repetida : (p.sel >= 0 && cfg.lerCasa(p.nivel, p.v, p.sel))
+      || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco : "")), s.repetidas.size > 0);
   }
 
   let ultimoAviso = "";
@@ -234,7 +257,7 @@ export function iniciar(cfg) {
     $("lista").innerHTML = cfg.capitulos.map((c) => {
       let feitos = 0, bolas = "";
       for (let i = c.de; i <= c.ate; i++) {
-        const ok = dados.feitos["n" + i], meio = !ok && dados.partidas["n" + i]?.v.some((x) => x !== VAZIO);
+        const ok = dados.feitos["n" + i], meio = !ok && dados.partidas["n" + i]?.v.some((x, j) => x !== VAZIO && regras.editavel(NIVEIS[i], j));
         feitos += ok ? 1 : 0;
         bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
       }
@@ -300,9 +323,11 @@ export function iniciar(cfg) {
   };
   $("anotar").onclick = () => { p.anotar = !p.anotar; atualizar(); };
   $("dica").onclick = dica;
+  $("preencher").onclick = preencher;
+  $("fechar-dica").onclick = () => { p.dica = null; p.foco = null; atualizar(); };
   $("limpar").onclick = () => {
-    if (p.v.every((x) => x === VAZIO) && p.notas.every((x) => !x)) return;
-    mudar(() => { p.v.fill(VAZIO); p.notas.fill(0); p.sel = -1; });
+    if (intocado() && p.notas.every((x) => !x)) return;
+    mudar(() => { p.v = comeco(p.nivel); p.notas.fill(0); p.sel = -1; });
     avisar("Tabuleiro limpo. Desfazer traz tudo de volta.");
   };
   addEventListener("keydown", (e) => {
@@ -316,6 +341,7 @@ export function iniciar(cfg) {
   addEventListener("voltar", (e) => {
     const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
     if (janela) janela.close();
+    else if (tela === "jogo" && p.dica) $("fechar-dica").click();
     else if (tela === "jogo") ir("niveis");
     else if (tela === "aula") tutorial.sair();
     else if (tela === "niveis" || tela === "aprender") ir("inicio");

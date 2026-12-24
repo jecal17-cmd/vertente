@@ -377,12 +377,12 @@ svg.ic {
   justify-items: center;
   text-align: center;
 }
-#fala p {
+#fala-texto {
   font-weight: 600;
   font-size: 17px;
   line-height: 1.34;
 }
-#fala.ruim p {
+#fala.ruim #fala-texto {
   color: var(--ruim);
 }
 #aula-ajuda {
@@ -522,6 +522,124 @@ svg.ic {
   font-size: 19px;
   box-shadow: inset 0 0 0 2px var(--acento);
 }
+.explicando #aviso,
+.explicando #teclas,
+.explicando .ferramentas {
+  display: none;
+}
+#explica {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 12px 14px 14px;
+  margin-top: 6px;
+}
+#motivos h2,
+#fala-texto h2 {
+  font: var(--peso-titulo) 19px/1.2 var(--fonte-titulo);
+  text-align: center;
+}
+#motivos ul,
+#fala-texto ul {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+}
+#motivos li,
+#fala-texto li {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+#motivos p,
+#fala-texto p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: center;
+}
+#motivos p .peca,
+#fala-texto p .peca {
+  margin: 0 0 0 8px;
+}
+.peca {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 8px;
+  margin-right: 5px;
+  display: grid;
+  place-items: center;
+  background: var(--tecla);
+  color: var(--tecla-tinta);
+  font: 700 16px/1 var(--fonte);
+  box-shadow: 0 0 0 1.5px var(--trilho);
+}
+.peca .seta {
+  width: 20px;
+  height: 20px;
+}
+.peca img,
+.peca .ant img {
+  height: 22px;
+  width: auto;
+}
+.peca .ant b {
+  font-size: 15px;
+}
+.peca + span,
+.letra + span {
+  margin-left: 4px;
+}
+.letra {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffc400;
+  color: #2b1d00;
+  font-size: 14px;
+  margin-right: 5px;
+}
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.dupla .botao {
+  min-height: 50px;
+  font-size: 16px;
+  padding: 0 6px;
+}
+.casa.faixa {
+  background: rgb(255 196 0/.17);
+  box-shadow: inset 0 0 0 1px rgb(255 196 0/.6);
+}
+.casa[data-letra]::after {
+  content: attr(data-letra);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: #ffc400;
+  color: #2b1d00;
+  font: 800 14px/26px var(--fonte);
+  text-align: center;
+}
 .ferramentas {
   display: grid;
   grid-auto-flow: column;
@@ -608,8 +726,12 @@ dialog .botao {
     min-height: 88px;
     padding: 8px 14px;
   }
-  #fala p {
+  #fala-texto {
     font-size: 16px;
+  }
+  #motivos li,
+  #fala-texto li {
+    font-size: 14px;
   }
   #aula-nome {
     font-size: 21px;
@@ -706,7 +828,7 @@ dialog .botao {
   <div class="topo"><button id="aula-voltar" class="redondo" aria-label="Sair do tutorial"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="aula-barra" aria-hidden="true"></div><button id="aula-pular">Pular</button></div>
   <h1 id="aula-nome"></h1>
   <div id="aula-palco"><div id="aula-quadro"><canvas id="aula-tela" aria-hidden="true"></canvas><div id="aula-casas" role="group" aria-label="Tabuleiro da aula"></div></div></div>
-  <div id="fala"><p id="fala-texto" aria-live="polite" aria-atomic="true"></p><button id="aula-ajuda" hidden>Me ajude</button></div>
+  <div id="fala"><div id="fala-texto" aria-live="polite" aria-atomic="true"></div><button id="aula-ajuda" hidden>Me ajude</button></div>
   <div id="aula-acao"></div>
 </main>
 
@@ -714,6 +836,7 @@ dialog .botao {
   <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
   <div id="palco"><div id="quadro"><canvas id="tela" aria-hidden="true"></canvas><div id="casas" role="group" aria-label="Tabuleiro"></div></div></div>
   <p id="aviso" aria-live="polite" aria-atomic="true"></p>
+  <section id="explica" aria-live="polite" hidden><div id="motivos"></div><div class="dupla"><button id="fechar-dica" class="botao">Eu preencho</button><button id="preencher" class="botao forte">Preencher</button></div></section>
   <div id="teclas"></div>
   <div class="ferramentas">
     <button id="desfazer" class="ferramenta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Desfazer</button>
@@ -727,7 +850,7 @@ dialog .botao {
   <h2 id="regras-t">Como jogar</h2>
   <div class="vitrine"><canvas id="demo" aria-hidden="true"></canvas></div>
   <p id="demo-texto"></p>
-  <ul><li>Preencha com alturas, sem repetir na linha nem na coluna.</li><li>A água cai numa casa e escorre para toda vizinha mais baixa, em cadeia.</li><li>A pista diz quantas casas molham, contando a primeira.</li></ul>
+  <ul><li>Preencha com alturas, sem repetir na linha nem na coluna.</li><li>A água cai numa casa e escorre para toda vizinha mais baixa, em cadeia.</li><li>A pista diz quantas casas molham, contando a primeira.</li><li>Nunca é preciso chutar: sempre há uma casa que dá para decidir. A Dica mostra qual e por quê.</li></ul>
   <button class="botao forte" data-fechar>Entendi</button>
   <button class="botao" data-ir="aprender">Abrir o tutorial</button>
 </dialog>
@@ -784,7 +907,8 @@ dialog .botao {
       v: [3, 2, -1, -1, 1, -1, -1, -1, -1],
       passos: [
         { fala: "Cada linha tem as alturas 1, 2 e 3, sem repetir. Qual falta aqui?", ponha: [2, 1], casas: [0, 1], anima: -1, certo: "Certo: 3, 2 e 1." },
-        { fala: "Nas colunas vale a mesma regra. E aqui?", ponha: [7, 3], casas: [1, 4], anima: -1, certo: "A coluna já tinha 2 e 1. Faltava o 3." }
+        { fala: "Nas colunas vale a mesma regra. E aqui?", ponha: [7, 3], casas: [1, 4], anima: -1, certo: "A coluna já tinha 2 e 1. Faltava o 3." },
+        { fala: "À linha faltam 2 e 3. À coluna faltam 1 e 2. Qual serve para as duas?", ponha: [3, 2], casas: [4, 0], anima: -1, certo: "É assim que se decide uma casa sem pista: cruzando linha e coluna." }
       ]
     },
     {
@@ -842,7 +966,7 @@ dialog .botao {
       antes: 0,
       nome: "Sua vez",
       resumo: "Um terreno pequeno, sem ajuda",
-      nivel: { n: 3, pistas: { 0: 4, 1: 1 }, solucao: [3, 1, 2, 2, 3, 1, 1, 2, 3], dicas: [[1, [1]], [0, [0]], [2, []], [3, [0]]] },
+      nivel: { n: 3, pistas: { 0: 4, 1: 1 }, solucao: [3, 1, 2, 2, 3, 1, 1, 2, 3] },
       v: Array(9).fill(-1),
       passos: [
         { fala: "Agora é com você. Duas pistas bastam. Comece pela mais fácil.", livre: true, certo: "Você já sabe jogar. Os próximos terrenos são maiores." }
@@ -940,6 +1064,118 @@ dialog .botao {
     return [ax + (bx - ax) * f, ay + (by - ay) * f, Math.atan2(by - ay, bx - ax)];
   }
 
+  // src/regras.js
+  var regras_exports = {};
+  __export(regras_exports, {
+    VAZIO: () => VAZIO,
+    conferir: () => conferir,
+    editavel: () => editavel,
+    estadoPista: () => estadoPista,
+    linhaColuna: () => linhaColuna,
+    molhar: () => molhar,
+    vizinhas: () => vizinhas
+  });
+  var VAZIO = -1;
+  var guardar = (f) => {
+    const g = [];
+    return (n, j) => {
+      var _a2;
+      return g[_a2 = n * 64 + j] ?? (g[_a2] = f(n, j));
+    };
+  };
+  var vizinhas = guardar((n, j) => {
+    const r = Math.floor(j / n), c = j % n, s = [];
+    if (r > 0) s.push(j - n);
+    if (c < n - 1) s.push(j + 1);
+    if (r < n - 1) s.push(j + n);
+    if (c > 0) s.push(j - 1);
+    return s;
+  });
+  var linhaColuna = guardar((n, j) => {
+    const r = Math.floor(j / n), c = j % n, s = [];
+    for (let k = 0; k < n; k++) {
+      if (k !== c) s.push(r * n + k);
+      if (k !== r) s.push(k * n + c);
+    }
+    return s;
+  });
+  function molhar(n, v, j) {
+    const ordem = /* @__PURE__ */ new Map();
+    if (v[j] === VAZIO) return ordem;
+    ordem.set(j, 0);
+    const fila = [j];
+    while (fila.length) {
+      const a = fila.shift();
+      for (const b of vizinhas(n, a)) {
+        if (v[b] !== VAZIO && v[b] < v[a] && !ordem.has(b)) {
+          ordem.set(b, ordem.get(a) + 1);
+          fila.push(b);
+        }
+      }
+    }
+    return ordem;
+  }
+  function estadoPista(n, v, j, pista) {
+    if (v[j] === VAZIO) return "aberta";
+    const m = molhar(n, v, j);
+    if (m.size > pista) return "erro";
+    for (const a of m.keys()) if (v[a] > 1 && vizinhas(n, a).some((b) => v[b] === VAZIO)) return "aberta";
+    return m.size === pista ? "ok" : "erro";
+  }
+  function conferir({ n, pistas }, v) {
+    const repetidas = /* @__PURE__ */ new Set();
+    v.forEach((x, j) => {
+      if (x !== VAZIO) {
+        for (const k of linhaColuna(n, j)) if (v[k] === x) repetidas.add(j);
+      }
+    });
+    const estados = {};
+    for (const [j, p] of Object.entries(pistas)) estados[j] = estadoPista(n, v, +j, p);
+    const completo = v.every((x) => x !== VAZIO);
+    return { repetidas, estados, completo, ok: completo && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
+  }
+  var editavel = ({ dadas }, j) => !(dadas == null ? void 0 : dadas.includes(j));
+
+  // src/deducao.js
+  var unicos = (l) => [...new Set(l.filter((k) => k !== void 0))];
+  function jogadasLatinas(n, v, valores, motivo) {
+    const guarda = /* @__PURE__ */ new Map(), por = (j, x) => {
+      const c = j * 8 + x;
+      if (!guarda.has(c)) guarda.set(c, motivo(j, x));
+      return guarda.get(c);
+    };
+    const saida = [];
+    v.forEach((atual, j) => {
+      if (atual !== VAZIO) return;
+      const sobra = valores.filter((x) => !por(j, x));
+      if (sobra.length !== 1) return;
+      const fora = valores.filter((x) => x !== sobra[0]).map((valor) => ({ valor, ...por(j, valor) })), pistas = unicos(fora.map((m) => m.pista));
+      saida.push({ tecnica: !pistas.length ? 1 : pistas.length === 1 && !fora.some((m) => m.dupla) ? 2 : 4, peso: fora.filter((m) => !m.repete).length, casa: j, valor: sobra[0], pistas, fora });
+    });
+    for (let k = 0; k < 2 * n; k++) {
+      const linha = k < n, casas2 = faixa(n, linha, linha ? k : k - n);
+      for (const x of valores) {
+        if (casas2.some((j) => v[j] === x)) continue;
+        const vazias = casas2.filter((j) => v[j] === VAZIO), cabe = vazias.filter((j) => !por(j, x));
+        if (cabe.length !== 1 || vazias.length === 1) continue;
+        const outras = vazias.filter((j) => j !== cabe[0]).map((casa) => {
+          const m = por(casa, x);
+          return { casa, ...m, texto: m.repete ? linha ? "a coluna já tem" : "a linha já tem" : m.texto };
+        });
+        const pistas = unicos(outras.map((m) => m.pista));
+        saida.push({ tecnica: pistas.length <= 1 && !outras.some((m) => m.dupla) ? 3 : 4, peso: outras.length + pistas.length, casa: cabe[0], valor: x, pistas, faixa: { linha, numero: linha ? k + 1 : k - n + 1, casas: casas2 }, outras });
+      }
+    }
+    return saida;
+  }
+  var faixa = (n, linha, i) => Array.from({ length: n }, (_, q) => linha ? i * n + q : q * n + i);
+  var repetida = (n, v, j, x) => linhaColuna(n, j).find((k) => v[k] === x);
+  var maisSimples = (lista, ate = 5) => lista.filter((o) => o.tecnica <= ate).sort((a, b) => a.tecnica - b.tecnica || a.peso - b.peso || a.casa - b.casa)[0] ?? null;
+  var comeco = (nivel) => nivel.solucao.map((x, j) => {
+    var _a2;
+    return ((_a2 = nivel.dadas) == null ? void 0 : _a2.includes(j)) ? x : VAZIO;
+  });
+
   // src/som.js
   function criarSom(sons, ligado) {
     let ctx = null;
@@ -974,7 +1210,7 @@ dialog .botao {
   }
 
   // src/tabuleiro.js
-  var VAZIO = -1;
+  var VAZIO2 = -1;
   function montarCasas(el, nivel, aoTocar) {
     const n = nivel.n;
     el.innerHTML = "";
@@ -1010,47 +1246,92 @@ dialog .botao {
   function rotularCasas(el, cfg, nivel, v, sel) {
     const n = nivel.n;
     [...el.children].forEach((b, j) => {
+      var _a2;
       const pista = nivel.pistas[j];
-      b.setAttribute("aria-label", `Linha ${Math.floor(j / n) + 1}, coluna ${j % n + 1}` + (pista !== void 0 ? `, pista ${cfg.pistaTexto(pista)}` : "") + (v[j] === VAZIO ? "" : `, ${cfg.valorTexto(v[j])}`));
+      b.setAttribute("aria-label", `Linha ${Math.floor(j / n) + 1}, coluna ${j % n + 1}` + (pista !== void 0 ? `, pista ${cfg.pistaTexto(pista)}` : "") + (v[j] === VAZIO2 ? "" : `, ${cfg.valorTexto(v[j])}`) + (((_a2 = nivel.dadas) == null ? void 0 : _a2.includes(j)) ? ", já veio pronta" : ""));
       b.setAttribute("aria-pressed", sel === j);
     });
   }
-  function encaixar(palco, quadro, casas, visual) {
+  function encaixar(palco, quadro, casas2, visual) {
     const caixa = palco.getBoundingClientRect();
     if (!caixa.width || !visual) return;
     const { w, h } = visual.medir(caixa.width, caixa.height);
     Object.assign(quadro.style, { width: w + "px", height: h + "px" });
-    [...casas.children].forEach((b, j) => {
+    [...casas2.children].forEach((b, j) => {
       const r = visual.casa(j);
       Object.assign(b.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
     });
   }
   function acharDica(cfg, nivel, v) {
-    const s = nivel.solucao, { regras } = cfg;
-    const errada = v.findIndex((x, j) => x !== VAZIO && regras.editavel(nivel, j) && x !== s[j]);
-    if (errada >= 0) return { errada };
-    const d = (nivel.dicas ?? []).find(([j]) => v[j] !== s[j]);
-    if (d) return { casa: d[0], pistas: d[1] };
-    const livres = s.map((_, j) => j).filter((j) => regras.editavel(nivel, j) && v[j] !== s[j] && !(cfg.soPositivas && s[j] === 0));
-    if (!livres.length) return null;
-    const presos = (j) => new Set(regras.linhaColuna(nivel.n, j).map((k) => v[k]).filter((x) => x !== VAZIO)).size;
-    return { casa: livres.sort((a, b) => presos(b) - presos(a))[0], pistas: [] };
+    const { regras, logica } = cfg, s = nivel.solucao;
+    const errada = v.findIndex((x, j) => x !== VAZIO2 && regras.editavel(nivel, j) && x !== s[j]);
+    if (errada >= 0) {
+      const certas = v.map((x, j) => x === s[j] ? x : VAZIO2), m = v[errada] === 0 && cfg.soPositivas ? null : logica.motivos(nivel, certas)(errada, v[errada]);
+      return { errada, texto: m ? `Esta casa está errada: ${m.texto}.` : "Esta casa está errada. Ainda não dava para saber: apague e volte a ela mais tarde." };
+    }
+    const o = maisSimples(logica.jogadas(nivel, v));
+    if (!o) return null;
+    const nomes = o.pistas.map((k) => cfg.pistaTexto(nivel.pistas[k])), pistas = !nomes.length ? "" : (nomes.length === 1 ? cfg.palavras.pista : cfg.palavras.pistas) + " " + juntar(nomes);
+    const letras = {}, itens = [], porTexto = /* @__PURE__ */ new Map();
+    const agrupar = (m, peca) => {
+      const chave = (peca === void 0 ? "casa " : "peça ") + m.texto;
+      if (!porTexto.has(chave)) {
+        porTexto.set(chave, { pecas: [], letra: "", texto: m.texto });
+        itens.push(porTexto.get(chave));
+      }
+      const item = porTexto.get(chave);
+      if (peca !== void 0) item.pecas.push(peca);
+      else {
+        if (!item.letra) item.letra = "ABCDEF"[Object.keys(letras).length && new Set(Object.values(letras)).size];
+        letras[m.casa] = item.letra;
+      }
+    };
+    const base = { casa: o.casa, valor: o.valor, marcar: o.marcar, itens, letras, foco: { casas: [o.casa], pistas: o.pistas } };
+    if (!o.faixa && o.marcar) {
+      o.fora.forEach((m) => agrupar(m, m.valor));
+      return { ...base, onde: "Olhe a casa marcada: cabe uma antena ali?", titulo: "Aqui não cabe antena", fim: "Nenhuma potência serve: marque com o ponto." };
+    }
+    if (!o.faixa) {
+      const repetidas = o.fora.filter((m) => m.repete).map((m) => m.valor);
+      if (repetidas.length) itens.push({ pecas: repetidas, letra: "", texto: repetidas.length > 1 ? "já estão na linha ou na coluna" : "já está na linha ou na coluna" });
+      o.fora.filter((m) => !m.repete).forEach((m) => agrupar(m, m.valor));
+      return { ...base, onde: pistas ? `Olhe a casa marcada e ${pistas}.` : "Olhe a casa marcada: a linha e a coluna já dizem o que falta.", titulo: pistas ? "Uma opção de cada vez" : "Cruze linha e coluna", fim: "Só sobra", sobra: o.valor };
+    }
+    const nome = `${o.faixa.linha ? "linha" : "coluna"} ${o.faixa.numero}`, faixa2 = o.faixa.casas, obvias = o.outras.filter((m) => m.obvio);
+    o.outras.filter((m) => !m.obvio).forEach((m) => agrupar(m));
+    if (obvias.length) itens.push({ pecas: [], letra: "", texto: `${itens.length ? "Nas demais" : "Nas outras casas"} há ${juntar([...new Set(obvias.map((m) => m.curto))])}.` });
+    (o.fora ?? []).forEach((m) => agrupar(m, m.valor));
+    const onde = `Na ${nome} falta ${cfg.palavras.peca(o.valor)}. Em que casa cabe?`;
+    if (o.marcar) return { ...base, faixa: faixa2, onde: `Na ${nome} falta a antena. Em que casa ela cabe?`, titulo: "Já se sabe a casa", fim: `A antena da ${nome} fica na casa marcada. A potência fica para depois, mas a ${o.faixa.linha ? "coluna" : "linha"} dela está fechada: marque com o ponto.` };
+    return { ...base, faixa: faixa2, onde, titulo: "Só cabe numa casa", fim: "Só resta a casa marcada:", sobra: o.valor };
   }
-  function textoDica(cfg, nivel, pistas) {
-    const nomes = pistas.map((k) => cfg.pistaTexto(nivel.pistas[k]));
-    return nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.";
+  var juntar = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1];
+  function pintarMotivos(el, cfg, nivel, d) {
+    const peca = (x) => {
+      const t = cfg.teclas(nivel.n).find((q) => q.v === x);
+      return `<span class="peca" role="img" aria-label="${t.nome}">${t.html}</span>`;
+    };
+    el.innerHTML = `<h2>${d.titulo}</h2><ul>${d.itens.map((i) => `<li>${i.pecas.map(peca).join("")}${i.letra ? `<b class="letra">${i.letra}</b>` : ""}<span>${i.texto}</span></li>`).join("")}</ul><p>${d.fim}${d.sobra !== void 0 ? " " + peca(d.sobra) : ""}</p>`;
+  }
+  function destacar(casas2, d) {
+    [...casas2.children].forEach((b, j) => {
+      var _a2, _b;
+      b.classList.toggle("faixa", !!((_a2 = d == null ? void 0 : d.faixa) == null ? void 0 : _a2.includes(j)));
+      if ((_b = d == null ? void 0 : d.letras) == null ? void 0 : _b[j]) b.dataset.letra = d.letras[j];
+      else delete b.dataset.letra;
+    });
   }
 
   // src/tutorial.js
   var $ = (id) => document.getElementById(id);
-  var VAZIO2 = -1;
+  var VAZIO3 = -1;
   var FEITA = 1;
   var PULADA = 2;
   function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
     const { AULAS: AULAS2, regras, Visual: Visual2 } = cfg;
     let fila = [], k = 0, i = 0, saida = null;
     let aula = null, passo = null, nivel = null, visual = null;
-    let v = [], notas = [], fixas = [], sel = VAZIO2, foco = null, dica = null, erros = 0, pronto2 = false, volta = null, espera = 0;
+    let v = [], notas = [], fixas = [], sel = VAZIO3, foco = null, dica = null, erros = 0, pronto2 = false, volta = null, espera = 0;
     const basicas = AULAS2.filter((a) => a.antes === 0);
     const pendentes = (n) => AULAS2.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || a.antes === n && !dados.feitos["n" + n] && !dados.partidas["n" + n]));
     const comecou = () => basicas.every((a) => dados.aulas[a.id]);
@@ -1065,9 +1346,10 @@ dialog .botao {
       aula = fila[k];
       i = 0;
       nivel = { ...aula.nivel };
+      dica = null;
       v = [...aula.v];
       notas = v.map(() => 0);
-      fixas = v.map((x) => x !== VAZIO2);
+      fixas = v.map((x) => x !== VAZIO3);
       visual = new Visual2($("aula-tela"), nivel, calmo);
       montarCasas($("aula-casas"), nivel, tocarCasa);
       $("aula-nome").textContent = aula.nome;
@@ -1079,9 +1361,9 @@ dialog .botao {
     function abrirPasso() {
       clearTimeout(espera);
       passo = aula.passos[i];
-      const [alvo] = passo.ponha ?? passo.anote ?? passo.conta ?? [VAZIO2];
+      const [alvo] = passo.ponha ?? passo.anote ?? passo.conta ?? [VAZIO3];
       if (passo.v) v = [...passo.v];
-      if (passo.livre) fixas = v.map((x) => x !== VAZIO2);
+      if (passo.livre) fixas = v.map((x) => x !== VAZIO3);
       nivel.pistas = passo.so ? Object.fromEntries(passo.so.map((j) => [j, aula.nivel.pistas[j]])) : aula.nivel.pistas;
       erros = 0;
       pronto2 = false;
@@ -1112,6 +1394,8 @@ dialog .botao {
       var _a2, _b;
       visual.por({ v, notas, sel, foco: pronto2 ? null : foco, ...regras.conferir(nivel, v) });
       rotularCasas($("aula-casas"), cfg, nivel, v, sel);
+      destacar($("aula-casas"), dica && (dica.explicada ? dica : { faixa: dica.faixa }));
+      $("aula-ajuda").textContent = !dica ? "Me ajude" : !dica.explicada ? "Por quê?" : dica.marcar ? "Marcar com o ponto" : "Preencher";
       const chama = pronto2 ? [] : passo.marque ? passo.marque.casas.filter((j) => v[j] !== passo.marque.valor && j !== sel) : passo.toque !== void 0 && (!passo.procure || erros > 1) ? [passo.toque] : [];
       [...$("aula-casas").children].forEach((b, j) => b.classList.toggle("chama", chama.includes(j)));
       const certa = ((_a2 = passo.ponha) == null ? void 0 : _a2[1]) ?? ((_b = passo.conta) == null ? void 0 : _b[2]) ?? (passo.marque && sel >= 0 ? passo.marque.valor : void 0);
@@ -1150,7 +1434,7 @@ dialog .botao {
         return acertar(passo.procure ? 0 : passo.tempo ?? 1500);
       }
       if (pronto2 || passo.livre || passo.marque) {
-        sel = sel === j && !passo.marque ? VAZIO2 : j;
+        sel = sel === j && !passo.marque ? VAZIO3 : j;
         if (foco && !foco.casas.includes(j)) {
           foco = null;
           dica = null;
@@ -1190,7 +1474,7 @@ dialog .botao {
         if (sel < 0) return falar("Primeiro toque numa das casas marcadas.", true);
         if (x !== passo.marque.valor || !passo.marque.casas.includes(sel)) return errar(passo.errado);
         por(sel, x);
-        sel = VAZIO2;
+        sel = VAZIO3;
         pintar();
         if (passo.marque.casas.every((j2) => v[j2] === x)) acertar(0);
         else falar(passo.fala);
@@ -1213,21 +1497,21 @@ dialog .botao {
     }
     function por(j, x) {
       v[j] = x;
-      if (x === VAZIO2) notas[j] = 0;
+      if (x === VAZIO3) notas[j] = 0;
       else if (cfg.anota) for (const q of regras.linhaColuna(nivel.n, j)) notas[q] &= ~(1 << x);
-      som.tocar(x === VAZIO2 ? "apagar" : "colocar", x);
+      som.tocar(x === VAZIO3 ? "apagar" : "colocar", x);
     }
     function jogar(x) {
       if (sel < 0) return falar("Toque numa casa primeiro.", true);
       if (!regras.editavel(nivel, sel) || fixas[sel]) return falar(cfg.textos.fixa, true);
-      por(sel, v[sel] === x ? VAZIO2 : x);
+      por(sel, v[sel] === x ? VAZIO3 : x);
       foco = null;
       dica = null;
       pintar();
       visual.animar(sel);
       const s = regras.conferir(nivel, v);
       if (s.ok) {
-        sel = VAZIO2;
+        sel = VAZIO3;
         pintar();
         visual.vitoria();
         som.tocar("vitoria");
@@ -1238,23 +1522,41 @@ dialog .botao {
       else falar(cfg.lerCasa(nivel, v, sel) || passo.fala);
     }
     function ajudar() {
+      if (pronto2) return;
+      if (dica == null ? void 0 : dica.explicada) {
+        const d2 = dica;
+        dica = null;
+        if (!d2.marcar) {
+          sel = d2.casa;
+          return jogar(d2.valor);
+        }
+        for (const j of d2.marcar) por(j, d2.valor);
+        foco = null;
+        sel = VAZIO3;
+        falar(passo.fala);
+        return pintar();
+      }
+      if (dica) {
+        dica.explicada = true;
+        foco = dica.foco;
+        sel = dica.casa;
+        pintar();
+        falar("");
+        pintarMotivos($("fala-texto"), cfg, nivel, dica);
+        return ajustar();
+      }
       const d = acharDica(cfg, nivel, v);
-      if (!d || pronto2) return;
+      if (!d) return;
       if (d.errada !== void 0) {
         sel = d.errada;
         foco = { casas: [sel], pistas: [], erro: true };
-        dica = null;
-        falar("Esta casa está errada. Toque no mesmo valor para apagar.", true);
+        falar(d.texto, true);
         return pintar();
       }
-      sel = d.casa;
-      if (dica === d.casa) {
-        dica = null;
-        return jogar(nivel.solucao[sel]);
-      }
-      dica = d.casa;
-      foco = { casas: [d.casa], pistas: d.pistas };
-      falar(textoDica(cfg, nivel, d.pistas) + " Toque de novo para preencher.");
+      dica = d;
+      foco = d.faixa ? { casas: [], pistas: [] } : d.foco;
+      sel = d.faixa ? VAZIO3 : d.casa;
+      falar(d.onde);
       som.tocar("dica");
       pintar();
     }
@@ -1338,7 +1640,7 @@ dialog .botao {
 
   // src/base.js
   var $2 = (id) => document.getElementById(id);
-  var VAZIO3 = -1;
+  var VAZIO4 = -1;
   function iniciar(cfg) {
     const { NIVEIS: NIVEIS2, DIARIOS: DIARIOS2, regras, Visual: Visual2 } = cfg;
     const CHAVE = cfg.id + ":v1";
@@ -1370,7 +1672,7 @@ dialog .botao {
     };
     const capitulo = (i) => cfg.capitulos.find((c) => i >= c.de && i <= c.ate);
     function abrir(chave) {
-      var _a2, _b;
+      var _a2;
       const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
       const nivel = diario ? doDia() : NIVEIS2[i];
       const aulas = tutorial.pendentes(i);
@@ -1390,17 +1692,19 @@ dialog .botao {
         dica: null,
         anotar: false,
         passado: [],
-        v: ((_a2 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a2.length) === n2 ? [...salvo.v] : Array(n2).fill(VAZIO3),
-        notas: ((_b = salvo == null ? void 0 : salvo.notas) == null ? void 0 : _b.length) === n2 ? [...salvo.notas] : Array(n2).fill(0)
+        v: comeco(nivel).map((x, j) => {
+          var _a3;
+          return ((_a3 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a3.length) === n2 && regras.editavel(nivel, j) ? salvo.v[j] : x;
+        }),
+        notas: ((_a2 = salvo == null ? void 0 : salvo.notas) == null ? void 0 : _a2.length) === n2 ? [...salvo.notas] : Array(n2).fill(0)
       };
-      p.v = p.v.map((x, j) => regras.editavel(nivel, j) ? x : VAZIO3);
       if (!diario) dados.ultimo = i;
       gravar();
       visual = new Visual2($2("tela"), nivel, calmo);
       clearTimeout(esperaFim);
       montarCasas($2("casas"), nivel, tocarCasa);
       montarTeclas($2("teclas"), cfg.teclas(nivel.n), colocar);
-      if (i === 0 && p.v.every((x) => x === VAZIO3)) p.foco = { casas: [], pistas: nivel.dicas[0][1] };
+      if (i === 0 && intocado()) p.foco = acharDica(cfg, nivel, p.v).foco;
       $2("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
       ajustar();
       atualizar();
@@ -1415,6 +1719,7 @@ dialog .botao {
         if (location.hash === "#jogo" && !situacao().ok) $2("dica").classList.add("chama");
       }, 25e3);
     }
+    const intocado = () => comeco(p.nivel).every((x, j) => x === p.v[j]);
     const situacao = () => regras.conferir(p.nivel, p.v);
     function mudar(fn) {
       p.passado.push({ v: [...p.v], notas: [...p.notas] });
@@ -1429,25 +1734,25 @@ dialog .botao {
     }
     function colocar(valor) {
       if (p.sel < 0) return avisar("Toque numa casa primeiro.");
-      if (!regras.editavel(p.nivel, p.sel)) return avisar(cfg.textos.fixa);
+      if (!regras.editavel(p.nivel, p.sel)) return avisar(p.nivel.dadas.includes(p.sel) ? "Esta casa já veio pronta." : cfg.textos.fixa);
       const j = p.sel;
-      if (p.anotar && valor !== VAZIO3 && cfg.anota) {
-        if (p.v[j] !== VAZIO3) return avisar("Apague a casa antes de anotar.");
+      if (p.anotar && valor !== VAZIO4 && cfg.anota) {
+        if (p.v[j] !== VAZIO4) return avisar("Apague a casa antes de anotar.");
         som.tocar("nota");
         return mudar(() => {
           p.notas[j] ^= 1 << valor;
         });
       }
-      if (p.v[j] === valor) valor = VAZIO3;
+      if (p.v[j] === valor) valor = VAZIO4;
       mudar(() => {
         p.v[j] = valor;
-        if (valor === VAZIO3) {
+        if (valor === VAZIO4) {
           p.notas[j] = 0;
           return;
         }
         if (cfg.anota) for (const k of regras.linhaColuna(p.nivel.n, j)) p.notas[k] &= ~(1 << valor);
       });
-      som.tocar(valor === VAZIO3 ? "apagar" : "colocar", valor);
+      som.tocar(valor === VAZIO4 ? "apagar" : "colocar", valor);
       visual.animar(j);
       const s = situacao();
       if (s.ok) vencer();
@@ -1477,34 +1782,57 @@ dialog .botao {
     function dica() {
       if (situacao().ok) return;
       oferecerAjuda();
-      if (p.dica) {
-        const j = p.dica.casa, alvo = p.nivel.solucao[j];
-        p.sel = j;
-        p.anotar = false;
-        p.dica = null;
-        p.foco = null;
-        if (p.v[j] !== alvo) colocar(alvo);
-        return;
-      }
+      if (p.dica) return explicar();
       const d = acharDica(cfg, p.nivel, p.v);
       if (!d) return;
+      som.tocar("dica");
       if (d.errada !== void 0) {
         p.foco = { casas: [d.errada], pistas: [], erro: true };
         p.sel = d.errada;
         atualizar();
-        return avisar("Esta casa está errada. Apague e reveja as pistas em volta.", true);
+        return avisar(d.texto, true);
       }
-      p.dica = { casa: d.casa };
-      p.foco = { casas: [d.casa], pistas: d.pistas };
+      p.dica = d;
+      p.foco = d.foco;
+      if (d.faixa) p.foco = { casas: [], pistas: [] };
+      p.sel = d.faixa ? -1 : d.casa;
+      atualizar();
+      visual.animar(-1);
+      avisar(d.onde);
+    }
+    function explicar() {
+      const d = p.dica;
+      p.foco = d.foco;
       p.sel = d.casa;
       atualizar();
       visual.animar(-1);
-      avisar(textoDica(cfg, p.nivel, d.pistas) + " Toque em Dica de novo para preencher.");
-      som.tocar("dica");
+      pintarMotivos($2("motivos"), cfg, p.nivel, d);
+      $2("preencher").textContent = d.marcar ? "Marcar com o ponto" : "Preencher";
+      explicando(true);
+      $2("preencher").focus({ preventScroll: true });
+    }
+    function explicando(sim) {
+      $2("explica").hidden = !sim;
+      $2("jogo").classList.toggle("explicando", sim);
+      destacar($2("casas"), p.dica && (sim ? p.dica : { faixa: p.dica.faixa }));
+      ajustar();
+    }
+    function preencher() {
+      const d = p.dica;
+      p.anotar = false;
+      if (d.marcar) {
+        mudar(() => {
+          for (const j of d.marcar) p.v[j] = d.valor;
+        });
+        som.tocar("colocar", d.valor);
+        return;
+      }
+      p.sel = d.casa;
+      colocar(d.valor);
     }
     function tocarCasa(j) {
       p.sel = p.sel === j ? -1 : j;
-      if (p.foco && !p.foco.casas.includes(j)) {
+      if (p.dica ? p.dica.casa !== j : p.foco && !p.foco.casas.includes(j)) {
         p.foco = null;
         p.dica = null;
       }
@@ -1522,13 +1850,16 @@ dialog .botao {
       $2("anotar").hidden = !cfg.anota;
       $2("anotar").setAttribute("aria-pressed", p.anotar);
       $2("teclas").classList.toggle("anotando", p.anotar);
+      $2("dica").lastChild.textContent = p.dica ? "Por quê?" : "Dica";
+      explicando(false);
       const usados = {};
       p.v.forEach((x) => {
         usados[x] = (usados[x] || 0) + 1;
       });
       [...$2("teclas").children].forEach((b) => b.classList.toggle("gasta", !!cfg.anota && usados[b.dataset.v] >= n));
       const licao = !p.diario && cfg.licoes[p.i];
-      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa ? cfg.lerCasa(p.nivel, p.v, p.sel) || licao || "" : licao || (p.v.every((x) => x === VAZIO3) ? cfg.textos.comeco : ""), s.repetidas.size > 0);
+      const cumpridas = cfg.anota && !s.completo && !intocado() && Object.values(s.estados).every((e) => e === "ok");
+      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa(p.nivel, p.v, p.sel) || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco : "")), s.repetidas.size > 0);
     }
     let ultimoAviso = "";
     function avisar(texto, ruim) {
@@ -1590,7 +1921,7 @@ dialog .botao {
         var _a2;
         let feitos = 0, bolas = "";
         for (let i = c.de; i <= c.ate; i++) {
-          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x) => x !== VAZIO3));
+          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x, j) => x !== VAZIO4 && regras.editavel(NIVEIS2[i], j)));
           feitos += ok ? 1 : 0;
           bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
         }
@@ -1689,10 +2020,16 @@ dialog .botao {
       atualizar();
     };
     $2("dica").onclick = dica;
+    $2("preencher").onclick = preencher;
+    $2("fechar-dica").onclick = () => {
+      p.dica = null;
+      p.foco = null;
+      atualizar();
+    };
     $2("limpar").onclick = () => {
-      if (p.v.every((x) => x === VAZIO3) && p.notas.every((x) => !x)) return;
+      if (intocado() && p.notas.every((x) => !x)) return;
       mudar(() => {
-        p.v.fill(VAZIO3);
+        p.v = comeco(p.nivel);
         p.notas.fill(0);
         p.sel = -1;
       });
@@ -1706,7 +2043,7 @@ dialog .botao {
         return;
       }
       if (document.body.dataset.tela !== "jogo" || document.querySelector("dialog[open]")) return;
-      if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO3);
+      if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO4);
       else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $2("desfazer").click();
       else {
         const v = (_b = cfg.atalho) == null ? void 0 : _b.call(cfg, e.key, p.nivel.n);
@@ -1716,6 +2053,7 @@ dialog .botao {
     addEventListener("voltar", (e) => {
       const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
       if (janela) janela.close();
+      else if (tela === "jogo" && p.dica) $2("fechar-dica").click();
       else if (tela === "jogo") ir("niveis");
       else if (tela === "aula") tutorial.sair();
       else if (tela === "niveis" || tela === "aprender") ir("inicio");
@@ -1836,6 +2174,21 @@ dialog .botao {
       g.fill();
       this.texto(s, x, y + 0.5, tam, cor);
     }
+    cadeado(j, x, y, tam) {
+      var _a2;
+      if (!((_a2 = this.nivel.dadas) == null ? void 0 : _a2.includes(j))) return;
+      const g = this.g;
+      for (const cor of ["rgba(0,0,0,.45)", "#fff"]) {
+        const f = cor === "#fff" ? 0 : tam * 0.13;
+        g.strokeStyle = g.fillStyle = cor;
+        g.lineWidth = tam * 0.17 + f * 2;
+        g.beginPath();
+        g.arc(x, y - tam * 0.1, tam * 0.25, Math.PI, 0);
+        g.stroke();
+        this.caixa(x - tam * 0.4 - f, y - tam * 0.1 - f, tam * 0.8 + f * 2, tam * 0.6 + f * 2, tam * 0.12);
+        g.fill();
+      }
+    }
     soltar(lista) {
       if (!this.calmo) this.particulas.push(...lista.map((q) => ({ t0: this.t, vida: 1, g: 0, ...q })));
     }
@@ -1866,71 +2219,6 @@ dialog .botao {
       g.globalAlpha = 1;
     }
   };
-
-  // src/regras.js
-  var regras_exports = {};
-  __export(regras_exports, {
-    VAZIO: () => VAZIO4,
-    conferir: () => conferir,
-    editavel: () => editavel,
-    estadoPista: () => estadoPista,
-    linhaColuna: () => linhaColuna,
-    molhar: () => molhar,
-    vizinhas: () => vizinhas
-  });
-  var VAZIO4 = -1;
-  function vizinhas(n, j) {
-    const r = Math.floor(j / n), c = j % n, s = [];
-    if (r > 0) s.push(j - n);
-    if (c < n - 1) s.push(j + 1);
-    if (r < n - 1) s.push(j + n);
-    if (c > 0) s.push(j - 1);
-    return s;
-  }
-  function linhaColuna(n, j) {
-    const r = Math.floor(j / n), c = j % n, s = [];
-    for (let k = 0; k < n; k++) {
-      if (k !== c) s.push(r * n + k);
-      if (k !== r) s.push(k * n + c);
-    }
-    return s;
-  }
-  function molhar(n, v, j) {
-    const ordem = /* @__PURE__ */ new Map();
-    if (v[j] === VAZIO4) return ordem;
-    ordem.set(j, 0);
-    const fila = [j];
-    while (fila.length) {
-      const a = fila.shift();
-      for (const b of vizinhas(n, a)) {
-        if (v[b] !== VAZIO4 && v[b] < v[a] && !ordem.has(b)) {
-          ordem.set(b, ordem.get(a) + 1);
-          fila.push(b);
-        }
-      }
-    }
-    return ordem;
-  }
-  function estadoPista(n, v, j, pista) {
-    if (v[j] === VAZIO4) return "aberta";
-    const m = molhar(n, v, j);
-    if (m.size > pista) return "erro";
-    for (const a of m.keys()) if (v[a] > 1 && vizinhas(n, a).some((b) => v[b] === VAZIO4)) return "aberta";
-    return m.size === pista ? "ok" : "erro";
-  }
-  function conferir({ n, pistas }, v) {
-    const repetidas = /* @__PURE__ */ new Set();
-    v.forEach((x, j) => {
-      if (x !== VAZIO4) {
-        for (const k of linhaColuna(n, j)) if (v[k] === x) repetidas.add(j);
-      }
-    });
-    const estados = {};
-    for (const [j, p] of Object.entries(pistas)) estados[j] = estadoPista(n, v, +j, p);
-    const completo = v.every((x) => x !== VAZIO4);
-    return { repetidas, estados, completo, ok: completo && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
-  }
-  var editavel = () => true;
 
   // assets/arvore.webp
   var arvore_default = "data:image/webp;base64,UklGRuw3AABXRUJQVlA4WAoAAAAQAAAAEgEAPwEAQUxQSMoOAAAB8Idt/yKn/f89VqJECRJDY7i71r0NGqi7ux4Ud4f29cIroUqxF+7u7pYEiXtKXHZnd56P4wibmdnnzM5jXv9FhARJkuS2qbIbntWCXt7AAtAD4P8b/To+/Gisn4Gg2Tt7M7KL7pcWZmdentvO2wjQ4cudKCW7t2B4MPV4D7goMMm/9e0lyyLNpBO91oEoC2LZW40Ip8sWREWw4uQQIvGJ7tp/QL8urUIk6HFTRKWK+zq49PJN6N23a1MTWfSZebTQyYT8k2u+GuTlQrvDyJRGffuN2Hpi56dU2wo3JXpRhKXj31dy7Mz1QWZ1edeubPtu5IQrDrfAG/M/2H9XcHmpFu/pZyGHyHE5yNC1ktE9EFm96Gr6W9QQtUNE1cHiUbTwdCpDDcCyhpsJoXMKasSUQDpod5yhuiHlN95U4DUbUTPkP0EFQ0pQOzpneRHBDubyGmM8RTeGk/0UgF+fUUljkkZ2MOs5l1BTXu47aOldJyI6zr/tr+OTMOnaQqyscjb4eKtLT/LRa96uQu2aM1N/e3kFN4sI73GcaRi0zwjS2QmIntOPFIk1DBHVvyH5QUmO/88QPeX5nakO9ARrf9RP4pdWM/QQyz/008udqYNSb0OtF4gFvfSR9gec6EluD9DH7WRknhToHK+DmBJrXXcHGvbT0o6EUo9F6h89UtDDAu3jrbrHaIfHgSkheod1LnqeYnPdO5CazZinNTPWV+94k3ki4/SOv9ET3WTVOY54ZFwK0zmOIXreanixse5gDov0lQyPZL3OFIGxT61Lz7yy8tnYZhYX1qIn+rG+9O+eLKCrjtPvhTxgtkeSoCtnZkxIFSSnTE5+1xjgTU8sysJ0BP85NtlHdWdveM4DqZrspSOMLFLwqJ7uP9cDSe2lJ3U6KsBZXueBOE4s+v3orgUtG36utpl+pqAg98R/+nrinFaXWoWPqqchNZCTL7vM/vaZcrrB0POTXw/xuMNDK0XUGctG+UHgC6lOlLBiQVNPW15H3dG2esxpJ8q413N6mf1MACOqmc4UiEyolB+SsKCxB9B8wONf78oqvbbstd1Mh1B012rHap8+OypQb92g8ZPIvIccz5d+5vUx0DZG04RPLEFE/QU3a3pHakMd6rNHtHyK6AXUay9FaRa//2E9+lzU7JqaGK7NTeSFTtRxhcq0b3o10d7x5cdzULejwUhs6+I0t2F4kuk+TLj1mkVbJCLqP/WNb1m1RMvzNIC3umuJiQLjqQYPqak0dIX3/qSfdghZjzREva20w8MldPC+dliLdLDVRzMUIh1e005pIyTudNcQdJje14Bwp5sBKS5FGZBYYzEgzAADwrFWmiGbkGb74git8BshIG4M0gjD65AQhc3x2uDFWiTFLV20QMABxvR/nkba/fGq03h2FVLRLGFae7WvmPzDzugBN7RQlZ5nnUiRwgyrisSdYgwpCkwboB6BPzvZAynoIu9a9c77+qIKqQqs9FEL3yKki9rBqp0riYQh/hqgEp8hZV7rrBJzGWNkdWElT6rEF6QhJKlEN9IK8SW1VisjrAtTDctcB2GhWgGha0S6ovQZUMuuW+nqkjEQVLN3LlU1O9VWPcI2UVUIX4F6xN+hKqoiVWQwo4oMUJEvGVGFMEFNVlLFodZqMglp0vYtqMkjRMWplqrS9hpJy+K2Kl/sMraYoMh92xvU1bq0lpwdCdv3XqC2vktsSIwHQAO22M6IKdabVMYSFBr97BFGTFQMUXetYTM3bT9cQE4z2xGq2lWEzSamllQ7GGMErSas8FfpGv4Pd9hd7hJJYHm0Kq0hC6tZvXQdLBnl7x0QFBzow5VWpxERCQssW7N4y9GTe/77NMeLlltuROpoMDQx7/B0XntZfssYQ0ZNoVzx7LNhXBhZhBSG1Okcq5rz4AoSq/1sVw4/L0NagyE73tXkLl/ZkVwdx4Ld3bs8iuRGvf8Nco/ut0imdKx79EhBimWbmro3y3ua5MC6t9y7fGEn0uwBt4g5Q3NgvsWdM7E/qiY6SuIVz870WFYoINHUfqSQMStvITIkuhCT/ZUQ9F4ZQ8rdoWTOJvQ3AUmXbVYwOW762S41yUHRPA0HnUvkpzsDprheTEl4c8UzCq4dLEPqKQiUX+5E6q2bAbK8bUPqY72C3r8yxhjtXabKz+d5rUXy49pAWaKP0g9efsNXhoGZBgBW/XWA9ObhuzY0Ajqlzzi1/oi0R0Nv9ZG6Me/fDAK4KVhqzZ+MAtWtpZo/sKNBsI/kNWG3DULgF5JzNDuNQiwGKf+kb0eCl3MlGScYhOJl6fne7QaBGJC0VxYaATOiZKZ8R5QYAMresYC0/jcMQHEoBGSwXjUAq00FkCmeKjQA8ZYcndJEpN+/ZOhwC9EAROF73lI03crQEFjUWmpSYrkNSQ8p/wlsSB8HGgVqPmxA5F7GjMLuJlsX4sqndgNB+SgXgtcwAwE76EKSw1BQbX3AJkQ0DF0Qbb0fcBcNhc45FgD/bGMBno0B6FpsLAq81x8gsdxgRFkiQFKlwYjaJAMSjlcABt83GCG8DBCZZzCicjgAZBoMsobUc81gFOdi6vlWMBY9PzXV02y/odjdrGvqcpzkzTIDsRQ2gatfGodmtiey4S9KWW43CsvCh6GhPuPzjAH5j4OkL+cYgaLgTW+Zo/OtT5APKxnmBXK+Sv5/tOtpkLeXg/btIfF0OCigq5324mZ7UEJ0Hu1sbKyIoN20Fyv8FWGdSnvMNIMiP0DSnQjKeM1GebAJCumdRjnV7yoEPmGEc7ylUkKdSLfPgWKTbWSTHaqc8F2M6KL8a6ty4JEimmHbg8Edn7pJ8QrsSDy4hbnXPnrDeSAB3DWgaZ91FUioYvH4ABNwMOC15LSy0rTjxRRG+dIXvIGTgQmD+8ZGvX6XrD1wkYlCdVlRYc7G5/yAt3E3RJKi4tA/G/+aObKzL6iiqct7FynixxbBIYFWUNGwz/aWITW+AeobvIWc2KQBmpwhp0vdIPV5SyQncKb6HCDohtaqTnQK0hM7VGfkfeNB4K8iQcVWtYk6ygiK/6pNzHWKdrpfVZu4FEZPca6R2rQ8Q1C8Cap3+UWkppld6QSq+1IZEmPpM1b1ibxFDLaVJtCAO2kpnH+FgBZIErV6iIIxj1weiwdN4LNEmyGc/Xv1iVqPC5YSBRrxoWzUoDXJbQE6XGToYaY+atIK1se1dyPiiS7+ABD6j6chfG8G7fh5htaKUtdNef9losRg5e8MK/910Tmn1oqTzUBDeL+cJaCmrBrncqDCb6mIbng+3tp2c4W2jow7ngdtGbSwSGPl6lbuF8dbA0CHvwQtta1rDlr78+jXmZpazbZzMEDYJiYxWPk7ww63cJlLPKihIq0taE9z20VHU+0a2hzKfis+8Q5za8ul1QN8t2jnpzcfA21q7jwrRUOTEsK1TPdGfDb2Ac/UamZSYntH0Kw+LZ8975R/+xRN7zr0EHOrcF57q9OQrXaGyGTf5e4UNzoBmJ5N47qaI3X8r/8qu2uset8jTU2gZWMWpaO0peueA4Cuh9ANM3+IAYDwVXXI1Xs9AB4/j1w93dXk98KaEpTVdmTJm41B61pfuCiyhoo5HwTBAwemKy9KX3Q9daT1PpHru62gP8RcYTI6HO4NvOIJl3Ny3k4VJe40E8XynR+0MoFHGD47tYqho/D64hipk7pvozLtB6OhgaFX+X5Xj389F6WtmwgQsbIEFfvvIxIHz1/ac7fS4bQVX//rUR/wIK29xr73/ttPd/IGKUflKorSqXFSL45hWVw/k3PzmLS21c0AIOz5999/f1o5U2DVWMmZ3Cb9kt56+7VnO/mDx2t++owsdZl7HpN+sqzf1PD9mpLhUgup4b+W6pDDee99E+iUUdtKmOTn6dkpnUHO6K0q/joTmSMcHdZWo6TVm7uAftm0+5h1BTW1dbWVKUue7tfGG+TtmM/vhhoMgjGXEYgrAuXuYL/Pz1XbnfXrCzXXP+4TDjpnxNDEpKc6BYBCvb4pU4nMh5RsmvX7YP7PPy/68okA0HtD1qnE9EZAmUP+VYUCb6DN8U4VqBwHxBF/jv+hBrYtgjrMw0u5R8VoIE//g9z5NZA+4PE8zmTFAIF4z3DwPdQ0zY9CoF8KV041ARKxfMq1mABEGlrCcQ/8TBSVWFbw+3F1IpDpwFRuW4cX2tOJeaXIidoXTHQCn9o4dbljBkLpWcwHxzwg1dV86uMtaGUYlxCmWmilWzWPZdETQCsJ6TxiewixtLrAY6v5VSCWiAM8oj21NN2O7muPppbQ9RyiJIJaQtZyIC/cgERGcwNCFrk03ojum0tuEbaJQxSSS9MdHKIskt5NRB7zVlHUEn2CQ2Ejl5bnOIQjmlpaX0YOtqCWtjc4FNiGWuJu86AdtSRk8ih6UUvHQh4MopYuZTyKp6mlWw0PXqeWHgIPJlHLAMaDFdSShDzcH0Is3/D53QQxxLKUC3kDacW8C3k03x9JK1HpXKj5iFaGVnA5bVAYRytjapCHzim08pmNS8HmmUllpoNLwZIDSGW5iFzcHU4pjTYglwJvtqeU2DOcKHmCUobfRz46PiYUywrkFDiNULzOIC//IhSfUm5xnFB6idyuA0qjE7+fkJs1/elc3kFuhXNVMJVzNO9VIzdZxmAqz/LZhRx1zrfSyIe1yK9grGw4jWfHnUa+Ho4kEN8vq5jbIpO09r9B9PFoNkPOVo4mj5ijiMi1mTG81JU4wpOdjHEuGBM3tSaN4I12VENxm5Wyfy+0oTraJzem66K5VfV/mQrNiFj9vTdVrKhhqoElSTRhGl6OKoJ7vGjaNpwnyOG4s3re6ixuZLajKT6RXsdWdGJ8jwBzwCMHZb/7xJqy0kobQ1nTE2gq22Q2DFZ75a2Ahs/QpCrpsO16ygJtXt+ZI0gHq1gERDmh0pV/1w3raJba/Vxkl2R5K5PLZsKQUctTnQ2pXvdSOFl7mkNm/bHh72VfdvMFaQPvSnxklc4JlDp8EJU0Y/XWQ0f3r5vysI8JqHViLbpS/GEQGAUDPspxIBNK1/T1BgPh0FnLlkxLbAT/twhWUDgg/CgAALDLAJ0BKhMBQAE+MRaIQqIhIRbKLcwgAwSyt34x7G7gAZSiy/6brc5H9g/1POL4/8FvpeVXuF7S8w10r1sfrb2G/1m6jXmh/db1Y/Tn/ZPUV/rP/E63v9y/ZV/Y71cP/T7NP7v+mFp1nmH/C/h3+pvxa+e/wn/O8OfSPi35rAFPtT4DT8O0dv98S/33X0tV/2nfYIqMMyfikWeDXj3NuVJ8S7QQp14qry1FczUsIGD1pj5nrjiJBofbxWLYlypGOiBqcdkSXxTO9bbmfMGHgIjf+9O1sPrLHydUto/s011rcVJmFTQwjqDBmINiFbUMQKiwwzKbW9nUAr++r2o5k/p18fapuah5kFK6UUIQNdTmWzcZYmOYWegwrrf/Jdkg8cXEKs3npkFFPMXFyvUf+r+m6J5fCJvnYtiX6QEUTCZTCUNop5Ee247r4ymQwbpyRgz1Mb1/thxXehGxfpeOrbpnhRQWUFL8w639jMb756on/ahBKdcEab31TOt+QqbKep+70NP6137CZ3/n4+vHlN3cdhNq+hqrLo+yRkzs+SjFr3PeApipg008To4P8NuOxTXEGZLduZ5noHG3PuioFA25/Usn9yISK0gkZqNKpG0Zyz03HpSn5wdGd8OGbGfkKhJkMRZOvmRBktsPfjNfTGmkXXygUEMA+n4Ox3qoHVgVfHufOL+utY6b+v+WGcmT0gxu72Lah989sl7tCtEgw9wuwZBkyvORNz+/fYGras4tuPZ/fgo+/OfJtXwKYW98fH2JjbRbsfr/H8/Rr8BrBkGtJJoMN3FoOQg3Zazrs2/ehwetouOSPf17vkRiojqPIsNpJyJTHH+p7ZVfQLp2WPilUSuXOrLUaBQG4X2nunnJ8YOyycYb12cvyTaQn6YBPC4GKVIeQ5MuwMF9ZTeRnxaECdafQBnlnF8mtVnuluBLvgogwHm1go8IYgTWxJD+VcechLBqX+VPGM+2RSuqKcY+odVbXezAlzeHmlpfAWRwESaiFjLLl5PwmKoZWGqk9BkNy3spUDbCFOurizKsXBICyuZeimwqwTly9DRvE9kyIsd1x67vnkNh8u7PgWLOG+HREOWeO2w2pEhuNtyhwbrsCY6slrZ9hYat5TwoCp6KtfLrVcvFVNeOK1vkns+9EjJRcuHpJ3D029LXYrYnKJb9qW4lNrMmaO1Jn/GYb9JxKuU8Z5PPEuGEBeVWflpMHr59wzVb34HBGYb3IqmAQD1dIj/4aqLt94oyfBe8cEMBsJ6vn5eFenrgTJGyrYAk9gqo5DRnWLJIPlmzYHr6dBk7S5dbvtnT6DWkLFihRYaHEFPWCKvv+S7MhMjwm2Qz9pzgTr4eA8zcBdVfKk/lq+kjH6FMp1rHktyAKeW5nthRAEPzlgQ9Gfo3ExLW67uJfBQnX3GNKoVOoGtkixhXeHbS9OU2oYr2+RZym37YD8Ro0zBqxHQMmB3Uo0hy4yQ5bbfnj67CA3Wt8Wl1AEMW3a99HAn+R8c7Trye/9Gx9vZPmx7kE+nh/oOtOjkM7tRcYTP563GnOavrm9u5VDJFMafHeHyQ6tGCSyDluUXyTbdGHX4jlbYkZZoQec3C1tougkScyR+W45AsvGX99BgnEpGo00x7DVWS9Qy7j8kplLcj5wZyVwHY2Sw55crnK6kmzoo/V3xl43RvzI4BAO8t1B8CilZsQT3bIv/M1CKcz+BLu5JK5CqkbbaMK9gOSPEzFueXZEMlp4AXjgzjtiPq3oJylxSPVt6gPGehpQlJUXt6x1KXXCIHu3R+TdvFiMVWmr6p34yjA5SF1sCs36lqEhm/NglFvg8YETNZNjpKwv81IjKBo+XC4XLZlo0fNHgzymqoousOH0dJ/iix594SM1j1+Axc63qYOjwZPGSDWRh1l8iw7j2RAvm9FKgBV55+jjEFMMo5sqphZO68A1mfv8NmSrTWoG0XdNAjARLA/UtYkVCnnqMwx4e2Fca2wuD28STdv7YZi2NKgrrMJxhKdmgIGWfZ7bRHpo0SNz0cXaX/E+ojx/4zKbXADItO7m9CBvTAqocYr5deuKL4zKbXADQ+Wr/Jr3Txqp8YfYP9VjDVFF8ZlNrf+oU5/Q+dH/DdzlHbD30G3W7RzdwKTvTxnFDhofbxWIJ/vfos9FpqbJ/Q5t0mOHpftrG8GtEZ0FOdu4T9/+roAAD+/SQAgTMRffOieTwUTXd3qwZFPwvLecGxCVPhvl2iNIGMJX1/kxI9PeGN2kNNT+NvkmCQ0B+D+YiuArIc1Re7H11CbZ8vWteLWSzG7Zi91Ya+CM16zGfCf0n6Q0tlJuhA+OuaZ/mTf+CiTIOaDxLAiXyt8DLcNcijUmbKu3fx2k+Ubu37Ks9Phc6XcfeOSTYHr4yDkDMV6ZvyXYN8pyxympr7oBcndYHrBeDg69k2KyOzNLyiinYllT+XxYQlRgX3TfWJ3dpAsC9Sjbj0kxDClNxdLVV5pPc5KYFOXqP/ljyfkvCFk7av8khHNHgy/12KYmtnzykFn+rTIvsXEg/cT3QpEyTm+06+liHO+LwINo6PYwc0z8pQNtoEuggCHTkhE+k7wdztZdWu5CcXyTMz+L8MprYUAAEownYq+0Zk8gwslHqj5ZhzdOTyubmRCZu2ql8q7GIBKBAAHrQBzuPpKZ1flFR/I3dV1JGqPKx63yeN935lsiDcfDlfoTXW6yZIvzV4eICFL6isOrwD+vxP/1kv4aQo8m+kZacvYadA+RuHaG+Jj8kkwLVyjn2KB+vlKTMYxr3JMEoilA5v44xW+2eQNRgO64ZhUFd2UtS2vpOZJVNG1223lmFtzjUT4NEypu2gISc5o2DKf26UiyIiKo/7JZORgFmKLfIsjFl+TWd/PVjs77QtYYLp1b9yN6KoUluXqmMUReCMDsdLBr6P2jfmruRD9EOFHC1taHBnMHFh7cFpaM34gntBpLshhZdXMJhGivbeLqYQa7xOY6tTXcIyVh87JDCENFgz5Rhu8couyB/Nhj+TyGeyUIz+D0CFQZMKOQt8YRxFIlDFc7IOv77WLsSc76iIxEEM+c/0p6qQbU0G7TRoOdfwr+HIRbipYvSf4Q2mxvspwOT2g9UjGDv9Fvg+nIiQeQzB42NJJufYI0oAt+vRfPd63a2jsO52AUN3KmX5fmcTKSH8Z0uBWWWVddzM/tlvmFs7jjiU/VK5P5ZKfmkEWHZchN/sOQqVT7ca2aIWATDEGpNvHPD+MkgnhTwMoGn/PgYMv4Du973fWtgWGOjCJJ9oE/jKt6yQgiBtnR7U7ADblKL6yyyS86YR9e1aysaAQ55FVXW4sx5vAilqANnjGXn8BR0w7HraYOZUYStXnjYC0MhkfFB6eNkM9QZDgXW3Y6Otm7vxlDPH/WiHOXa/LVRHWpW0wGPHzmZRA6s6U/IW6CnVeYFaxMDnnZ9RpQEksLGWkDeik2AIpYQL1DC/W4aechNoMzvKaz3mqqu2pz48UuLbRZ1hNkAUeY2C7OYm7n5uisq7doyGDxBFDEZFORAhW+DbahgtZ1HvdIQdW/xYSBEfyxbV+IE/7gMpSrJZjrIU1sOtzZ21KIlrTXZuddmAQhlDeniucSYIGKTk+m+OvMnh57VVkQ8agIAGCQpQ9ochFqgPAWFejRCerPqTQAGKSXxdfMMINEgA1JpTtv7uLotRGKUfC5nk91sX+AE4IdhntFpIQpE2gYuTPmjduSi24YR9eh7ibxzVBTqHNkdD+8U4MyjPZNyZpcalMiL/Prm7ZXJbZBzyzD2tvpqVVpa8/tj9HNi9UYSJE3KmXQ2ub8DBbv9ziILngdamIPbiluzuyK+F1xwyXI8o0zwxQrubZzlj8IjFEZK3lpB6Z5jeGmeSbYZFbQaTKiKsCuWox/wOVMoBDipBU4M9nOESjHLxNy9RpeFhCkWp+vcLovBO4zvSE8mhC7CcsSVC2VSJlKRxlg8zKKCE4Thl8Hms5Hvo24wDJPsV+UyS097ZlQq4ZhBhWEC7fttGMaOyhw9/sD7gqWALsSjEW1iKzvQ159lqInzW2+nU32+HQRctnBfws5A6TUCSiDdwKuJqus4C7np0JSCZNlAemgmWCkbpsIrTRPNQoaKMXH/C5WpI/YnK+ks3b7xOnaRA8Q35EpRvTvVFFK7zR4Ajlfa8Ark7W/lYHwNIS5D8Hg2YRpCQQP78WKQHrE38BtZidUGMkG2D2nu9zrBSD1VMD0QqD5fAkz/LRd+CkaLzO4h1QkKOSLKZ6ZjIGP3fKZQVFz5CFa7e57jZI41/4a7yrtUDp6BepZsLkPT5elXGZznaxtO1RJv1ngyw5sjs3eOjtEQFp4MMVih+hfjnnMCT+cdzo+mODbYEuMnEHWBww8wggXeIqDWiF/FLwzYdA6sR9qiovqyTVuNf6zsYFkBUv80Zs35YPx8jGql13gpBESKJlsZ9bRWNz3VmfCGFwZxROEswuLDCUbd+5JH0dh+jbVb2U6fDDo/QePtuq7ZofmTIT3lCLsSgPnPg4iDn2KVyAgibNIsic6q21o/yPC2nbWQCeNIiCiDNFUsC5NM7NDS8tPxClWwBdgoaiZf+43e4dmyXPx9fQKNRl3O8GnScI4/u0UT3lljsH1THtFNtQdDrMgGWtd/phYOgRPrb3oUkBvxPSrrbGTrx9P/Owu699WoU6SFLzgrZ7UtIfaDB0L9gob7j3aZRBV18PkYoZWJMSCpUDWrnEm8V5bpcv3T/O2y2Iu1S8sTHLjNAaciAxbTDQbIXE9xfN11FHO2rGY1Q0XDbr5zP/gjQ524qPYhIrl07bIFtS1iUNH8DqKw/ms00QGCAldi3zMxXqwmCzsZydEtWvdZptSda2ABYNG5VPwgTE9AEgqbC4XfKhGmSQhM7hjkAgidSS54i+AXGHjDPwfZgv6WKOzLvgOlnRydyu+aaC584SXDY9Bg/ZFuKTlXsFvubbNZ4DhrgHDGgkCOZXYUZjchTIZJrnrACqz9uSdnuR5YjE9mYc75FDAFOEQn11QIoZhddQZwzImIldT7eEsXT2yneKxoPcDAxGexoTIHWC4pvsgtNA4JUcFwFpSHjPK3s65X1csFgvakzQrttlhzqRfrZSULACqkXvXnYAw3PlqMzNKOQxSfxJHmF6lB6GYaGH02DYoS145goDq8HTv6oGMzQZ1S428jgBSC2yu35XGdqo2WKQ2i3S4GIx+pu1Q7VChuWh7VLNER1tnBExpmib7xOw7ZlacgkF2sgigqLzEeju1B8FHQ9YUYvWZLDtytaWYDqG6Mx8Yz+arp0iNwsD151pr6SkP4eYz8AuRhKaWJLw46DmhL+8873ss11zEHP/TSP/P3TDXu+bRBW5B+fRusW1psIsK9QFP1JtzxPZdNkWKI4QoCtDXj1uNr51c/caC92AtYee0ORRSEz+bBmD7LaebT0LQSkgAk3pxlBuNLB14OhUZo+FFBQQJj5H/5mjzxdFbs8liPB3O0G72cI8mYbbyuJheZoj7BE2aRf48NeQYmahtQhI9KMfY6/ZbBupahr+EyD/j7CgQPmU1L0C/ht2xfoRKB4aRC0ysjcVnY/awA5k3ckjSYpYZMlbEbXStX236Tz9ktagDNRLbqRhanECOVPbTQ/bw5VjiBYPs3NZU7g9l5GyKSbVJ28mC3bwGPWIvzj+e+kwwr/z252YxBvE9ZygoGKRkqvd0yvqnqITMXrCSjt84PVFCBVY0Dd0Ai+B0S99e55I5GG+hW2zU2Zh/yKsObQSnweIjzQ3ju2Mvy386qT8GJLGDarY/XXZ4SYylinY9BWsaoTVjRvRd/8u+9jc1mA00DaBuoEuNtl71r8cDIeeWxs6aAT3kRkfnHtmV4sAJSU27XC+b9SjlNive/8J5FKgwJp563m6XKb0047DAO4ccm/i1WlQ6CbOik/+xFSaVNPDrYaoNI2U/lYVsSIcskJRu6miE7vpBgCZryueJxRvHrN7dzL6WBGOTYk5kqa7Acbc42iozrNY1aIzoDFmNnuLoL2TxKQqluZwuVK5DrOvQmMGqHnwN/WzYGBpr/QubB20HGIBxzfiPtefceDW4JuQBGnBp2vZJtrBj4LJm8JklTPnDCiT393IigLn3Cdqr/I5t4vO1o++P1w/CsHGkbFnojyCW4exBaOuYhfVlDXksV9eGrpd4J2Wg7CtnmY8w2efvtGivHnI0wQKr8S9UoK1NSLT1+RRsEjTh4t7PGiAb3JLUH8a5AMni/BI12C7i1TCnN4LTN0Tf0wrBGfZ/ThAeQRm6EC7a3yLpdjkDeTqLh9/zREr75gvdwszhr1t0idwa+RyS51QuidSmLFS7ZtTTV5IgBzwSxYB0oOkwsQ5Eg9pnCRmR9QVqIPObFaO2b4CYET8J/dQkqe8zqz4y+F8APy7Zm9NCnC5qL2+pYXMMSBUWyQDYQ13aBuqfOyX4UoD+KYTjWg4z8LS1D1kO+iiP1R6Rs8vmw+9WD+2ACL9Rb3pZqpfqQ5XoHgj4q6Z3TPSiuxWas8eoxRiK2fIYx8Sm78/UCO5sG8RAU3VSBsbMutPhmjp3w2t9V+D9GEfRl8XsCy+3OtNPglNFpLWS4V4k4/pHx5GHBw3K65e+trge6sqFePZcx+CBLIuA1aMCILfNYyEXrO1BkEVYaQLW/LFGsFxuwMIYR3g4iud+RcIsvi1gRUO3t680ZIfy0YQN3gTr8kLcP8tjIbkWYTOBmACR5cvwe/1JzKKabL7z+XpnY/7K57L8TAPhG+7+XpjLIj5K9j3MGRU6vJTEyckIaEfBHfP8z+N/H1XmMvxM9Yz3OSJhBjE9J5dlW7cFl758pxEkTn8rrE5Ic4OZgiwpq1uQX6zqcF0QUf68n/j6Mm3bxedIB7GfQlzpEaOCwi8x00GOfX5ABwb+qe72csWL+Woq61I/VP2rjJBQwE2P4WzYEXM4abG5ldZiS0pwoeEfyWlfd6PNeLx3xUJlfWOexuOg0FyXzE+ueEvJ4M0RFR73FFoK3r1bJyFMt78sbfHIUJ2vW5fgWl123FLcyr5Zi1u4S8L1KOP/0mDQyxnGVkIAeuyssU5o5sjxfsWN86xULZx/aB9cc+lVAUdmx1/4gegLy4IK+lSEHzhEmmXifWiWDC4bqjZgMvBFjwedUbKzWtWimFpo0o2KM1xXDDFGdqaqROvwypIQJZZmDT9aDaNuMcyMIRGhqQ9FxqC+V5tcCWmi2WGTw5hSd+Q+CXo9tyir4S54C8ziY/YFrmULCbmmf+MjE8m1RCEj+7tMpj3hxCgWooOeIBQxmAEVeguXkrnbIKQ2+Sc7FcgMnmQF/p1qrqtJCtMxRZMddGbHAVaNMKAGhpJ8fpHXe3WUbH9/mwYQhBYyTOywC1eYOjdQNxIteu0jLF733MlDNGBRcDPbDX2cD5VKSNbOyT5SSx+S8BrXhIGyv8T+bCO7s6ImMbFxg65L9D9P66RlOBxfmuSDMiw733CE1B2xiJeRPTlnDjz8L0XhqWzbZF81tba13lsDVIXLWMQlqs7Rqrrlr/zVPko0zWYFGBP04/QQsyAutdsB6YZImuQmINSTbuEXYioGp11lbJtz0pRl5f5j2KGCLZK0R6nFH/0BXdm3iBP0IFytiTyun8adrT5MDtu8oTUc4nXHBMsPEq24/9BLWJieO7EMZRDJAK1KMh2MuhigEhtfVVooy1SI6tAXfzcpTIkULTZkBF/m2G4hkUi2eqOAD/0XgC8Egv2zR4l5QCaGNqyS0HWXkTYh67Ow86xhe7MacEDkfMEjn9YvqScq0/JoxQUAvEVbUdoi+xLSe1LYkvbvQ3uFKdJDauVRBVqXTNAGQ51MHfwp4xFaQZ7MV1HS+Q4tc0XqxWoW/kJKpoTeU2GfSEM2g+Lrc3p6jh8xb01NH+P26e2JTxmQByPnh345j0QCLoBM9P938gViRcBJ22/Jtp7qEiHmodj6WJbbFxDFC2SOxFNnz+VG6meaFV/vwfcSNYwLk2nKBmQ/vJiaJg9AR/IiHsdZTHH97frD6/GXSH/++9hJLZ7X5xYxdDvHJKcLma7eC0fjtyrmOs15sRv0a3rD9lFq2jzVzfyk1MuhoHdOxsDiOH+pi9qq1cy8zo0vK4/tRgNqZ3ijuGVThrQXCrMcAxGornq7bgKRqp73woZbXDxzOosC6PeAq979C0ix15PTkGewWyT+zseSwxxGJvwEsWXaAeeX45vGMWDBHntmy9kUPrLKMDWgpT+4exGmIvLPGSwxcsGclCNnhjaJFTQQEN4SLYT/Px9g7KmrXiBXo+3nxF/SVq8JS5cEsCtkeJoA77dmgPfBLLPndH+edVY3XpGNV+99Rvn8nDZvXPHgp9be2TvrZ+rs116kmxgg9Uj8BpKVckO0Lmel8dGGqU7Uz6aFQC0gJPE363xzjgDNQsKPQyFCFFdxwNmicRzevnqH9NbaL8/rz+NclfN5oP479e0dlHNCWH+TNvA/UuNDzWAfc4Ut6RhQsTrYxO/c0TgEJxPxvtNYZg2pXCkWMbtZzYreTEbudbr6QHWX2Q9gsTPS1G/ON+XX5FVvePwKc3T8tskN51rGkVNZK2hgCOKbetOwwY3KkshpjzZFIwMAF+C8m8TFcDOsRxJe7RfK3yen1Bm2DOj88pa6RkolxzomqNJZm+m4qUawpUaMXqqbFvBEkNOOt9LS4SJr2R98URTzl4avWF12jdFxLJglvRKQnNcJ8PQQNsoA8a8MRPFZPEqEyCC3/iaiSZbGk3+G7HAY/P9F7bx+in5rnXcFdnFeAWD9lRwKL6biM2jDes0UYEKc8XuAehuxY7eEkX+IzDWI9sG5meOJu+H9VcksneL0zOpi3jtArwiypxLc5UkKjlTXZ7fEWhNgvqK1aph5sgK0eTOGpZRu4cnZ3qqGQrNNFCeT63FAx+y2G5NLMPH5Wxmj438Aqx3/dEYPMIqM/Vfx8asFEwmcJQyJYJ0qMM8n7wLnsiYAvo6IkZwe8PMfYPVSEnjlcDhFrciS2UIKL6TzgPnLMybyF5wTt3Ff8zkFH5JkjRf7xq13xqYqoK9ABJLs1awtqhcp1TqH+X1qDOr59Sw8JhlugKiuQ54diELPh3x/WiRCL1E3Gv/5NKQnA9Jx8AgRBREyGSNqRIwsjJjMCV1z414paqPL7D5SSZTD9ueY76kK86imvrakAX950IY26ra9k08PrLDhDkfHc6jknUtNmTh+UlKvKRrmWOZ8G6J7KKspTLrmCgV6cYfJ9HJgH7qk7S6nVC4rtA0mOsJLdkNJKgRoiWMy5HJb2cnfRU+9gQF3ZWUM0zQgrsp12mdU2ZH8rH5VNmKjUjV1B/u00jIvRzp6pOAT1JyGhXsfancS5KMo26hVvGLjo0qRi8yUBfkw2aMUQB0fxPWaCPEecHFGkq13AJfpBWVot9LaISIRT25EY8P122NAlJVYAthsmiMYKk5YcSZmmugDvJ7gFfwfTYvHu66nWJ1U0dsxml8fcLgpOJ1jRY6XthYjL/LajMBkHRa8qjU/HCQs9vGMQCRC5THnXdZcVp65GGx4QkCagLjtXZJIVduUM1qD9cDqozjFXMXRGr19D0lFmXsDP4Aft5PK8biGC0CzD3+Xt6QGWq9pzd7sx4CMQ4cNzIxXB7xxc1QFIOvZSeQKsI8IfvOr9eQF5Uhpy/ELMQzWIshzwv4/LSrlgGkDOrFxZBI+D5tnx6lHxg2Br3/T+s1TgmaF3/HOPX2dOhXMnWRxidGzGyQ+GSHXVIdR9ugu2u/NsmVh2ffH/ju3TeqlP9f7YOSVM6t2ISppDjibkDfd9VeCtLYrh53tuWVO+oFHscsnTKnVqTvqygGGKo6KQLOJA3aOdLU5Kl6VrR3Tc9WJs3FkKJ6sWtn/5eJpzaVwnIN37O6w4265pFTCi4sV/Gbj3HzPDdAOBatTGv2XM9cAMbk0AaV+vGZXFPAUigXRCbZd/NP/NqsM1GmUA0dANehZSXNkxENaj/BgBJhYie3+dadfzvGTytoLl/5ZLpBhFfCVhsP7qYBU94CGIYe+NrGZiPi/Y/xNG74DP1W0BTkizzsJvAeH2JUf5sZhEI9bmoo/RKE1i8Mo0XHTGTB5BQiUmSoTsHXXSTiHvKxZwO9knORiVBoCmmFv/4nIsBvEwlhKkE2DK6HMMZntK0ZqdA6JjnjGSE46JCLhrMk3GMqQXVl8DMKB9bgcWWOy72xxSTToNxhHZcKoKps4ODbCtlEBAKPqwaktkbJKerUzB5TCzNOFAtv6sUFfXzKDMgJPu+TO5YD9cDOhohbK4fsbmjU0HNWicSbPMgyLgNyR5xiUkD6BU/+YH0iIrWmA6alCvkU4aUnp7w9XX/sI/tCgzTFO4ViF88MIbIolTrfgDzmVGU54MyMa+FsdGZdf7V02Sdfe17ycehDWaydc3r0q8piRwoqp+AVo4EHDLpbrhuAeBuGBBCU5pSUfzdsuxumcKfxtJxrFmJaG9skBr2SAAzwnJbbbKJXihfHF+6b6TN2dKphXtZTM1gWggPv/ZCzZN2YSILFzzaE6U4+/7Fb7q6SI90TNixoULT5o/zu8/JSar2eweU+NvFlcPnrchDxuJIa+rOpNuZ1FUS56uu2dhDkwPt0mYnK2kPHezeNR8uCvcMQ/9zcOUc030mrUzP3T5xAMZuo/oDYNl5Baz88aJ+esf/gaUhuRxrZLhT8dnf3qVR6uGyUCx/ugMjdoRNADQPbT5YINIubO3rcT2yqKCpASr0ZBFtRZrRYow+/plEJ1oOG8mMEXpDBbPFOFWihdjJUtcOOonJ2zjSFqlxU8Tq+9mUCNN0tjQ7Z3dQuiY4nQDaZIIOiRtjppVtJKWoIDLaslj4VCC6iy84381Q64i/+ELA/QzOBXZdEyrOp5U+FzYy+ZBqniTaLsbmjEaSVt5+gDfixX1hHZmYvldiWDTeBz0B55j8wMAOVp1trQtGdbpUPyS9bUx1e+lSW6TDnvg87brs424IHjeZR+ERynrZ6LPWh4kN0KNWx9zXPLhCubLYVJFvTCYUTTcJqAwuvbs1cEsrGcwmMueJzslfr6f91WhGK5BMHAc7J4ex568JPXqoCy6l+GBeaVrFaH5BpT7eG+W2l/Nydb9LigMdul4L6Pv+8lOO9KcjxUt7CRTUWwQpzSFVId9cV3Y9phH3X2ba7ECGzIQdTm8saJg/fc/do8xqif1aLoKNRI3VB+7d/kNJFcoXMDAfkC9AXKUog+x3lMPfIvuoAVwRGp3AB5WLZpNdDdo8VoNWJXxxtmV6qPHUnwClrLV/+SXNMJicIQuw4gxc2R9msIhOvNS5K/Ji2SbdcQCIL0pSdRzQs5GxDtlq3GHlQLJYGsaPYs1OKbYVEmIU3FNn1jW0rNF4H3u+BVhCilC9vxF3B3tXefKJ+fbqryCbrKOeqv02ly+2CQc56Ww4bvo2IDD2hYLfgIgWtb1m+EjIM8rencWiXoL4Cn+ACHJaYtZ+kfghfg4onjA0+JzttsCaBRdE05mV3VAeGL23av8qVSK1pDSl6yPpDQ7E9HImqZCZc7DUiGm23loSDJrQZJOH6okXyhNiejup2Rw63Hzop2+rlMLciLqu+53v5eUbMRkYqjBDlLLHxuWlCe9CA1EssnNFqHs88K4gcJcFnOtROwEuhSCKZQ32GNApnFxd2gSHFw5ufFHREoianQKZElHllU+Wzt84tUjXrkWZAGId2U9MVEHOg8843dyFcequRxR+ufwwbjldnhGxm1rZqsWJHgKUs+IcB7tqtys11exhMXfmoK9jQ0gMCvR14zzq4K/E9uZC8aFm1d0IE+KgMEOiEAVjfwupuJV552fYiT/Geq6YOD3+hU0xRif1XH5H2yRQfjGhAK+y2xZFYuWxoOyKWGrqsUlK1AAsmm1byUCjMcaJBSSYk4CEVOwLz2BuyIiKkAznfaGqO0Z01QTNfDL8mrTY1tF0dc99q018OtfSZnnByiXHje+j6OeRazEczdpltBs5HW1aFuVXdNiLmrMkAh1dGMTEmp7KIF4AGtNRRhqSFkXnAyMAEkYtPc0GP5QaxfmtXaWEXNbuYsRJxPHmVXDKycppRu6tbSlsmV95V3ZDxu/jXBygasE8qZEHfmWhHA/oPuHsDWWIQxFGbmhe3Q5yOZ3DYogDyo1PVosxkyzqrBlAkpmouMjUHApaCT2l0vT6/bIH03hFdL7vS5HH2Y46/srQgHU+BLCT+WnADqlliN0tqsnBnKSs3zlvg6cJDHGl3gfg2SVkt20EUNRIU5M6lti/zNpfRMhfec6SyLdqSuzvE6Wdt7Ddx6Nd5UNneUKQLoQ4fH27cyrUqRBSI5YrAiIqPPm00ovE3yKzRLF1eGymkiT9ax0OXloVQRbFv1zbou/SAcY1xKEJK7B9KZeqhYyqi7b8GpKtFJJxu8Zh8McL3FaOSYojiMZ9ZbOijIUL4K/pNmYNkRwYTxnbP9YrLJZ76uMvujL4tAAu6lrJuMATMTJpA3yaX6cYAb8ce6NgsjxWB/XGim7oAmcCLphcVFx+BT879TdI2hQnua89ZU7J/3w87PGng697OXyXLvcLp7pvpRMZDNgP8klPp5Oay3Bmf5nn6s8WgMmODuTu49Uzrwe475jqHzgjT6eqByjGJlG+ceb0z+UuvDqIRpYdHyu7SWlEmYJswwhObSnBAim6aBConYi1LP9om+64yUDbgZE9PXaiaG62QHpr9olYY/EXrx5+GC/k1gbAIItfVCl7iydOzahc7MAO6xFVs62oJ9MJ5BVBVnLWnYamGfeJfLKvE1Bx0oIp0tf0SJXs184vUMzTOM8Nt2/yyj3JQT+BrBOB3KOjywfXcvQzUhcHMpb2/q2cvAbAgAATz80wRhmulonzuKF/3T9G9e+R6SCSKCuxa4PFfFbU/4q5mQl2pV2qP7oGAQ8NxFrv6UxSmGcXk8SItRIJGq0yzyD3LkRkLMJaWYVuyLiesP3/aPUgXKWD87FZLMyl7fq085esdCyn3NWKqWE1zj60gavGwgv9I0daQzHIxl3PDzdJ2j6Qdf08iADe8Fkqr0y+v8UT/vWPofxBlhgrSsA2j6KzftvI7byPE3eerwAAAAAFdOLMgceQYH+/O0hORDPpe/GwnzwQPcN+V1/TLTkfxwT/1GrbQJRgFqkhSAYmjhR8gDJeAIfu3CzakismLI1FoaKAInX3550C4qu9fVd5QLcgy+CWWQsa6R37ju58NH82f97TVVW/99sH4ZAAQhrgIZAdIGbFGOBte6MdR0k+DWSFltQ8uBtXtZWx7zcWZpxYzilT5YmnXTAVv4+MCKS2kKnUUZECaufDiHJrLJBV9N8nzjvdHHBNHlSUVDeds96gKUA25O/5EWOwrv0Y4ixtgnYs+DBFywuyW5thrFns3GYSZT2zvqr2Bc//wXgA7y4s058cLIjd66pSGC6GFYOfroY2ZYacXuNZHvtJ9SGzlqYXjdIwh/MoXOfjPKwIIae7FdIPxHtviPMvtZl6If5cob1cqpuxgWQfgDXZ1cdNm62J1Ke8m1sPTctplmAXhq4sFvNJduYlrG26HFBztH1y9Cxxcn3moHpr+7PfemOItyUJo8l1QMItWFRJSoIBPQ5/3zy80+x2bao9LPylGH43j0S8DbE5IlE/OHOrG/NGMzqY2PahDBQwbE2N6N+64znvZDUHY3crk7863sWYueDAs/ARmMoiX4HVQdHARFiLUEvDWy2NxgqeCMPtoMstEWSTd17pHMX+YEfIv1HssDz6jpQknb76bKsjvlekp+7jf0WmTchFZbB88IikYlNYUOs65326x8WPL1MQVjXOaS8B85f2vYenOZIGykmEceUB0KBieYmW5VmRlF5GjHWHiwXh6CugxsrRPAVqBksK54BVQbdvK5o9O4C/4jTYlCbOFGAMNV7iw/nyvrV5iZ+SWuCB0VyztrS0zT4igzqaJiJgVjbHn8Deb7NK8gFYL73VLUr8wMedIX2uPzibz6GdH1WRDb4toDEG8PsCAAA=";
@@ -1993,15 +2281,15 @@ dialog .botao {
       super.por(e);
       e.v.forEach((x, j) => {
         var _a2;
-        if (x !== (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO4)) this.nasceu[j] = this.t;
+        if (x !== (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO)) this.nasceu[j] = this.t;
       });
       if (this.agua && !this.agua.festa) {
-        if (e.sel !== this.agua.origem || e.v[e.sel] === VAZIO4) this.agua = null;
+        if (e.sel !== this.agua.origem || e.v[e.sel] === VAZIO) this.agua = null;
         else this.agua.ordem = molhar(this.n, e.v, e.sel);
       }
     }
     animar(j) {
-      if (this.e.sel !== j || this.e.v[j] === VAZIO4) {
+      if (this.e.sel !== j || this.e.v[j] === VAZIO) {
         this.agua = null;
         return;
       }
@@ -2040,15 +2328,15 @@ dialog .botao {
     bloco(j) {
       const { g, c, n, e } = this, x = this.topoX(j), y = this.topoY(j), v = e.v[j], r = c * 0.1;
       const base = this.y0 + (Math.floor(j / n) + 1) * c + (Math.floor(j / n) === n - 1 ? c * 0.24 : 0);
-      g.fillStyle = v === VAZIO4 ? "#c9b98c" : LADO[v];
+      g.fillStyle = v === VAZIO ? "#c9b98c" : LADO[v];
       this.caixa(x + 0.5, y + c * 0.5, c - 1, base - y - c * 0.5, [0, 0, r, r]);
       g.fill();
       g.fillStyle = "rgba(0,0,0,.13)";
       for (let k = y + c + c * 0.05; k < base - 2; k += c * DEGRAU) g.fillRect(x + 0.5, k, c - 1, Math.max(1, c * 0.018));
-      g.fillStyle = v === VAZIO4 ? "#efe6c6" : TOPO[v];
+      g.fillStyle = v === VAZIO ? "#efe6c6" : TOPO[v];
       this.caixa(x + 0.5, y + 0.5, c - 1, c - 1, r);
       g.fill();
-      if (v === VAZIO4) {
+      if (v === VAZIO) {
         g.setLineDash([c * 0.07, c * 0.07]);
         g.strokeStyle = "rgba(120,100,55,.38)";
         g.lineWidth = 1.5;
@@ -2079,7 +2367,7 @@ dialog .botao {
         this.caixa(x + 0.5, y + 0.5, c - 1, c - 1, r);
         g.fill();
       }
-      if (v !== VAZIO4) {
+      if (v !== VAZIO) {
         const k = this.calmo ? 1 : quique((this.t - this.nasceu[j]) / 0.45);
         this.sprite(img[ENFEITE[v]], x + c * 0.79, y + c * 0.76, c * 0.4 * Math.max(0.01, k), 0, 1 - this.nivelAgua(j) * 0.25);
       }
@@ -2120,7 +2408,7 @@ dialog .botao {
         const cheio = suave((t - this.agua.t0 - QUEDA - o * PASSO_AGUA - 0.12) / 0.26);
         if (!cheio) continue;
         for (const b of vizinhas(n, a)) {
-          if (e.v[b] === VAZIO4 || e.v[b] >= e.v[a]) continue;
+          if (e.v[b] === VAZIO || e.v[b] >= e.v[a]) continue;
           const ax = this.topoX(a) + c / 2, ay = this.topoY(a) + c / 2, bx = this.topoX(b) + c / 2, by = this.topoY(b) + c / 2;
           const px = ax + (bx - ax) * 0.3, py = ay + Math.sign(b - a) * (Math.abs(b - a) === n ? c * 0.3 : 0);
           const qx = bx - (bx - ax) * 0.3, qy = by - Math.sign(b - a) * (Math.abs(b - a) === n ? c * 0.3 : 0);
@@ -2161,7 +2449,7 @@ dialog .botao {
     rotulo(j) {
       var _a2;
       const { c, e, g } = this, x = this.topoX(j), y = this.topoY(j), v = e.v[j], pista = this.nivel.pistas[j];
-      if (v !== VAZIO4) {
+      if (v !== VAZIO) {
         const k = this.calmo ? 1 : quique((this.t - this.nasceu[j]) / 0.35);
         this.texto(v, x + c * 0.5, y + c * 0.53, c * 0.52 * Math.max(0.3, k), "#fff", e.repetidas.has(j) ? "#8f1f14" : "#173d33", c * 0.11, 900);
       } else if (e.notas[j]) {
@@ -2189,6 +2477,7 @@ dialog .botao {
     }
     marcas() {
       var _a2;
+      for (const j of this.nivel.dadas ?? []) this.cadeado(j, this.topoX(j) + this.c * 0.17, this.topoY(j) + this.c * 0.8, this.c * 0.2);
       const { g, c, e, t } = this, contorno = (j, cor, l) => {
         g.strokeStyle = cor;
         g.lineWidth = l;
@@ -2202,7 +2491,7 @@ dialog .botao {
       }
       if (this.agua && !this.agua.festa) {
         const qtd = [...this.agua.ordem.keys()].filter((j) => this.nivelAgua(j) > 0.4).length, o = this.agua.origem;
-        if (qtd) {
+        if (qtd && (e.estados[o] || !Object.keys(this.nivel.pistas).length)) {
           const fim = qtd === this.agua.ordem.size, est = e.estados[o];
           this.etiqueta(
             qtd === 1 ? "molhou 1" : `molhou ${qtd}`,
@@ -2287,102 +2576,215 @@ dialog .botao {
     });
   }
 
+  // src/logica.js
+  var logica_exports = {};
+  __export(logica_exports, {
+    dispensa: () => dispensa,
+    jogadas: () => jogadas,
+    motivos: () => motivos
+  });
+  var casas = (k) => k === 1 ? "1 casa" : `${k} casas`;
+  var quantos = (m) => {
+    let q = 0;
+    for (; m; m &= m - 1) q++;
+    return q;
+  };
+  var maior = (m) => 31 - Math.clz32(m);
+  function criarMotivo(nivel, v) {
+    const { n } = nivel, lista = Object.entries(nivel.pistas).map(([k, p]) => [+k, p]), pistaDe = new Map(lista);
+    const lin = (j) => Math.floor(j / n), col = (j) => j % n, todas = (2 << n) - 2;
+    const w = [...v], naLinha = Array(n).fill(0), naColuna = Array(n).fill(0);
+    const por = (j, x) => {
+      w[j] = x;
+      naLinha[lin(j)] |= 1 << x;
+      naColuna[col(j)] |= 1 << x;
+    };
+    const tirar = (j) => {
+      const b = ~(1 << w[j]);
+      naLinha[lin(j)] &= b;
+      naColuna[col(j)] &= b;
+      w[j] = VAZIO;
+    };
+    v.forEach((x, j) => {
+      if (x !== VAZIO) por(j, x);
+    });
+    const cabem = (j) => todas & ~(naLinha[lin(j)] | naColuna[col(j)]);
+    function minimo(a) {
+      const certas = /* @__PURE__ */ new Set([a]), fila = [a];
+      while (fila.length) {
+        const x = fila.pop();
+        for (const b of vizinhas(n, x)) {
+          if (certas.has(b)) continue;
+          if (w[b] !== VAZIO ? w[b] < w[x] : !(cabem(b) >> w[x])) {
+            certas.add(b);
+            if (w[b] !== VAZIO) fila.push(b);
+          }
+        }
+      }
+      let sobraLinha = 0, sobraColuna = 0;
+      for (const b of vizinhas(n, a)) if (w[b] === VAZIO && !certas.has(b)) {
+        if (lin(b) === lin(a)) sobraLinha++;
+        else sobraColuna++;
+      }
+      const maiores = todas & ~((2 << w[a]) - 1);
+      return certas.size + Math.max(0, sobraLinha - quantos(maiores & ~naLinha[lin(a)])) + Math.max(0, sobraColuna - quantos(maiores & ~naColuna[col(a)]));
+    }
+    function maximo(a) {
+      const teto = /* @__PURE__ */ new Map([[a, w[a]]]), fila = [a];
+      for (let i = 0; i < fila.length; i++) {
+        const h = teto.get(fila[i]);
+        for (const b of vizinhas(n, fila[i])) {
+          const m = w[b] !== VAZIO ? w[b] < h ? w[b] : 0 : Math.max(0, maior(cabem(b) & (1 << h) - 1));
+          if (m > (teto.get(b) ?? 0)) {
+            teto.set(b, m);
+            fila.push(b);
+          }
+        }
+      }
+      if (w[a] !== 2) return teto.size;
+      const baixas = vizinhas(n, a).filter((b) => teto.has(b));
+      return 1 + (baixas.some((b) => lin(b) === lin(a)) ? 1 : 0) + (baixas.some((b) => lin(b) !== lin(a)) ? 1 : 0);
+    }
+    function choca(a, p) {
+      const min = minimo(a);
+      if (min > p) return { min };
+      const max = maximo(a);
+      return max < p ? { max } : null;
+    }
+    function comEla(j, x) {
+      const p = pistaDe.get(j), c = p !== void 0 && choca(j, p);
+      if (c) return { pista: j, texto: c.min ? `molharia pelo menos ${casas(c.min)}, e a pista é ${p}` : `molharia no máximo ${casas(c.max)}, e a pista é ${p}` };
+      for (const [a, q] of lista) {
+        if (a === j || w[a] === VAZIO) continue;
+        const d = choca(a, q);
+        if (d) return { pista: a, texto: d.min ? `a água da pista ${q} molharia pelo menos ${casas(d.min)}` : `a água da pista ${q} molharia no máximo ${casas(d.max)}` };
+      }
+      for (const a of vizinhas(n, j)) {
+        const q = pistaDe.get(a);
+        if (q === void 0 || w[a] !== VAZIO) continue;
+        const alturas = cabem(a);
+        if (q !== 1 && quantos(alturas) > 2) continue;
+        let serve = false;
+        for (let h = 1; h <= n && !serve; h++) if (alturas >> h & 1) {
+          por(a, h);
+          serve = !choca(a, q);
+          tirar(a);
+        }
+        if (!serve) return { pista: a, dupla: q !== 1, texto: q === 1 ? "a casa da pista 1, ao lado, tem de ser mais baixa que todas as vizinhas" : `a casa da pista ${q}, ao lado, ficaria sem altura que sirva` };
+      }
+      return null;
+    }
+    return (j, x) => {
+      const k = repetida(n, v, j, x);
+      if (k !== void 0) return { repete: true, texto: lin(j) === lin(k) ? "já está na linha" : "já está na coluna" };
+      por(j, x);
+      const m = comEla(j, x);
+      tirar(j);
+      return m;
+    };
+  }
+  function jogadas(nivel, v) {
+    return jogadasLatinas(nivel.n, v, Array.from({ length: nivel.n }, (_, i) => i + 1), criarMotivo(nivel, v));
+  }
+  var motivos = criarMotivo;
+  var dispensa = () => false;
+
   // src/niveis.js
   var NIVEIS = [
-    { "n": 4, "grau": 1, "passos": 6, "pistas": { "0": 3, "1": 1, "2": 2, "4": 1, "8": 2, "10": 1, "14": 3 }, "solucao": [2, 1, 3, 4, 1, 2, 4, 3, 3, 4, 1, 2, 4, 3, 2, 1], "dicas": [[10, [10]], [1, [1]], [4, [4]], [15, []], [5, [1]], [6, [2, 10]], [7, []], [11, [10]], [14, [10, 14]], [0, [1]], [2, [1, 2]], [3, [2]], [8, [4, 8]], [9, [8, 10]], [12, [8]], [13, [14]]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 9, "pistas": { "0": 1, "5": 8, "8": 5, "12": 1, "14": 10 }, "solucao": [2, 3, 1, 4, 3, 4, 2, 1, 4, 1, 3, 2, 1, 2, 4, 3], "dicas": [[9, [5]], [8, [8, 12]], [5, [5]], [4, [0, 8]], [3, []], [10, [14]], [11, []], [14, [14]], [15, [14]], [1, [0, 5]], [6, [5]], [7, []], [12, [12]], [13, [12]], [0, [0]], [2, []]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 6, "pistas": { "0": 8, "3": 1, "4": 4, "5": 1, "11": 4 }, "solucao": [4, 3, 2, 1, 3, 1, 4, 2, 2, 4, 1, 3, 1, 2, 3, 4], "dicas": [[5, [5]], [0, [0]], [1, [0, 5]], [2, [3]], [3, [3]], [4, [0, 4, 5]], [6, [5]], [7, [3]], [8, [4]], [9, [5]], [10, []], [11, [11]], [12, []], [13, []], [14, []], [15, []]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 4, "pistas": { "2": 4, "3": 1, "4": 1, "5": 6, "10": 1, "14": 4 }, "solucao": [2, 4, 3, 1, 1, 3, 2, 4, 4, 2, 1, 3, 3, 1, 4, 2], "dicas": [[4, [4]], [10, [10]], [1, [2]], [2, [2, 3]], [3, [2, 3]], [6, [2, 10]], [7, [3]], [8, [4]], [12, []], [13, []], [14, [10]], [15, []], [0, [4]], [5, [4]], [9, [10]], [11, [10]]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 7, "pistas": { "0": 2, "5": 3, "9": 1, "10": 2, "11": 5, "14": 5 }, "solucao": [2, 4, 1, 3, 1, 3, 4, 2, 3, 1, 2, 4, 4, 2, 3, 1], "dicas": [[2, []], [9, [9, 10]], [10, [9, 10]], [6, [10]], [14, [10]], [1, [0]], [5, [5, 9]], [11, [10]], [12, []], [13, [9, 14]], [15, [11, 14]], [3, []], [4, [0]], [7, [11]], [8, [9]], [0, [0]]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 7, "pistas": { "3": 1, "7": 10, "8": 3, "13": 6 }, "solucao": [4, 3, 2, 1, 1, 2, 3, 4, 2, 1, 4, 3, 3, 4, 1, 2], "dicas": [[6, [7]], [7, [3, 7]], [10, []], [14, [13]], [2, [3]], [3, [3]], [4, []], [5, []], [9, [8, 13]], [8, [8]], [11, [7]], [15, []], [0, []], [1, []], [12, [8, 13]], [13, [13]]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 7, "pistas": { "4": 4, "5": 9, "7": 2, "12": 3 }, "solucao": [2, 1, 4, 3, 3, 4, 1, 2, 1, 3, 2, 4, 4, 2, 3, 1], "dicas": [[4, [4, 5]], [5, [5]], [6, [5, 7]], [7, [7]], [15, []], [12, [12]], [1, [5]], [8, [12]], [9, [5]], [10, []], [11, [7]], [13, []], [14, []], [0, []], [2, []], [3, [7]]], "suave": 1 },
-    { "n": 4, "grau": 1, "passos": 7, "pistas": { "0": 1, "1": 2, "4": 8, "8": 1, "11": 4 }, "solucao": [1, 2, 3, 4, 4, 3, 2, 1, 2, 4, 1, 3, 3, 1, 4, 2], "dicas": [[13, []], [4, [0, 4]], [5, [1, 4]], [9, [8]], [11, [11]], [12, [8]], [1, [0, 1]], [2, [1]], [3, []], [7, []], [8, [8]], [10, []], [14, []], [15, []], [0, [0]], [6, []]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 21, "pistas": { "0": 4, "2": 3, "5": 2, "10": 1, "16": 1, "18": 9, "19": 1, "22": 11, "24": 2 }, "solucao": [5, 1, 2, 3, 4, 4, 5, 1, 2, 3, 2, 4, 3, 1, 5, 3, 2, 4, 5, 1, 1, 3, 5, 4, 2], "dicas": [[20, []], [22, [22]], [10, [10]], [18, [18, 19]], [0, [0, 5]], [15, [10]], [17, [16, 22]], [5, [5, 10]], [6, [5]], [14, [19]], [4, []], [2, [2]], [7, [2]], [8, []], [9, []], [12, []], [13, [18]], [19, [19]], [23, [22, 24]], [24, [19, 24]], [1, [0, 2]], [3, [2]], [11, [10]], [16, [16]], [21, [16, 22]]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 13, "pistas": { "1": 8, "2": 3, "6": 1, "7": 14, "8": 6, "14": 6, "23": 5 }, "solucao": [4, 5, 3, 2, 1, 3, 1, 5, 4, 2, 1, 2, 4, 3, 5, 5, 4, 2, 1, 3, 2, 3, 1, 5, 4], "dicas": [[7, [6, 7]], [8, [7, 8]], [18, []], [23, [23]], [1, [1, 6]], [4, []], [6, [6]], [3, [2]], [13, [8]], [0, [1]], [2, [2, 7]], [10, []], [11, [6]], [12, [7]], [14, [14]], [15, []], [17, []], [22, []], [9, [8]], [19, []], [20, []], [21, []], [24, [23]], [5, [6]], [16, []]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 14, "pistas": { "1": 4, "2": 2, "6": 6, "7": 1, "8": 5, "9": 1, "12": 8, "21": 1, "24": 1 }, "solucao": [1, 3, 2, 4, 5, 5, 4, 1, 3, 2, 3, 1, 5, 2, 4, 2, 5, 4, 1, 3, 4, 2, 3, 5, 1], "dicas": [[0, []], [1, [1, 2, 6]], [2, [1, 2, 7]], [7, [7]], [18, []], [24, [24]], [11, []], [21, [21]], [13, []], [5, [6]], [6, [1, 6, 7]], [8, [7, 8]], [9, [9]], [15, []], [16, [21]], [12, [7, 12]], [17, [12]], [19, [24]], [22, [21]], [23, [24]], [3, [2]], [4, [9]], [10, []], [14, [9]], [20, [21]]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 17, "pistas": { "1": 5, "4": 2, "5": 1, "6": 3, "11": 1, "13": 11, "17": 5, "22": 7 }, "solucao": [5, 4, 1, 3, 2, 2, 3, 5, 4, 1, 4, 1, 2, 5, 3, 1, 5, 3, 2, 4, 3, 2, 4, 1, 5], "dicas": [[2, []], [12, [11]], [11, [11]], [7, [6]], [8, [13]], [13, [13]], [17, [17]], [22, [22]], [3, [4]], [4, [4]], [6, [1, 5, 6]], [9, [4]], [5, [5]], [0, [1, 5]], [1, [1, 6]], [15, []], [18, [13]], [19, []], [20, []], [21, []], [23, []], [24, []], [10, [5]], [14, [13]], [16, [11]]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 15, "pistas": { "0": 1, "1": 8, "6": 1, "8": 10, "12": 2, "13": 4, "18": 6, "23": 1 }, "solucao": [1, 5, 4, 2, 3, 2, 1, 3, 5, 4, 5, 4, 2, 3, 1, 3, 2, 1, 4, 5, 4, 3, 5, 1, 2], "dicas": [[12, [12, 13]], [13, [13]], [14, [13]], [6, [6]], [17, [12]], [18, [18, 23]], [19, [18]], [8, [8]], [1, [0, 1]], [2, [1]], [7, [6]], [10, []], [11, [6]], [22, [23]], [5, [0]], [9, [8]], [15, []], [16, []], [20, []], [21, []], [23, [23]], [24, [23]], [0, [0]], [3, []], [4, []]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 13, "pistas": { "3": 9, "6": 1, "9": 1, "10": 8, "11": 5, "13": 1, "15": 11, "22": 6 }, "solucao": [1, 2, 3, 5, 4, 3, 1, 5, 4, 2, 4, 3, 2, 1, 5, 5, 4, 1, 2, 3, 2, 5, 4, 3, 1], "dicas": [[13, [13]], [10, [10, 15]], [11, [6, 11]], [15, [15]], [7, [6]], [8, [3, 9]], [12, [13]], [14, [9]], [3, [3]], [21, []], [22, [22]], [0, []], [2, [3]], [17, [22]], [24, []], [6, [6]], [1, [6]], [4, [3, 9]], [16, [15]], [18, [13]], [19, []], [20, [15]], [23, [22]], [5, [6]], [9, [9]]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 16, "pistas": { "0": 3, "3": 1, "6": 1, "9": 4, "10": 2, "11": 13, "17": 3, "19": 4, "23": 4 }, "solucao": [4, 3, 5, 1, 2, 5, 1, 2, 4, 3, 2, 5, 4, 3, 1, 1, 4, 3, 2, 5, 3, 2, 1, 5, 4], "dicas": [[3, [3]], [6, [6]], [15, [10]], [11, [6, 10, 11]], [14, []], [22, []], [12, [11, 17]], [16, [11, 17]], [17, [17]], [18, [17]], [19, [19]], [2, [3]], [7, [6]], [10, [10]], [13, []], [9, [9]], [0, [0]], [1, [0, 6]], [4, [3, 9]], [5, [0, 6, 10]], [8, [3]], [20, []], [21, []], [23, [23]], [24, []]], "suave": 1 },
-    { "n": 5, "grau": 1, "passos": 20, "pistas": { "9": 5, "10": 12, "11": 7, "12": 2, "14": 3, "17": 8, "21": 2, "22": 1, "23": 5 }, "solucao": [1, 5, 4, 3, 2, 2, 1, 3, 5, 4, 5, 4, 2, 1, 3, 4, 3, 5, 2, 1, 3, 2, 1, 4, 5], "dicas": [[13, []], [10, [10]], [11, [10, 11]], [16, [11, 17, 21]], [17, [17, 22]], [18, [17, 23]], [19, [14]], [21, [21, 22]], [22, [22]], [5, [10]], [6, [11]], [15, [10]], [20, [21]], [0, []], [1, []], [3, []], [4, [9]], [7, [12]], [8, [9]], [9, [9]], [12, [12]], [14, [14]], [23, [22, 23]], [24, [23]], [2, []]], "suave": 1 },
-    { "n": 5, "grau": 2, "passos": 6, "pistas": { "9": 9, "11": 14, "22": 6 }, "solucao": [4, 3, 1, 5, 2, 2, 1, 3, 4, 5, 3, 5, 4, 2, 1, 5, 4, 2, 1, 3, 1, 2, 5, 3, 4], "dicas": [[11, [11]], [14, [9, 11]], [2, [9, 11, 22]], [8, [9, 11, 22]], [9, [9, 22]], [10, [9, 11, 22]], [12, [9, 11, 22]], [13, [9, 11, 22]], [22, [22]], [0, [9, 11, 22]], [1, [9, 11, 22]], [3, [9, 11, 22]], [4, [9, 11, 22]], [5, [9, 11, 22]], [6, [9, 11]], [7, [9, 11]], [15, [9, 11, 22]], [16, [9, 11, 22]], [17, [9, 22]], [18, [9, 11, 22]], [19, [9, 11, 22]], [20, [9, 11, 22]], [21, [9, 11, 22]], [23, [9, 11, 22]], [24, [9, 11, 22]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "1": 4, "4": 4, "5": 8, "13": 5, "22": 4 }, "solucao": [2, 4, 5, 1, 3, 5, 3, 1, 4, 2, 4, 5, 2, 3, 1, 3, 1, 4, 2, 5, 1, 2, 3, 5, 4], "dicas": [[5, [1, 5]], [7, [1, 5]], [8, [1, 4, 5, 13]], [10, [1, 4, 5, 13]], [13, [5, 13]], [15, [1, 5]], [22, [5, 22]], [11, [1, 4, 5, 13]], [12, [1, 4, 5, 13]], [14, [1, 4, 13]], [23, [4, 5, 13]], [0, [1, 4, 5, 13, 22]], [1, [1, 5, 22]], [2, [1, 5, 22]], [3, [1, 4, 5, 13, 22]], [4, [4, 22]], [6, [5, 22]], [9, [1, 4, 5, 13, 22]], [16, [1, 5, 22]], [17, [1, 5, 22]], [18, [4, 13, 22]], [19, [1, 5, 22]], [20, [1, 5, 22]], [21, [4, 13, 22]], [24, [1, 13, 22]]] },
-    { "n": 5, "grau": 2, "passos": 17, "pistas": { "8": 12, "10": 4, "16": 10, "19": 5 }, "solucao": [4, 1, 2, 3, 5, 2, 3, 1, 5, 4, 5, 2, 3, 4, 1, 1, 5, 4, 2, 3, 3, 4, 5, 1, 2], "dicas": [[8, [8]], [16, [16]], [19, [16, 19]], [0, [8, 16, 19]], [1, [10, 16, 19]], [2, [8, 10, 16, 19]], [3, [8, 16, 19]], [4, [8, 16, 19]], [5, [8, 10, 19]], [6, [8, 10, 19]], [7, [8, 10, 16, 19]], [9, [8, 16, 19]], [10, [10, 19]], [11, [8, 10, 16, 19]], [12, [8, 10, 19]], [13, [8, 19]], [14, [16, 19]], [15, [8, 16, 19]], [17, [16, 19]], [18, [8, 16, 19]], [20, [16, 19]], [21, [16, 19]], [22, [8, 10, 19]], [23, [8, 10, 16, 19]], [24, [10, 16, 19]]] },
-    { "n": 5, "grau": 2, "passos": 20, "pistas": { "1": 1, "3": 4, "12": 2, "17": 6, "19": 6 }, "solucao": [5, 2, 3, 4, 1, 1, 3, 4, 5, 2, 4, 5, 2, 1, 3, 3, 1, 5, 2, 4, 2, 4, 1, 3, 5], "dicas": [[6, [1, 3, 17]], [15, [3, 17]], [0, [1, 3, 19]], [1, [1, 19]], [2, [1, 17, 19]], [3, [3, 19]], [4, [3, 19]], [5, [17, 19]], [7, [3, 12, 19]], [8, [3, 12, 17, 19]], [9, [3, 12, 19]], [10, [3, 19]], [11, [3, 17, 19]], [12, [12, 19]], [13, [3, 12, 19]], [14, [3, 12, 19]], [16, [17, 19]], [17, [3, 12, 17, 19]], [18, [17, 19]], [19, [19]], [20, [3, 17, 19]], [21, [17, 19]], [22, [3, 17, 19]], [23, [3, 17, 19]], [24, [3, 19]]] },
-    { "n": 5, "grau": 2, "passos": 22, "pistas": { "1": 6, "8": 3, "9": 6, "11": 1, "18": 6 }, "solucao": [3, 4, 1, 2, 5, 1, 2, 5, 3, 4, 4, 1, 2, 5, 3, 2, 5, 3, 4, 1, 5, 3, 4, 1, 2], "dicas": [[0, [1, 18]], [1, [1, 9, 18]], [2, [1, 18]], [3, [9, 18]], [4, [9, 18]], [5, [1, 9, 18]], [6, [1, 9, 11, 18]], [7, [1, 8, 9, 18]], [8, [8, 18]], [9, [1, 9, 18]], [10, [11, 18]], [11, [11, 18]], [12, [1, 8, 11, 18]], [13, [18]], [14, [1, 9, 18]], [15, [1, 8, 18]], [16, [11, 18]], [17, [18]], [18, [18]], [19, [1, 8, 18]], [20, [1, 8, 18]], [21, [1, 18]], [22, [8, 18]], [23, [18]], [24, [1, 8, 9, 18]]] },
-    { "n": 5, "grau": 2, "passos": 25, "pistas": { "0": 1, "7": 2, "13": 7, "22": 5, "24": 5 }, "solucao": [4, 5, 1, 2, 3, 5, 4, 2, 3, 1, 1, 3, 5, 4, 2, 2, 1, 3, 5, 4, 3, 2, 4, 1, 5], "dicas": [[7, [0, 7, 13]], [13, [7, 13, 22]], [22, [7, 22]], [24, [7, 22, 24]], [8, [7, 13]], [15, [13, 24]], [18, [7, 13]], [0, [0, 13, 22]], [1, [0, 22, 24]], [2, [7, 22]], [3, [7, 22]], [4, [7, 22, 24]], [5, [0, 13, 22]], [6, [7, 22, 24]], [9, [7, 13, 22, 24]], [10, [7, 13, 22]], [11, [0, 22, 24]], [12, [7, 13, 22]], [14, [13, 22, 24]], [16, [7, 13, 22]], [17, [0, 13, 22]], [19, [7, 13, 22, 24]], [20, [22, 24]], [21, [7, 22, 24]], [23, [7, 22, 24]]] },
-    { "n": 5, "grau": 2, "passos": 27, "pistas": { "1": 3, "3": 1, "12": 4, "15": 3, "21": 6, "23": 3 }, "solucao": [5, 3, 2, 1, 4, 3, 4, 5, 2, 1, 1, 2, 3, 4, 5, 2, 1, 4, 5, 3, 4, 5, 1, 3, 2], "dicas": [[12, [1, 12]], [3, [3, 12, 15]], [1, [1, 15]], [6, [1, 12, 15, 23]], [20, [1, 12, 15, 21, 23]], [21, [1, 15, 21]], [22, [1, 15]], [23, [15, 23]], [24, [1, 12, 15, 21, 23]], [0, [1, 12, 15, 23]], [2, [1, 3, 15, 23]], [4, [1, 3, 15, 21, 23]], [5, [1, 12, 15, 23]], [7, [1, 12, 15, 23]], [8, [1, 3, 15, 23]], [9, [1, 12, 15, 23]], [10, [1, 12, 15, 21, 23]], [11, [1, 12, 21, 23]], [13, [1, 12, 23]], [14, [1, 12, 23]], [15, [15, 23]], [16, [1, 15, 21, 23]], [17, [12, 15, 23]], [18, [1, 12, 21, 23]], [19, [1, 12, 23]]] },
-    { "n": 5, "grau": 2, "passos": 32, "pistas": { "8": 7, "12": 5, "14": 2, "18": 2, "20": 3 }, "solucao": [5, 4, 1, 3, 2, 3, 1, 2, 4, 5, 2, 5, 4, 1, 3, 1, 3, 5, 2, 4, 4, 2, 3, 5, 1], "dicas": [[17, [8, 12, 18]], [18, [12, 18]], [12, [8, 12, 18]], [1, [8, 14]], [3, [8, 12, 14]], [19, [8, 14, 18]], [8, [8]], [20, [8, 12, 20]], [2, [8, 12, 18, 20]], [6, [12, 20]], [7, [8, 12, 20]], [11, [12, 14, 20]], [13, [8, 12, 18, 20]], [15, [12, 20]], [16, [8, 12, 14, 18, 20]], [21, [8, 14, 20]], [22, [8, 18, 20]], [23, [8, 14, 18, 20]], [24, [8, 14, 20]], [0, [8, 20]], [4, [8, 12]], [5, [8, 12, 20]], [9, [8, 14, 20]], [10, [8, 20]], [14, [8, 14]]] },
-    { "n": 6, "grau": 0, "passos": 18291, "pistas": { "0": 2, "1": 6, "2": 1, "4": 3, "11": 3, "12": 9, "17": 2, "18": 1, "20": 12, "23": 1, "27": 10, "29": 4, "34": 4 }, "solucao": [2, 4, 1, 3, 5, 6, 1, 3, 2, 5, 6, 4, 6, 5, 4, 1, 3, 2, 3, 6, 5, 4, 2, 1, 4, 2, 3, 6, 1, 5, 5, 1, 6, 2, 4, 3], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 19979, "pistas": { "4": 9, "5": 11, "7": 1, "8": 7, "13": 5, "15": 1, "17": 1, "19": 10, "21": 4, "23": 6, "26": 6, "32": 2 }, "solucao": [2, 3, 1, 4, 5, 6, 3, 1, 6, 2, 4, 5, 6, 5, 4, 1, 3, 2, 5, 6, 2, 3, 1, 4, 1, 4, 5, 6, 2, 3, 4, 2, 3, 5, 6, 1], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 18351, "pistas": { "3": 2, "4": 7, "5": 3, "6": 7, "9": 1, "11": 2, "14": 1, "19": 1, "22": 4, "25": 8, "33": 7 }, "solucao": [1, 2, 4, 3, 6, 5, 5, 4, 6, 1, 3, 2, 6, 3, 2, 4, 5, 1, 3, 1, 5, 2, 4, 6, 4, 6, 1, 5, 2, 3, 2, 5, 3, 6, 1, 4], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 19920, "pistas": { "0": 2, "3": 2, "4": 3, "7": 6, "9": 1, "12": 1, "14": 5, "19": 17, "21": 5, "31": 1 }, "solucao": [5, 1, 3, 2, 4, 6, 6, 4, 2, 1, 5, 3, 1, 3, 4, 5, 6, 2, 2, 6, 5, 4, 3, 1, 3, 5, 1, 6, 2, 4, 4, 2, 6, 3, 1, 5], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 17630, "pistas": { "0": 1, "1": 3, "4": 7, "6": 6, "9": 1, "11": 2, "14": 1, "19": 13, "22": 9, "32": 9 }, "solucao": [1, 3, 5, 4, 6, 2, 6, 1, 3, 2, 5, 4, 4, 2, 1, 6, 3, 5, 5, 6, 2, 3, 4, 1, 3, 5, 4, 1, 2, 6, 2, 4, 6, 5, 1, 3], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 17645, "pistas": { "2": 7, "6": 7, "7": 4, "10": 16, "15": 6, "16": 12, "18": 3, "20": 1, "27": 12 }, "solucao": [2, 1, 6, 5, 4, 3, 5, 3, 2, 1, 6, 4, 1, 6, 3, 4, 5, 2, 4, 5, 1, 2, 3, 6, 3, 4, 5, 6, 2, 1, 6, 2, 4, 3, 1, 5], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 19779, "pistas": { "1": 10, "3": 1, "6": 3, "8": 1, "10": 1, "14": 10, "17": 10, "28": 9, "30": 10 }, "solucao": [2, 6, 4, 3, 5, 1, 3, 5, 2, 6, 1, 4, 1, 3, 5, 4, 2, 6, 4, 1, 6, 2, 3, 5, 5, 4, 3, 1, 6, 2, 6, 2, 1, 5, 4, 3], "dicas": [] },
-    { "n": 6, "grau": 0, "passos": 16246, "pistas": { "6": 9, "11": 7, "12": 2, "14": 1, "16": 3, "19": 6, "20": 12, "25": 5 }, "solucao": [5, 1, 4, 2, 6, 3, 6, 3, 2, 1, 4, 5, 4, 6, 1, 5, 3, 2, 2, 5, 6, 3, 1, 4, 3, 4, 5, 6, 2, 1, 1, 2, 3, 4, 5, 6], "dicas": [] }
+    { "n": 4, "pistas": { "1": 1, "4": 1, "8": 2, "10": 1, "14": 3 }, "solucao": [2, 1, 3, 4, 1, 2, 4, 3, 3, 4, 1, 2, 4, 3, 2, 1], "dadas": [0, 7], "tecnica": 2, "passos": 14, "aperto": 0 },
+    { "n": 4, "pistas": { "5": 8, "11": 2, "12": 1 }, "solucao": [2, 3, 1, 4, 3, 4, 2, 1, 4, 1, 3, 2, 1, 2, 4, 3], "dadas": [1, 8], "tecnica": 2, "passos": 14, "aperto": 0 },
+    { "n": 4, "pistas": { "3": 1, "4": 4, "6": 6, "8": 2, "11": 4 }, "solucao": [4, 3, 2, 1, 3, 1, 4, 2, 2, 4, 1, 3, 1, 2, 3, 4], "dadas": [4], "tecnica": 2, "passos": 15, "aperto": 1 },
+    { "n": 4, "pistas": { "2": 4, "9": 3, "10": 1 }, "solucao": [2, 4, 3, 1, 1, 3, 2, 4, 4, 2, 1, 3, 3, 1, 4, 2], "dadas": [5], "tecnica": 2, "passos": 15, "aperto": 1 },
+    { "n": 4, "pistas": { "5": 3, "7": 1, "9": 1, "10": 2 }, "solucao": [2, 4, 1, 3, 1, 3, 4, 2, 3, 1, 2, 4, 4, 2, 3, 1], "dadas": [4], "tecnica": 2, "passos": 15, "aperto": 0 },
+    { "n": 4, "pistas": { "7": 10, "9": 1, "13": 6 }, "solucao": [4, 3, 2, 1, 1, 2, 3, 4, 2, 1, 4, 3, 3, 4, 1, 2], "dadas": [], "tecnica": 2, "passos": 16, "aperto": 2 },
+    { "n": 4, "pistas": { "5": 9, "6": 1, "10": 2 }, "solucao": [2, 1, 4, 3, 3, 4, 1, 2, 1, 3, 2, 4, 4, 2, 3, 1], "dadas": [], "tecnica": 2, "passos": 16, "aperto": 1 },
+    { "n": 4, "pistas": { "0": 1, "1": 2, "3": 7, "7": 1, "8": 1 }, "solucao": [1, 2, 3, 4, 4, 3, 2, 1, 2, 4, 1, 3, 3, 1, 4, 2], "dadas": [], "tecnica": 2, "passos": 16, "aperto": 4 },
+    { "n": 5, "pistas": { "0": 4, "2": 3, "15": 4, "16": 1, "22": 11 }, "solucao": [5, 1, 2, 3, 4, 4, 5, 1, 2, 3, 2, 4, 3, 1, 5, 3, 2, 4, 5, 1, 1, 3, 5, 4, 2], "dadas": [1, 12, 18, 24], "tecnica": 2, "passos": 21, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 8, "4": 1, "6": 1, "11": 3, "18": 1, "23": 5 }, "solucao": [4, 5, 3, 2, 1, 3, 1, 5, 4, 2, 1, 2, 4, 3, 5, 5, 4, 2, 1, 3, 2, 3, 1, 5, 4], "dadas": [1, 9, 13, 22], "tecnica": 2, "passos": 21, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 4, "7": 1, "13": 2, "16": 7, "24": 1 }, "solucao": [1, 3, 2, 4, 5, 5, 4, 1, 3, 2, 3, 1, 5, 2, 4, 2, 5, 4, 1, 3, 4, 2, 3, 5, 1], "dadas": [9, 10, 17], "tecnica": 3, "passos": 22, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 5, "2": 1, "5": 1, "8": 5, "9": 1, "11": 1, "17": 5 }, "solucao": [5, 4, 1, 3, 2, 2, 3, 5, 4, 1, 4, 1, 2, 5, 3, 1, 5, 3, 2, 4, 3, 2, 4, 1, 5], "dadas": [4, 13, 15], "tecnica": 3, "passos": 22, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 8, "3": 1, "6": 1, "12": 2, "13": 4, "14": 1, "21": 3 }, "solucao": [1, 5, 4, 2, 3, 2, 1, 3, 5, 4, 5, 4, 2, 3, 1, 3, 2, 1, 4, 5, 4, 3, 5, 1, 2], "dadas": [18, 22], "tecnica": 3, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "9": 1, "10": 8, "11": 5, "19": 5, "22": 6 }, "solucao": [1, 2, 3, 5, 4, 3, 1, 5, 4, 2, 4, 3, 2, 1, 5, 5, 4, 1, 2, 3, 2, 5, 4, 3, 1], "dadas": [6, 19], "tecnica": 3, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "0": 3, "3": 1, "7": 2, "9": 4, "24": 1 }, "solucao": [4, 3, 5, 1, 2, 5, 1, 2, 4, 3, 2, 5, 4, 3, 1, 1, 4, 3, 2, 5, 3, 2, 1, 5, 4], "dadas": [9, 15], "tecnica": 3, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "0": 1, "4": 1, "7": 4, "11": 7, "12": 2, "13": 1, "14": 3, "16": 3 }, "solucao": [1, 5, 4, 3, 2, 2, 1, 3, 5, 4, 5, 4, 2, 1, 3, 4, 3, 5, 2, 1, 3, 2, 1, 4, 5], "dadas": [9], "tecnica": 3, "passos": 24, "aperto": 5 },
+    { "n": 5, "pistas": { "2": 1, "9": 9, "10": 3, "18": 1, "20": 1, "22": 6 }, "solucao": [4, 3, 1, 5, 2, 2, 1, 3, 4, 5, 3, 5, 4, 2, 1, 5, 4, 2, 1, 3, 1, 2, 5, 3, 4], "dadas": [3, 6, 24], "tecnica": 4, "passos": 22, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 4, "2": 6, "4": 4, "7": 1, "16": 1, "22": 4 }, "solucao": [2, 4, 5, 1, 3, 5, 3, 1, 4, 2, 4, 5, 2, 3, 1, 3, 1, 4, 2, 5, 1, 2, 3, 5, 4], "dadas": [6, 18], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 1, "12": 3, "15": 1, "17": 6, "19": 5, "23": 1 }, "solucao": [4, 1, 2, 3, 5, 2, 3, 1, 5, 4, 5, 2, 3, 4, 1, 1, 5, 4, 2, 3, 3, 4, 5, 1, 2], "dadas": [8, 11], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 1, "7": 7, "10": 5, "12": 2, "17": 6, "20": 1 }, "solucao": [5, 2, 3, 4, 1, 1, 3, 4, 5, 2, 4, 5, 2, 1, 3, 3, 1, 5, 2, 4, 2, 4, 1, 3, 5], "dadas": [16], "tecnica": 4, "passos": 24, "aperto": 1 },
+    { "n": 5, "pistas": { "2": 1, "8": 3, "9": 6, "17": 3, "18": 6, "21": 1 }, "solucao": [3, 4, 1, 2, 5, 1, 2, 5, 3, 4, 4, 1, 2, 5, 3, 2, 5, 3, 4, 1, 5, 3, 4, 1, 2], "dadas": [11], "tecnica": 4, "passos": 24, "aperto": 2 },
+    { "n": 5, "pistas": { "0": 1, "3": 2, "7": 2, "9": 1, "13": 7, "22": 5, "24": 5 }, "solucao": [4, 5, 1, 2, 3, 5, 4, 2, 3, 1, 1, 3, 5, 4, 2, 2, 1, 3, 5, 4, 3, 2, 4, 1, 5], "dadas": [8], "tecnica": 4, "passos": 24, "aperto": 2 },
+    { "n": 5, "pistas": { "1": 3, "6": 8, "10": 1, "12": 4, "21": 6, "23": 3 }, "solucao": [5, 3, 2, 1, 4, 3, 4, 5, 2, 1, 1, 2, 3, 4, 5, 2, 1, 4, 5, 3, 4, 5, 1, 3, 2], "dadas": [], "tecnica": 4, "passos": 25, "aperto": 4 },
+    { "n": 5, "pistas": { "0": 7, "4": 1, "6": 1, "8": 7, "12": 5, "15": 1, "21": 1, "23": 6 }, "solucao": [5, 4, 1, 3, 2, 3, 1, 2, 4, 5, 2, 5, 4, 1, 3, 1, 3, 5, 2, 4, 4, 2, 3, 5, 1], "dadas": [], "tecnica": 4, "passos": 25, "aperto": 0 },
+    { "n": 6, "pistas": { "1": 6, "2": 1, "5": 7, "18": 1, "23": 1, "31": 1, "33": 1, "35": 1 }, "solucao": [2, 4, 1, 3, 5, 6, 1, 3, 2, 5, 6, 4, 6, 5, 4, 1, 3, 2, 3, 6, 5, 4, 2, 1, 4, 2, 3, 6, 1, 5, 5, 1, 6, 2, 4, 3], "dadas": [4, 6, 12, 21, 25, 35], "tecnica": 3, "passos": 30, "aperto": 0 },
+    { "n": 6, "pistas": { "7": 1, "13": 5, "15": 1, "17": 1, "26": 6, "28": 2, "31": 1, "32": 2 }, "solucao": [2, 3, 1, 4, 5, 6, 3, 1, 6, 2, 4, 5, 6, 5, 4, 1, 3, 2, 5, 6, 2, 3, 1, 4, 1, 4, 5, 6, 2, 3, 4, 2, 3, 5, 6, 1], "dadas": [4, 9, 14, 19, 29, 35], "tecnica": 3, "passos": 30, "aperto": 0 },
+    { "n": 6, "pistas": { "6": 7, "9": 1, "14": 1, "19": 1, "22": 4, "33": 7 }, "solucao": [1, 2, 4, 3, 6, 5, 5, 4, 6, 1, 3, 2, 6, 3, 2, 4, 5, 1, 3, 1, 5, 2, 4, 6, 4, 6, 1, 5, 2, 3, 2, 5, 3, 6, 1, 4], "dadas": [3, 7, 12, 17, 20, 28], "tecnica": 4, "passos": 30, "aperto": 1 },
+    { "n": 6, "pistas": { "0": 2, "3": 2, "4": 3, "9": 1, "12": 1, "14": 5, "21": 5, "31": 1 }, "solucao": [5, 1, 3, 2, 4, 6, 6, 4, 2, 1, 5, 3, 1, 3, 4, 5, 6, 2, 2, 6, 5, 4, 3, 1, 3, 5, 1, 6, 2, 4, 4, 2, 6, 3, 1, 5], "dadas": [0, 7, 16, 23, 33], "tecnica": 4, "passos": 31, "aperto": 1 },
+    { "n": 6, "pistas": { "0": 1, "4": 7, "6": 6, "9": 1, "11": 2, "12": 4, "14": 1, "21": 4, "22": 9, "27": 1 }, "solucao": [1, 3, 5, 4, 6, 2, 6, 1, 3, 2, 5, 4, 4, 2, 1, 6, 3, 5, 5, 6, 2, 3, 4, 1, 3, 5, 4, 1, 2, 6, 2, 4, 6, 5, 1, 3], "dadas": [3, 16, 23, 25, 32], "tecnica": 4, "passos": 31, "aperto": 0 },
+    { "n": 6, "pistas": { "3": 4, "15": 6, "16": 12, "18": 3, "20": 1 }, "solucao": [2, 1, 6, 5, 4, 3, 5, 3, 2, 1, 6, 4, 1, 6, 3, 4, 5, 2, 4, 5, 1, 2, 3, 6, 3, 4, 5, 6, 2, 1, 6, 2, 4, 3, 1, 5], "dadas": [4, 13, 29, 33], "tecnica": 4, "passos": 32, "aperto": 2 },
+    { "n": 6, "pistas": { "0": 1, "3": 1, "6": 3, "8": 1, "17": 10, "25": 6, "32": 1, "34": 3 }, "solucao": [2, 6, 4, 3, 5, 1, 3, 5, 2, 6, 1, 4, 1, 3, 5, 4, 2, 6, 4, 1, 6, 2, 3, 5, 5, 4, 3, 1, 6, 2, 6, 2, 1, 5, 4, 3], "dadas": [2, 12, 23, 28], "tecnica": 4, "passos": 32, "aperto": 4 },
+    { "n": 6, "pistas": { "1": 1, "6": 9, "11": 7, "14": 1, "19": 6, "21": 2, "25": 5, "33": 4 }, "solucao": [5, 1, 4, 2, 6, 3, 6, 3, 2, 1, 4, 5, 4, 6, 1, 5, 3, 2, 2, 5, 6, 3, 1, 4, 3, 4, 5, 6, 2, 1, 1, 2, 3, 4, 5, 6], "dadas": [10, 26, 31], "tecnica": 4, "passos": 33, "aperto": 4 }
   ];
   var DIARIOS = [
-    { "n": 5, "grau": 2, "passos": 14, "pistas": { "4": 8, "7": 4, "18": 7, "20": 4 }, "solucao": [2, 3, 1, 4, 5, 5, 2, 3, 1, 4, 1, 5, 4, 2, 3, 3, 4, 2, 5, 1, 4, 1, 5, 3, 2], "dicas": [[0, [4, 20]], [1, [4, 7, 20]], [2, [4, 7, 18, 20]], [3, [4, 20]], [4, [4, 20]], [5, [4, 7, 20]], [6, [4, 7, 20]], [7, [7, 20]], [8, [4, 7, 20]], [9, [4, 7, 20]], [10, [4, 18, 20]], [11, [4, 7, 18, 20]], [12, [4, 7, 18, 20]], [13, [4, 18, 20]], [14, [4, 7, 20]], [15, [4, 7, 20]], [16, [4, 18, 20]], [17, [7, 18, 20]], [18, [18, 20]], [19, [4, 7, 20]], [20, [20]], [21, [4, 7, 20]], [22, [4, 7, 18, 20]], [23, [4, 18, 20]], [24, [4, 20]]] },
-    { "n": 5, "grau": 2, "passos": 17, "pistas": { "6": 6, "10": 2, "12": 8, "17": 1, "18": 10 }, "solucao": [1, 3, 4, 2, 5, 5, 4, 3, 1, 2, 2, 1, 5, 4, 3, 3, 2, 1, 5, 4, 4, 5, 2, 3, 1], "dicas": [[18, [6, 17, 18]], [6, [6, 12]], [10, [10, 12]], [11, [6, 10, 12, 18]], [12, [12]], [13, [6, 12, 18]], [14, [6, 12, 18]], [19, [6, 12]], [23, [6, 10, 12]], [24, [6, 12, 18]], [0, [6, 10, 12, 18]], [1, [6, 10, 12]], [2, [6, 10, 12, 18]], [3, [6, 10, 12, 18]], [4, [6, 10, 12, 18]], [5, [6, 10, 12]], [7, [6, 10, 12]], [8, [6, 10, 12, 18]], [9, [6, 10, 18]], [15, [6, 10, 12, 18]], [16, [6, 10, 17, 18]], [17, [10, 12, 17]], [20, [6, 10, 12, 18]], [21, [6, 10, 12]], [22, [6, 10, 12, 17, 18]]] },
-    { "n": 5, "grau": 2, "passos": 24, "pistas": { "1": 2, "12": 12, "17": 4, "18": 8, "20": 6 }, "solucao": [5, 3, 1, 4, 2, 1, 5, 3, 2, 4, 2, 4, 5, 1, 3, 3, 2, 4, 5, 1, 4, 1, 2, 3, 5], "dicas": [[12, [12]], [6, [1, 12, 17, 20]], [11, [1, 12, 17]], [22, [12, 18]], [0, [1, 12, 20]], [1, [1, 20]], [2, [1, 12, 17, 20]], [3, [1, 12, 20]], [4, [1, 12, 17, 20]], [5, [12, 20]], [7, [12, 18, 20]], [8, [18, 20]], [9, [12, 20]], [10, [12, 18, 20]], [13, [12, 18, 20]], [14, [1, 12, 20]], [15, [18, 20]], [16, [17, 20]], [17, [12, 17, 20]], [18, [18, 20]], [19, [12, 17, 18, 20]], [20, [20]], [21, [12, 17, 18, 20]], [23, [12, 17, 18, 20]], [24, [12, 18, 20]]] },
-    { "n": 5, "grau": 2, "passos": 22, "pistas": { "1": 3, "5": 1, "7": 5, "15": 5, "18": 4 }, "solucao": [4, 3, 2, 1, 5, 1, 5, 3, 2, 4, 2, 4, 1, 5, 3, 3, 2, 5, 4, 1, 5, 1, 4, 3, 2], "dicas": [[5, [1, 5]], [7, [1, 7]], [8, [1, 7, 15]], [1, [1, 15]], [6, [1, 5, 7, 15]], [9, [1, 7, 15]], [14, [1, 15]], [16, [15, 18]], [24, [7, 15]], [0, [1, 5, 18]], [2, [1, 15, 18]], [3, [1, 15, 18]], [4, [7, 15, 18]], [10, [5, 15, 18]], [11, [7, 15, 18]], [12, [1, 7, 18]], [13, [1, 7, 18]], [15, [15, 18]], [17, [7, 15, 18]], [18, [18]], [19, [7, 15, 18]], [20, [1, 18]], [21, [1, 15, 18]], [22, [18]], [23, [1, 18]]] },
-    { "n": 5, "grau": 2, "passos": 17, "pistas": { "3": 6, "7": 14, "20": 2, "24": 5 }, "solucao": [5, 2, 1, 4, 3, 4, 1, 5, 3, 2, 2, 3, 4, 5, 1, 1, 5, 3, 2, 4, 3, 4, 2, 1, 5], "dicas": [[7, [7]], [12, [3, 7]], [24, [24]], [2, [3, 7]], [17, [3, 7]], [22, [3, 7]], [9, [3, 7, 20]], [0, [3, 7, 20, 24]], [1, [3, 7, 24]], [3, [3, 7]], [4, [3, 7, 24]], [10, [3, 7, 24]], [11, [3, 7, 20]], [13, [3, 7, 20]], [14, [3, 7, 24]], [15, [3, 7, 24]], [16, [3, 7, 20, 24]], [18, [3, 7, 24]], [19, [3, 7, 20, 24]], [5, [7, 20, 24]], [6, [3, 7, 20]], [8, [3, 7, 20]], [20, [3, 20]], [21, [3, 20, 24]], [23, [3, 20, 24]]] },
-    { "n": 5, "grau": 2, "passos": 24, "pistas": { "0": 5, "14": 8, "16": 8, "24": 5 }, "solucao": [3, 2, 4, 5, 1, 2, 1, 5, 3, 4, 1, 3, 2, 4, 5, 5, 4, 3, 1, 2, 4, 5, 1, 2, 3], "dicas": [[16, [16]], [17, [0, 14, 16]], [6, [0, 14, 16]], [10, [0, 16]], [12, [0, 14, 16]], [22, [0, 16, 24]], [0, [0, 16]], [1, [0, 14, 16]], [2, [0, 14, 16]], [3, [0, 14, 16]], [4, [0, 14, 16, 24]], [5, [0, 14, 16]], [7, [0, 14, 16]], [8, [0, 14, 16]], [9, [0, 14, 16]], [11, [14, 16]], [13, [0, 14, 16]], [14, [14, 16]], [15, [14, 16, 24]], [18, [16, 24]], [19, [16, 24]], [20, [0, 14, 16]], [21, [0, 14, 16]], [23, [0, 16, 24]], [24, [0, 16, 24]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "2": 6, "4": 1, "6": 3, "16": 9, "19": 1 }, "solucao": [1, 3, 4, 5, 2, 5, 2, 1, 4, 3, 3, 1, 5, 2, 4, 4, 5, 2, 3, 1, 2, 4, 3, 1, 5], "dicas": [[7, [2, 4, 6, 16]], [16, [2, 16]], [1, [2, 4, 6, 16]], [6, [6]], [11, [2, 6, 16]], [21, [2, 6, 16]], [23, [2, 6, 16]], [24, [2, 4, 6, 16, 19]], [0, [2, 6, 16]], [2, [2]], [3, [2, 4, 6]], [4, [2, 4]], [5, [2, 4, 6]], [12, [2, 6, 16]], [13, [2, 6, 16]], [19, [2, 19]], [8, [2, 6, 16]], [9, [2, 4, 6, 16]], [10, [2, 6, 16]], [14, [2, 4, 16, 19]], [15, [2, 16]], [17, [2, 16]], [18, [2, 16, 19]], [20, [2, 6, 16]], [22, [2, 4, 6, 16]]] },
-    { "n": 5, "grau": 2, "passos": 24, "pistas": { "1": 3, "8": 4, "12": 3, "13": 9, "15": 4, "24": 2 }, "solucao": [4, 3, 1, 2, 5, 5, 2, 4, 3, 1, 1, 5, 3, 4, 2, 3, 1, 2, 5, 4, 2, 4, 5, 1, 3], "dicas": [[12, [12, 13]], [8, [8, 13]], [15, [15]], [1, [1, 8, 12]], [16, [1, 8, 15]], [24, [1, 8, 12, 24]], [2, [1, 8, 12, 15]], [3, [1, 12, 15]], [17, [1, 12]], [23, [12, 15, 24]], [6, [1, 8]], [9, [1, 8]], [10, [1, 15, 24]], [14, [1, 12]], [20, [1, 12, 15]], [0, [1, 12, 13, 15]], [4, [1, 8, 13]], [5, [1, 8, 13]], [7, [1, 8, 12, 13]], [11, [1, 8, 12, 13, 15]], [13, [13]], [18, [12, 13, 24]], [19, [8, 13, 24]], [21, [1, 8, 13]], [22, [12, 13, 15]]] },
-    { "n": 5, "grau": 2, "passos": 15, "pistas": { "4": 9, "9": 5, "21": 4, "22": 9 }, "solucao": [4, 1, 2, 3, 5, 5, 2, 3, 1, 4, 2, 5, 1, 4, 3, 1, 3, 4, 5, 2, 3, 4, 5, 2, 1], "dicas": [[22, [22]], [4, [4]], [1, [4, 9, 21]], [9, [4, 9, 22]], [21, [21, 22]], [8, [4, 9, 22]], [20, [4, 9, 21, 22]], [23, [4, 22]], [24, [4, 21, 22]], [0, [4, 9, 21]], [2, [4, 9]], [3, [4, 9]], [7, [4, 9, 22]], [14, [4, 9]], [16, [9, 21, 22]], [19, [4, 9, 22]], [5, [4, 21, 22]], [6, [4, 9, 21, 22]], [10, [9, 21, 22]], [11, [4, 9, 21, 22]], [12, [4, 21, 22]], [13, [4, 9, 21, 22]], [15, [4, 21, 22]], [17, [21, 22]], [18, [4, 21]]] },
-    { "n": 5, "grau": 2, "passos": 12, "pistas": { "2": 1, "5": 7, "15": 4, "24": 9 }, "solucao": [3, 4, 1, 5, 2, 5, 3, 2, 1, 4, 2, 5, 4, 3, 1, 4, 1, 5, 2, 3, 1, 2, 3, 4, 5], "dicas": [[24, [24]], [2, [2, 5, 15]], [3, [2, 5]], [5, [5]], [7, [2, 5, 15, 24]], [11, [5, 15, 24]], [12, [5, 15, 24]], [17, [5, 24]], [22, [5, 24]], [23, [5, 24]], [16, [5, 15, 24]], [18, [5, 15, 24]], [20, [5, 15, 24]], [21, [2, 15, 24]], [0, [5, 24]], [1, [2, 5, 24]], [4, [5, 24]], [6, [5, 15, 24]], [8, [5, 24]], [9, [5, 24]], [10, [5, 15, 24]], [13, [5, 15, 24]], [14, [24]], [15, [5, 15, 24]], [19, [15, 24]]] },
-    { "n": 5, "grau": 2, "passos": 27, "pistas": { "3": 6, "8": 2, "15": 4, "16": 9, "24": 1 }, "solucao": [1, 2, 3, 4, 5, 5, 3, 4, 2, 1, 2, 1, 5, 3, 4, 4, 5, 2, 1, 3, 3, 4, 1, 5, 2], "dicas": [[16, [3, 16]], [2, [3, 8]], [3, [3, 8]], [10, [8, 15]], [21, [3, 8, 15, 16]], [23, [3, 8, 15, 24]], [1, [3, 8, 15, 16]], [6, [3, 8, 15, 16]], [8, [8, 16]], [11, [8, 15, 16]], [12, [3, 15, 16]], [13, [3, 8, 15, 16]], [14, [3, 15, 16]], [18, [8, 15, 16]], [0, [3, 8, 24]], [4, [3, 16, 24]], [5, [15, 16, 24]], [7, [3, 8, 16, 24]], [9, [3, 8, 16, 24]], [15, [15, 24]], [17, [15, 16, 24]], [19, [3, 15, 24]], [20, [3, 15, 24]], [22, [15, 16, 24]], [24, [16, 24]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "4": 2, "5": 1, "13": 5, "16": 9, "22": 9 }, "solucao": [5, 2, 1, 4, 3, 2, 3, 4, 5, 1, 4, 1, 2, 3, 5, 1, 5, 3, 2, 4, 3, 4, 5, 1, 2], "dicas": [[13, [4, 13]], [18, [13, 22]], [15, [4, 13, 16, 22]], [22, [4, 22]], [5, [4, 5]], [6, [4, 5]], [8, [4, 5, 13, 16]], [11, [5, 13, 16]], [12, [4, 5, 13, 22]], [0, [4, 5, 16]], [1, [5, 13, 16]], [2, [4, 5, 13, 16]], [3, [5, 13, 16]], [4, [4, 16]], [7, [4, 5, 16]], [9, [4, 16]], [10, [5, 13, 16, 22]], [14, [13, 16]], [16, [16]], [17, [16, 22]], [19, [4, 13, 16]], [20, [4, 13, 16]], [21, [4, 5, 16, 22]], [23, [4, 16]], [24, [13, 16, 22]]] },
-    { "n": 5, "grau": 2, "passos": 23, "pistas": { "2": 7, "4": 2, "10": 4, "18": 7, "21": 2, "24": 1 }, "solucao": [2, 3, 5, 1, 4, 4, 1, 3, 2, 5, 3, 2, 4, 5, 1, 1, 5, 2, 4, 3, 5, 4, 1, 3, 2], "dicas": [[18, [2, 18]], [2, [2, 10]], [3, [2, 4, 10, 18]], [10, [10]], [20, [2, 10, 18]], [6, [2, 4, 10, 18]], [9, [2, 4, 10, 18, 21]], [13, [2, 10, 18]], [14, [4, 10, 18]], [15, [2, 10, 18, 21]], [16, [2, 18, 21]], [22, [2, 4, 18, 21]], [0, [2, 10, 24]], [1, [2, 10, 18, 24]], [4, [4, 18, 24]], [5, [10, 18, 24]], [7, [2, 4, 10, 18, 24]], [8, [2, 4, 18, 24]], [11, [2, 10, 18, 24]], [12, [4, 10, 18, 24]], [17, [2, 4, 10, 18, 24]], [19, [2, 18, 24]], [21, [2, 18, 21, 24]], [23, [2, 10, 24]], [24, [2, 18, 24]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "1": 7, "4": 1, "9": 9, "16": 6, "18": 1 }, "solucao": [2, 5, 3, 4, 1, 4, 3, 1, 2, 5, 1, 2, 5, 3, 4, 5, 4, 2, 1, 3, 3, 1, 4, 5, 2], "dicas": [[1, [1, 9]], [18, [16, 18]], [4, [1, 4, 16]], [6, [1, 9, 16]], [8, [1, 9, 16]], [11, [1, 9, 16]], [16, [1, 9, 16]], [21, [1, 9, 16]], [0, [1, 9, 16]], [2, [1, 9, 16]], [3, [1, 4, 9, 16]], [5, [1, 9, 16]], [7, [1, 9, 16]], [9, [4, 9]], [10, [1, 9, 16]], [12, [1, 9]], [13, [1, 9, 16, 18]], [14, [1, 9, 16]], [15, [1, 9, 16]], [17, [9, 16, 18]], [19, [1, 9, 16, 18]], [20, [1, 9, 16]], [22, [1, 9, 16]], [23, [1, 9, 18]], [24, [1, 9]]] },
-    { "n": 5, "grau": 2, "passos": 37, "pistas": { "1": 4, "2": 2, "8": 5, "11": 3, "24": 4 }, "solucao": [5, 4, 3, 1, 2, 2, 1, 5, 4, 3, 1, 2, 4, 3, 5, 4, 3, 2, 5, 1, 3, 5, 1, 2, 4], "dicas": [[0, [1, 2, 24]], [1, [1, 2, 24]], [2, [1, 2, 24]], [3, [1, 2, 8, 11, 24]], [4, [1, 2, 8, 24]], [5, [1, 2, 8, 11, 24]], [6, [1, 11, 24]], [7, [1, 2, 8, 11, 24]], [8, [2, 8, 24]], [9, [1, 2, 8, 11, 24]], [10, [2, 8, 11, 24]], [11, [11, 24]], [12, [8, 11, 24]], [13, [2, 8, 11, 24]], [14, [1, 11, 24]], [15, [2, 8, 24]], [16, [2, 11, 24]], [17, [8, 11, 24]], [18, [2, 8, 24]], [19, [2, 8, 24]], [20, [8, 24]], [21, [1, 2, 8, 24]], [22, [1, 11, 24]], [23, [1, 8, 11, 24]], [24, [24]]] },
-    { "n": 5, "grau": 2, "passos": 24, "pistas": { "1": 1, "2": 6, "9": 8, "16": 6, "19": 2, "20": 2 }, "solucao": [2, 1, 4, 5, 3, 4, 2, 3, 1, 5, 5, 3, 1, 2, 4, 1, 4, 5, 3, 2, 3, 5, 2, 4, 1], "dicas": [[9, [1, 9, 19]], [1, [1, 2, 9]], [24, [1, 2, 9, 19]], [10, [1, 2, 9]], [7, [1, 2, 9]], [0, [1, 2, 9, 16]], [19, [9, 16, 19]], [22, [2, 9, 16]], [2, [1, 2, 9, 20]], [3, [1, 2, 9, 16, 20]], [4, [1, 2, 9, 16, 20]], [5, [1, 2, 9, 20]], [6, [1, 9, 19, 20]], [8, [9, 16, 20]], [11, [9, 16, 19, 20]], [12, [2, 9, 16, 20]], [13, [1, 2, 9, 20]], [14, [1, 2, 9, 20]], [15, [2, 16, 20]], [16, [16, 20]], [17, [9, 16, 20]], [18, [2, 16, 19, 20]], [20, [16, 20]], [21, [1, 2, 9, 16, 20]], [23, [16, 19, 20]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "3": 5, "7": 4, "11": 5, "12": 2, "16": 3 }, "solucao": [1, 2, 5, 4, 3, 3, 5, 4, 1, 2, 5, 4, 2, 3, 1, 4, 3, 1, 2, 5, 2, 1, 3, 5, 4], "dicas": [[12, [3, 7, 12]], [2, [3, 7, 12]], [3, [3, 7, 12]], [4, [3, 7, 12]], [9, [3, 7, 12]], [14, [3, 7, 11, 12]], [17, [7, 12]], [6, [3, 7, 12]], [8, [3, 7]], [11, [3, 11]], [0, [3, 12, 16]], [1, [12, 16]], [5, [3, 7, 12, 16]], [7, [7, 16]], [10, [11, 12, 16]], [13, [3, 7, 12, 16]], [15, [11, 12, 16]], [16, [11, 16]], [18, [11, 12, 16]], [19, [3, 7, 12, 16]], [20, [12, 16]], [21, [3, 7, 11, 16]], [22, [3, 7, 12, 16]], [23, [3, 11, 12, 16]], [24, [3, 7, 12, 16]]] },
-    { "n": 5, "grau": 2, "passos": 17, "pistas": { "4": 6, "5": 1, "7": 7, "14": 4, "23": 7 }, "solucao": [2, 3, 1, 4, 5, 1, 5, 4, 3, 2, 5, 2, 3, 1, 4, 3, 4, 5, 2, 1, 4, 1, 2, 5, 3], "dicas": [[13, [4, 14]], [23, [4, 23]], [5, [5, 23]], [7, [4, 7]], [15, [5, 7, 14]], [20, [5, 7, 14, 23]], [0, [4, 5, 23]], [1, [4, 5, 7, 23]], [2, [4, 7, 23]], [3, [4, 23]], [4, [4, 23]], [6, [4, 5, 7, 23]], [8, [4, 7, 23]], [9, [5, 14, 23]], [10, [5, 7, 23]], [11, [4, 7, 23]], [12, [4, 7, 23]], [14, [4, 7, 14, 23]], [16, [5, 14, 23]], [17, [7, 14, 23]], [18, [4, 7, 14, 23]], [19, [4, 7, 14, 23]], [21, [14, 23]], [22, [7, 23]], [24, [4, 7, 23]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "0": 7, "10": 4, "12": 11, "20": 1, "24": 2 }, "solucao": [5, 4, 2, 3, 1, 1, 3, 4, 2, 5, 3, 2, 5, 1, 4, 4, 1, 3, 5, 2, 2, 5, 1, 4, 3], "dicas": [[12, [12]], [10, [10, 12]], [7, [0, 10, 12]], [21, [0, 10, 12, 20]], [0, [0]], [1, [0, 10]], [14, [0, 10, 12]], [15, [0, 10, 20]], [23, [0, 12]], [24, [0, 12, 24]], [11, [0, 10, 12]], [13, [0, 10, 12]], [3, [0, 10, 12]], [6, [0, 10, 12, 24]], [16, [0, 10, 12]], [17, [10, 12]], [2, [0, 10, 12, 24]], [4, [0, 10, 12, 24]], [5, [0, 10, 24]], [8, [0, 12, 24]], [9, [0, 12, 24]], [18, [0, 10, 12, 24]], [19, [0, 10, 24]], [20, [20, 24]], [22, [0, 12, 24]]] },
-    { "n": 5, "grau": 2, "passos": 22, "pistas": { "13": 7, "16": 8, "23": 9, "24": 4 }, "solucao": [3, 1, 4, 2, 5, 5, 4, 1, 3, 2, 2, 3, 5, 4, 1, 4, 5, 2, 1, 3, 1, 2, 3, 5, 4], "dicas": [[23, [23]], [8, [13, 23]], [13, [13, 23]], [0, [13, 16, 23, 24]], [11, [13, 16, 23]], [19, [23, 24]], [22, [16, 23]], [24, [23, 24]], [14, [16, 23, 24]], [15, [13, 23]], [16, [16, 23]], [20, [16, 23]], [21, [23]], [1, [13, 16, 23, 24]], [2, [16, 24]], [3, [13, 23, 24]], [4, [23, 24]], [5, [16, 23, 24]], [6, [16, 23, 24]], [7, [13, 23, 24]], [9, [13, 16, 23, 24]], [10, [13, 16, 23, 24]], [12, [13, 23, 24]], [17, [13, 16, 23, 24]], [18, [23, 24]]] },
-    { "n": 5, "grau": 2, "passos": 29, "pistas": { "0": 5, "3": 3, "11": 6, "16": 10, "19": 2 }, "solucao": [5, 1, 4, 3, 2, 4, 2, 3, 1, 5, 1, 3, 2, 5, 4, 2, 5, 1, 4, 3, 3, 4, 5, 2, 1], "dicas": [[16, [0, 16]], [6, [0, 3, 11, 16]], [15, [0, 11, 16]], [19, [0, 19]], [0, [0, 3, 16]], [7, [0, 3, 11, 16]], [22, [0, 3, 11, 16]], [1, [0, 3, 11, 19]], [2, [3, 16, 19]], [3, [3, 11, 19]], [4, [0, 3, 19]], [5, [0, 16, 19]], [8, [0, 3, 19]], [9, [0, 3, 19]], [10, [0, 11, 19]], [11, [11, 16, 19]], [12, [0, 11, 19]], [13, [0, 11, 19]], [14, [0, 11, 16, 19]], [17, [0, 11, 16, 19]], [18, [0, 11, 16, 19]], [20, [0, 11, 16, 19]], [21, [0, 11, 16, 19]], [23, [0, 3, 11, 19]], [24, [11, 19]]] },
-    { "n": 5, "grau": 2, "passos": 25, "pistas": { "2": 2, "6": 2, "12": 10, "20": 2, "23": 4, "24": 7 }, "solucao": [1, 4, 2, 5, 3, 5, 2, 1, 3, 4, 4, 3, 5, 2, 1, 3, 5, 4, 1, 2, 2, 1, 3, 4, 5], "dicas": [[2, [2, 12]], [6, [6, 12]], [20, [2, 12, 20]], [15, [12, 20, 23]], [23, [23]], [24, [23, 24]], [7, [2, 6, 12]], [11, [2, 6, 12, 24]], [13, [2, 6, 12, 23]], [18, [6, 23]], [19, [6, 12, 23, 24]], [21, [6, 20, 24]], [22, [6, 12, 23]], [1, [6, 12, 24]], [12, [12]], [16, [2, 12, 20]], [17, [12, 23]], [0, [6, 20, 23, 24]], [3, [2, 6, 12, 24]], [4, [12, 24]], [5, [6, 12, 24]], [8, [2, 12, 23, 24]], [9, [23, 24]], [10, [2, 12, 24]], [14, [6, 24]]] },
-    { "n": 5, "grau": 2, "passos": 26, "pistas": { "13": 3, "14": 6, "17": 11, "21": 4, "24": 3 }, "solucao": [4, 5, 1, 2, 3, 1, 4, 3, 5, 2, 5, 1, 2, 3, 4, 3, 2, 5, 4, 1, 2, 3, 4, 1, 5], "dicas": [[17, [17]], [21, [17, 21]], [2, [17, 21]], [7, [13, 17, 21]], [13, [13, 17, 21]], [23, [13, 21, 24]], [0, [13, 14, 21, 24]], [1, [14, 17, 24]], [3, [13, 17, 21, 24]], [4, [13, 17, 21, 24]], [5, [13, 21, 24]], [6, [13, 14, 17, 21, 24]], [8, [13, 17, 24]], [9, [13, 14, 17, 24]], [10, [13, 14, 21, 24]], [11, [13, 17, 21, 24]], [12, [13, 17, 21, 24]], [14, [13, 14, 17, 24]], [15, [13, 17, 21, 24]], [16, [13, 17, 21, 24]], [18, [13, 17, 24]], [19, [13, 17, 24]], [20, [13, 17, 21, 24]], [22, [14, 17, 24]], [24, [13, 17, 24]]] },
-    { "n": 5, "grau": 2, "passos": 13, "pistas": { "0": 5, "10": 7, "15": 3, "17": 12 }, "solucao": [5, 4, 2, 1, 3, 1, 5, 3, 2, 4, 4, 2, 1, 3, 5, 3, 1, 5, 4, 2, 2, 3, 4, 5, 1], "dicas": [[16, [0, 10, 15, 17]], [17, [17]], [18, [17]], [22, [0, 10, 17]], [2, [0, 10, 17]], [6, [0, 10, 15]], [8, [0, 10, 17]], [9, [0, 17]], [0, [0, 10]], [1, [0, 10, 15]], [3, [10, 17]], [4, [0, 10, 17]], [5, [0, 10]], [7, [0, 10, 17]], [10, [10]], [11, [0, 10, 15, 17]], [12, [0, 10, 17]], [13, [0, 10, 17]], [14, [0, 10, 17]], [15, [0, 10, 15]], [19, [10, 17]], [20, [10, 15]], [21, [10, 17]], [23, [0, 10, 17]], [24, [10, 17]]] },
-    { "n": 5, "grau": 2, "passos": 25, "pistas": { "3": 2, "12": 8, "19": 6, "20": 2, "21": 6 }, "solucao": [3, 1, 5, 4, 2, 4, 2, 1, 5, 3, 5, 3, 4, 2, 1, 1, 5, 2, 3, 4, 2, 4, 3, 1, 5], "dicas": [[19, [3, 12, 19, 21]], [23, [3, 12, 19]], [15, [3, 20]], [12, [12]], [10, [12, 19, 20]], [13, [12, 19, 21]], [0, [3, 12, 20]], [1, [3, 19, 20]], [2, [3, 12, 20]], [3, [3, 19, 20]], [4, [3, 12, 20, 21]], [5, [12, 19, 20]], [6, [12, 19, 20]], [7, [3, 12, 19, 20]], [8, [3, 12, 19, 20]], [9, [3, 19, 20]], [11, [12, 19, 20]], [14, [3, 12, 19, 20, 21]], [16, [3, 12, 19, 20]], [17, [3, 12, 19, 20, 21]], [18, [12, 19, 20]], [20, [12, 20]], [21, [19, 20, 21]], [22, [3, 12, 19, 20, 21]], [24, [12, 19, 20, 21]]] },
-    { "n": 5, "grau": 2, "passos": 14, "pistas": { "4": 6, "13": 7, "21": 1, "24": 5 }, "solucao": [2, 3, 1, 4, 5, 4, 1, 5, 3, 2, 3, 4, 2, 5, 1, 1, 5, 4, 2, 3, 5, 2, 3, 1, 4], "dicas": [[2, [4, 13, 24]], [9, [4, 13, 24]], [12, [4, 13, 24]], [13, [13]], [14, [4, 13]], [15, [13]], [19, [13, 24]], [0, [13, 24]], [1, [4, 13, 24]], [3, [4, 13, 24]], [4, [4, 13, 24]], [5, [4, 13, 24]], [6, [4, 13, 24]], [7, [4, 13, 24]], [8, [4, 13, 24]], [10, [4, 13, 24]], [11, [4, 13, 24]], [16, [13, 21, 24]], [17, [4, 13, 24]], [18, [13, 24]], [20, [4, 13, 21, 24]], [21, [21, 24]], [22, [13, 21, 24]], [23, [4, 13, 24]], [24, [13, 24]]] },
-    { "n": 5, "grau": 2, "passos": 29, "pistas": { "3": 3, "6": 8, "9": 4, "19": 2, "20": 6, "21": 3 }, "solucao": [5, 3, 4, 2, 1, 4, 5, 2, 1, 3, 1, 4, 5, 3, 2, 2, 1, 3, 5, 4, 3, 2, 1, 4, 5], "dicas": [[6, [6]], [7, [6, 21]], [8, [3, 6, 9, 21]], [16, [20, 21]], [22, [20, 21]], [15, [3, 6, 20, 21]], [24, [3, 6, 19]], [18, [6, 19]], [0, [20, 21]], [1, [6, 20, 21]], [2, [3, 6, 9, 20]], [3, [3, 20, 21]], [4, [3, 20]], [5, [3, 6, 20, 21]], [9, [6, 9, 20]], [10, [3, 6, 20]], [11, [6, 20]], [12, [20, 21]], [13, [3, 6, 20]], [14, [3, 9, 20]], [17, [6, 20]], [19, [3, 19, 20]], [20, [3, 20]], [21, [20, 21]], [23, [6, 20, 21]]] },
-    { "n": 5, "grau": 2, "passos": 12, "pistas": { "5": 1, "6": 7, "7": 12, "13": 3, "22": 5 }, "solucao": [5, 2, 4, 3, 1, 1, 4, 5, 2, 3, 2, 3, 1, 4, 5, 3, 1, 2, 5, 4, 4, 5, 3, 1, 2], "dicas": [[6, [5, 6, 7]], [7, [7]], [1, [7]], [4, [5, 6, 7]], [5, [5, 7]], [11, [5, 6, 7]], [12, [7, 13]], [15, [7]], [17, [5, 6, 7, 22]], [0, [5, 6, 7]], [2, [6, 7]], [3, [5, 6, 13]], [8, [6, 7]], [9, [6, 7, 13]], [10, [5, 6, 7]], [13, [6, 7, 13]], [14, [6, 7, 13]], [16, [5, 6, 7]], [18, [6, 7, 13]], [19, [6, 7]], [20, [6, 7]], [21, [5, 6, 7]], [22, [6, 7, 22]], [23, [5, 6, 7]], [24, [5, 6, 7]]] },
-    { "n": 5, "grau": 2, "passos": 27, "pistas": { "1": 2, "11": 3, "12": 10, "18": 3, "21": 3 }, "solucao": [4, 2, 3, 1, 5, 3, 1, 4, 5, 2, 1, 4, 5, 2, 3, 2, 5, 1, 3, 4, 5, 3, 2, 4, 1], "dicas": [[12, [12, 18]], [1, [1]], [2, [1, 11, 12, 18]], [3, [11, 12]], [5, [11, 12, 18, 21]], [6, [12, 21]], [10, [1, 11, 12]], [11, [11, 12, 18]], [13, [11, 12, 18]], [14, [1, 12, 18]], [15, [11, 12, 18]], [16, [12, 21]], [18, [12, 18]], [21, [1, 12, 21]], [0, [1, 12, 18, 21]], [4, [1, 12, 21]], [7, [1, 12, 21]], [8, [1, 12, 21]], [9, [1, 12, 21]], [17, [1, 12, 18, 21]], [19, [1, 12, 18, 21]], [20, [1, 12, 18, 21]], [22, [1, 12, 21]], [23, [1, 12, 21]], [24, [12, 21]]] },
-    { "n": 5, "grau": 2, "passos": 27, "pistas": { "0": 1, "3": 5, "7": 5, "21": 3, "23": 7 }, "solucao": [1, 5, 3, 4, 2, 3, 1, 4, 2, 5, 4, 2, 5, 1, 3, 5, 4, 2, 3, 1, 2, 3, 1, 5, 4], "dicas": [[21, [3, 21]], [3, [3, 23]], [14, [3, 7, 23]], [16, [3, 21, 23]], [18, [3, 7, 23]], [19, [23]], [23, [23]], [24, [3, 21, 23]], [0, [0, 21, 23]], [1, [0, 21, 23]], [2, [0, 7, 21, 23]], [4, [0, 3, 21, 23]], [5, [0, 23]], [6, [0, 3, 7, 21, 23]], [7, [0, 7, 23]], [8, [0, 3, 23]], [9, [0, 3, 23]], [10, [0, 3, 7, 23]], [11, [0, 3, 21, 23]], [12, [0, 7, 23]], [13, [0, 3, 7, 23]], [15, [0, 21, 23]], [17, [0, 3, 7, 23]], [20, [0, 3, 23]], [22, [0, 7, 21, 23]]] },
-    { "n": 5, "grau": 2, "passos": 26, "pistas": { "0": 1, "1": 5, "4": 3, "13": 1, "18": 8, "22": 7 }, "solucao": [1, 4, 3, 2, 5, 5, 1, 4, 3, 2, 4, 5, 2, 1, 3, 3, 2, 1, 5, 4, 2, 3, 5, 4, 1], "dicas": [[4, [1, 4, 22]], [18, [13, 18]], [19, [1, 18]], [1, [0, 1, 18]], [2, [0, 1, 4]], [17, [1, 18, 22]], [0, [0, 1, 22]], [3, [1, 4, 22]], [5, [0, 4, 22]], [6, [1, 22]], [7, [0, 1, 18, 22]], [8, [13, 18, 22]], [9, [0, 4, 22]], [10, [18, 22]], [11, [1, 22]], [12, [1, 13, 22]], [13, [13, 18, 22]], [14, [1, 13, 18, 22]], [15, [18, 22]], [16, [1, 18, 22]], [20, [22]], [21, [1, 22]], [22, [22]], [23, [1, 13, 18, 22]], [24, [18, 22]]] },
-    { "n": 5, "grau": 2, "passos": 13, "pistas": { "2": 3, "8": 1, "11": 2, "16": 10 }, "solucao": [1, 3, 4, 5, 2, 2, 4, 5, 1, 3, 5, 2, 1, 3, 4, 4, 5, 3, 2, 1, 3, 1, 2, 4, 5], "dicas": [[6, [2, 11, 16]], [7, [2, 8, 11]], [8, [2, 8, 11]], [16, [2, 11, 16]], [21, [2, 8, 11]], [0, [2, 11, 16]], [2, [2, 16]], [3, [2, 8, 11, 16]], [12, [2, 11, 16]], [15, [2, 11, 16]], [17, [16]], [18, [2, 11, 16]], [19, [2, 11, 16]], [22, [2, 11, 16]], [1, [2, 8, 11, 16]], [4, [11, 16]], [5, [2, 8, 11]], [9, [2, 8, 11]], [10, [11, 16]], [11, [11]], [13, [8, 11, 16]], [14, [11, 16]], [20, [11, 16]], [23, [2, 11, 16]], [24, [2, 8, 11, 16]]] },
-    { "n": 5, "grau": 2, "passos": 29, "pistas": { "4": 1, "6": 5, "12": 8, "16": 3, "21": 8 }, "solucao": [4, 3, 2, 5, 1, 5, 4, 1, 2, 3, 2, 1, 5, 3, 4, 1, 2, 3, 4, 5, 3, 5, 4, 1, 2], "dicas": [[21, [21]], [19, [6, 12, 16, 21]], [3, [4, 12, 16, 21]], [0, [6, 12, 16, 21]], [1, [6, 16, 21]], [2, [12, 16]], [4, [4, 12, 16, 21]], [5, [6, 12, 16, 21]], [6, [6, 16, 21]], [7, [6, 12, 16]], [8, [12, 16, 21]], [9, [4, 6, 16, 21]], [10, [12, 16]], [11, [12, 16, 21]], [12, [12, 16]], [13, [12, 16, 21]], [14, [12, 16]], [15, [6, 16, 21]], [16, [4, 12, 16]], [17, [6, 12, 16, 21]], [18, [4, 12, 16]], [20, [12, 16, 21]], [22, [16, 21]], [23, [6, 16, 21]], [24, [12, 16, 21]]] },
-    { "n": 5, "grau": 2, "passos": 18, "pistas": { "0": 3, "7": 5, "18": 12, "23": 5 }, "solucao": [4, 2, 5, 1, 3, 3, 5, 4, 2, 1, 5, 4, 1, 3, 2, 1, 3, 2, 5, 4, 2, 1, 3, 4, 5], "dicas": [[18, [18, 23]], [23, [23]], [0, [0, 7]], [10, [0, 7, 18]], [20, [0, 7, 23]], [13, [18, 23]], [1, [0, 7, 23]], [2, [0, 7, 18, 23]], [3, [18, 23]], [4, [7, 18, 23]], [5, [0, 7, 23]], [6, [0, 18, 23]], [7, [7, 23]], [8, [7, 18, 23]], [9, [7, 23]], [11, [18, 23]], [12, [0, 7, 23]], [14, [0, 7, 18, 23]], [15, [7, 18, 23]], [16, [18, 23]], [17, [18, 23]], [19, [7, 23]], [21, [7, 23]], [22, [7, 23]], [24, [0, 7, 23]]] },
-    { "n": 5, "grau": 2, "passos": 15, "pistas": { "2": 2, "8": 4, "9": 6, "11": 11, "23": 5 }, "solucao": [5, 4, 2, 1, 3, 2, 1, 5, 3, 4, 3, 5, 4, 2, 1, 4, 3, 1, 5, 2, 1, 2, 3, 4, 5], "dicas": [[13, [2, 8, 9, 11]], [8, [8, 9]], [2, [2, 11, 23]], [3, [2, 8, 23]], [7, [2, 8, 9, 23]], [9, [9, 23]], [11, [11, 23]], [14, [2, 8, 9, 11, 23]], [18, [2, 8, 23]], [23, [9, 23]], [0, [2, 8, 9, 23]], [1, [2, 9, 11, 23]], [4, [9, 23]], [5, [9, 23]], [6, [9, 11]], [10, [2, 8, 9, 23]], [12, [2, 8, 9, 11]], [15, [9, 11, 23]], [16, [9, 11, 23]], [17, [9, 23]], [19, [9, 11, 23]], [20, [9, 11, 23]], [21, [9, 23]], [22, [2, 9, 23]], [24, [9, 11]]] },
-    { "n": 5, "grau": 2, "passos": 9, "pistas": { "0": 10, "8": 4, "21": 9 }, "solucao": [5, 4, 2, 1, 3, 4, 1, 5, 3, 2, 3, 2, 4, 5, 1, 2, 3, 1, 4, 5, 1, 5, 3, 2, 4], "dicas": [[0, [0]], [21, [21]], [11, [0, 8, 21]], [1, [0]], [2, [0]], [3, [0, 8]], [4, [0, 21]], [5, [0, 8]], [6, [0, 21]], [7, [0, 8, 21]], [8, [0, 8]], [9, [0]], [10, [0, 8]], [12, [0, 8, 21]], [13, [0, 8, 21]], [14, [0, 8]], [15, [0]], [16, [0, 8, 21]], [17, [0, 21]], [18, [0, 8, 21]], [19, [0, 21]], [20, [0, 21]], [22, [0, 21]], [23, [0, 21]], [24, [0, 21]]] },
-    { "n": 5, "grau": 2, "passos": 21, "pistas": { "5": 8, "16": 6, "19": 3, "22": 4, "24": 2 }, "solucao": [3, 5, 2, 4, 1, 5, 4, 3, 1, 2, 1, 2, 4, 3, 5, 2, 3, 1, 5, 4, 4, 1, 5, 2, 3], "dicas": [[22, [5, 19, 22]], [5, [5]], [0, [5, 16, 19, 22]], [1, [5, 19, 22]], [2, [5, 22]], [3, [5, 22]], [4, [5, 16, 19, 22]], [6, [5, 22]], [7, [5, 16, 19, 22]], [8, [5, 16, 22]], [9, [5, 16, 22]], [10, [5, 19, 22]], [11, [5, 16, 22]], [12, [5, 16, 19, 22]], [13, [5, 19, 22]], [14, [5, 16, 19, 22]], [15, [5, 16, 19, 22]], [16, [16, 22]], [17, [16, 19, 22]], [18, [19, 22, 24]], [19, [19, 22]], [20, [5, 16, 19, 22]], [21, [5, 16, 22]], [23, [19, 22, 24]], [24, [19, 22, 24]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "2": 3, "10": 9, "17": 11, "18": 8 }, "solucao": [2, 5, 4, 1, 3, 4, 3, 1, 2, 5, 5, 1, 2, 3, 4, 3, 2, 5, 4, 1, 1, 4, 3, 5, 2], "dicas": [[17, [17]], [18, [17, 18]], [10, [10]], [6, [2, 10]], [5, [2, 10, 17]], [13, [17, 18]], [3, [2, 18]], [7, [2, 17]], [20, [2, 10, 17]], [22, [2, 17]], [0, [2, 10, 18]], [1, [2, 10, 18]], [2, [2, 18]], [4, [2, 10, 17, 18]], [8, [2, 18]], [9, [10, 18]], [11, [2, 10, 17, 18]], [12, [2, 10, 18]], [14, [2, 10, 17, 18]], [15, [10, 17, 18]], [16, [2, 17, 18]], [19, [17, 18]], [21, [10, 17, 18]], [23, [2, 17, 18]], [24, [2, 17, 18]]] },
-    { "n": 5, "grau": 2, "passos": 8, "pistas": { "6": 5, "10": 7, "14": 9, "17": 10 }, "solucao": [2, 5, 3, 4, 1, 3, 4, 1, 5, 2, 5, 1, 2, 3, 4, 4, 2, 5, 1, 3, 1, 3, 4, 2, 5], "dicas": [[2, [6, 10, 14]], [11, [6, 10, 14]], [12, [14]], [13, [14]], [1, [6, 10]], [3, [6, 14]], [5, [6, 10]], [6, [6, 10]], [7, [6, 10, 14]], [10, [6, 10]], [14, [6, 14]], [15, [6, 10]], [16, [6, 14]], [17, [6, 17]], [18, [6, 14, 17]], [19, [6, 14]], [21, [6, 14]], [22, [6, 14]], [0, [6, 14, 17]], [4, [6, 10, 14, 17]], [8, [14, 17]], [9, [6, 10, 14, 17]], [20, [6, 10, 14, 17]], [23, [6, 14, 17]], [24, [6, 14, 17]]] },
-    { "n": 5, "grau": 2, "passos": 28, "pistas": { "4": 5, "6": 4, "7": 9, "12": 5, "22": 4 }, "solucao": [3, 2, 1, 4, 5, 4, 3, 5, 1, 2, 5, 1, 3, 2, 4, 1, 4, 2, 5, 3, 2, 5, 4, 3, 1], "dicas": [[6, [6, 7]], [2, [12, 22]], [5, [7, 12, 22]], [7, [7, 12]], [8, [7, 12]], [9, [4, 6, 12, 22]], [17, [12, 22]], [24, [4, 7, 12]], [0, [4, 7, 22]], [1, [6, 12, 22]], [3, [4, 12, 22]], [4, [4, 22]], [10, [12, 22]], [11, [6, 7, 22]], [12, [12, 22]], [13, [4, 7, 12, 22]], [14, [4, 12, 22]], [15, [4, 7, 12, 22]], [16, [4, 7, 12, 22]], [18, [4, 7, 12, 22]], [19, [6, 12, 22]], [20, [4, 12, 22]], [21, [4, 6, 12, 22]], [22, [12, 22]], [23, [12, 22]]] },
-    { "n": 5, "grau": 2, "passos": 18, "pistas": { "1": 8, "7": 8, "11": 6, "24": 3 }, "solucao": [4, 5, 2, 1, 3, 3, 1, 5, 4, 2, 2, 4, 3, 5, 1, 1, 2, 4, 3, 5, 5, 3, 1, 2, 4], "dicas": [[1, [1, 7]], [11, [1, 7, 11]], [0, [1, 7, 24]], [13, [1, 7, 11, 24]], [2, [1, 11, 24]], [3, [1, 11, 24]], [4, [1, 11, 24]], [5, [1, 24]], [6, [1, 11, 24]], [7, [7, 24]], [8, [1, 7, 24]], [9, [1, 24]], [10, [1, 11, 24]], [12, [1, 7, 24]], [14, [1, 24]], [15, [1, 7, 11, 24]], [16, [1, 11, 24]], [17, [1, 11, 24]], [18, [1, 7, 11, 24]], [19, [1, 7, 11, 24]], [20, [1, 11, 24]], [21, [1, 11, 24]], [22, [11, 24]], [23, [1, 11, 24]], [24, [11, 24]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "0": 1, "4": 7, "10": 1, "22": 4, "23": 8 }, "solucao": [3, 4, 2, 1, 5, 5, 1, 3, 2, 4, 1, 2, 5, 4, 3, 4, 5, 1, 3, 2, 2, 3, 4, 5, 1], "dicas": [[4, [4, 22]], [23, [4, 22, 23]], [22, [4, 22, 23]], [2, [0, 4, 22, 23]], [24, [0, 4, 10, 22, 23]], [0, [0, 4, 22, 23]], [1, [0, 4, 22]], [3, [4, 10, 22]], [5, [0, 4, 10, 22]], [6, [4, 10, 22, 23]], [7, [0, 4, 22, 23]], [8, [4, 22, 23]], [9, [4, 22]], [10, [10, 22]], [11, [4, 10, 22, 23]], [12, [4, 22, 23]], [13, [4, 22, 23]], [14, [4, 10, 22, 23]], [15, [4, 10, 22, 23]], [16, [4, 10, 22, 23]], [17, [4, 22, 23]], [18, [4, 10, 22, 23]], [19, [4, 10, 22]], [20, [4, 22, 23]], [21, [4, 10, 22]]] },
-    { "n": 5, "grau": 2, "passos": 22, "pistas": { "1": 2, "2": 8, "9": 2, "10": 9, "21": 4 }, "solucao": [3, 2, 5, 4, 1, 4, 1, 3, 5, 2, 5, 3, 2, 1, 4, 1, 5, 4, 2, 3, 2, 4, 1, 3, 5], "dicas": [[8, [1, 2, 9, 10]], [0, [1, 10]], [1, [1, 10]], [2, [2, 10]], [3, [2, 10]], [4, [2, 9, 10]], [5, [1, 10]], [6, [1, 2, 10]], [7, [2, 10]], [9, [9, 10]], [10, [10]], [11, [1, 2, 10]], [12, [2, 10]], [13, [2, 10]], [14, [9, 10]], [15, [1, 10]], [16, [10]], [17, [1, 10]], [18, [1, 2, 10]], [19, [1, 10]], [20, [2, 10, 21]], [21, [10, 21]], [22, [1, 10, 21]], [23, [10]], [24, [2, 10]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "1": 6, "10": 8, "13": 8, "20": 4 }, "solucao": [1, 4, 5, 2, 3, 4, 3, 2, 1, 5, 5, 1, 3, 4, 2, 2, 5, 4, 3, 1, 3, 2, 1, 5, 4], "dicas": [[21, [1, 10, 20]], [7, [1, 10, 13]], [10, [10, 13]], [13, [13]], [14, [1, 10, 13]], [20, [1, 10, 13, 20]], [1, [1, 10]], [16, [1, 10, 13]], [2, [1, 10]], [5, [1, 10, 13]], [6, [1, 10, 20]], [8, [10, 13]], [9, [1, 10, 13]], [11, [10, 13, 20]], [12, [10, 13]], [23, [1, 10, 13]], [0, [1, 10, 13]], [3, [1, 10, 13]], [4, [1, 13]], [15, [1, 10, 13]], [18, [1, 10, 13]], [17, [1, 10, 13, 20]], [19, [1, 10, 13, 20]], [22, [1, 10, 13, 20]], [24, [1, 10, 20]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "2": 4, "6": 4, "11": 8, "12": 1, "17": 9, "24": 3 }, "solucao": [4, 5, 3, 1, 2, 1, 3, 2, 5, 4, 2, 4, 1, 3, 5, 3, 2, 5, 4, 1, 5, 1, 4, 2, 3], "dicas": [[16, [11, 17]], [12, [11, 12]], [7, [2, 6, 12]], [17, [2, 12, 17]], [6, [6]], [1, [2, 6, 17]], [2, [2, 17]], [11, [11, 17]], [21, [6, 17]], [22, [2, 11, 17]], [0, [17, 24]], [3, [2, 17, 24]], [4, [2, 11, 17, 24]], [5, [6, 24]], [8, [2, 6, 17, 24]], [9, [2, 6, 17, 24]], [10, [11, 24]], [13, [12, 17, 24]], [14, [2, 6, 11, 17, 24]], [15, [2, 17, 24]], [18, [17, 24]], [19, [2, 6, 11, 17, 24]], [20, [2, 11, 24]], [23, [11, 17, 24]], [24, [2, 17, 24]]] },
-    { "n": 5, "grau": 2, "passos": 14, "pistas": { "4": 7, "15": 5, "16": 1, "22": 12 }, "solucao": [3, 1, 2, 4, 5, 2, 3, 1, 5, 4, 4, 5, 3, 2, 1, 5, 2, 4, 1, 3, 1, 4, 5, 3, 2], "dicas": [[15, [15, 22]], [17, [16, 22]], [22, [22]], [4, [4]], [3, [4, 15]], [7, [4, 15, 22]], [2, [4, 15, 16, 22]], [12, [16, 22]], [14, [4, 15, 16]], [0, [4, 15, 16, 22]], [1, [4, 15, 22]], [5, [4, 15, 22]], [6, [4, 15, 22]], [8, [4, 15, 22]], [9, [4, 22]], [10, [4, 15, 22]], [11, [15, 16, 22]], [13, [4, 15, 22]], [16, [15, 16, 22]], [18, [22]], [19, [4, 22]], [20, [15, 22]], [21, [4, 15, 16, 22]], [23, [4, 15, 22]], [24, [4, 22]]] },
-    { "n": 5, "grau": 2, "passos": 23, "pistas": { "3": 8, "8": 5, "11": 12, "17": 3 }, "solucao": [1, 3, 2, 5, 4, 4, 1, 5, 3, 2, 3, 5, 4, 2, 1, 2, 4, 3, 1, 5, 5, 2, 1, 4, 3], "dicas": [[11, [11]], [12, [3, 11, 17]], [2, [3, 8, 11, 17]], [3, [3]], [17, [3, 11, 17]], [19, [3, 8, 17]], [1, [3, 8, 11, 17]], [6, [3, 8, 11]], [7, [3, 8, 11, 17]], [10, [3, 8, 11]], [20, [3, 8, 11, 17]], [22, [8, 11, 17]], [0, [3, 8, 17]], [4, [3, 8]], [13, [3, 8, 11]], [14, [3, 8, 11]], [18, [3, 8, 11, 17]], [5, [3, 8, 11, 17]], [8, [3, 8, 17]], [9, [3, 8, 17]], [15, [3, 11, 17]], [16, [3, 11, 17]], [21, [8, 11, 17]], [23, [8, 11, 17]], [24, [3, 8, 11, 17]]] },
-    { "n": 5, "grau": 2, "passos": 18, "pistas": { "6": 7, "12": 5, "14": 7, "21": 4, "23": 1 }, "solucao": [2, 4, 1, 5, 3, 3, 5, 2, 4, 1, 4, 1, 3, 2, 5, 1, 2, 5, 3, 4, 5, 3, 4, 1, 2], "dicas": [[23, [21, 23]], [6, [6, 12]], [5, [6, 12, 14]], [0, [6, 12, 14, 21]], [1, [6, 12, 14, 21]], [2, [6, 12, 14, 21]], [3, [6, 12, 14, 21]], [4, [6, 14, 21]], [7, [6, 12, 14, 21]], [8, [6, 12, 14, 21]], [9, [6, 12, 21]], [10, [6, 14, 21]], [11, [6, 12, 21]], [12, [12, 21]], [13, [14, 21]], [14, [14, 21]], [15, [6, 14, 21]], [16, [6, 12, 14, 21]], [17, [12, 21]], [18, [12, 21, 23]], [19, [6, 14, 21]], [20, [6, 12, 14, 21]], [21, [21]], [22, [6, 14, 21, 23]], [24, [12, 21, 23]]] },
-    { "n": 5, "grau": 2, "passos": 29, "pistas": { "11": 8, "15": 4, "18": 3, "24": 7 }, "solucao": [1, 4, 3, 5, 2, 3, 2, 1, 4, 5, 2, 5, 4, 1, 3, 4, 3, 5, 2, 1, 5, 1, 2, 3, 4], "dicas": [[13, [11, 18, 24]], [11, [11, 15]], [7, [11]], [10, [11, 15]], [22, [11, 15, 24]], [3, [11, 15]], [15, [11, 15]], [17, [11, 15, 18, 24]], [0, [11, 15, 24]], [1, [11, 15, 24]], [2, [11, 24]], [4, [11, 15, 24]], [5, [11, 15, 24]], [6, [11, 15, 24]], [8, [11, 15, 18, 24]], [9, [11, 15, 24]], [12, [11, 15, 18, 24]], [14, [11, 15, 24]], [16, [15, 18, 24]], [18, [18, 24]], [19, [11, 15, 18, 24]], [20, [15, 24]], [21, [11, 24]], [23, [11, 24]], [24, [24]]] },
-    { "n": 5, "grau": 2, "passos": 24, "pistas": { "1": 3, "8": 7, "15": 4, "18": 6, "21": 2 }, "solucao": [2, 3, 5, 4, 1, 1, 4, 3, 5, 2, 3, 5, 1, 2, 4, 4, 1, 2, 3, 5, 5, 2, 4, 1, 3], "dicas": [[23, [1, 18, 21]], [0, [1, 8, 15, 18]], [2, [1, 8, 15]], [4, [1, 8, 15, 21]], [13, [1, 8, 15, 18]], [14, [1, 8, 15]], [22, [1, 8, 15, 21]], [1, [1, 15, 18]], [3, [1, 8, 15, 18]], [5, [15, 18]], [6, [1, 15, 18]], [7, [8, 15, 18]], [8, [8, 18]], [9, [8, 15, 18]], [10, [15, 18]], [11, [1, 8, 15, 18]], [12, [1, 15, 18, 21]], [15, [15, 18]], [16, [1, 8, 15, 18]], [17, [18]], [18, [18]], [19, [15, 18]], [20, [1, 8, 18, 21]], [21, [1, 18, 21]], [24, [8, 15, 18]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "2": 8, "4": 1, "9": 9, "17": 5, "24": 1 }, "solucao": [2, 3, 5, 4, 1, 3, 4, 2, 1, 5, 5, 2, 1, 3, 4, 1, 5, 4, 2, 3, 4, 1, 3, 5, 2], "dicas": [[9, [2, 4, 9]], [2, [2]], [3, [2, 4, 9]], [14, [2, 9]], [17, [2, 9, 17]], [18, [2, 9, 17]], [19, [2, 9, 24]], [22, [2, 9]], [23, [9, 24]], [1, [2, 9]], [6, [2, 9]], [20, [2, 9]], [0, [2, 9, 17]], [4, [4, 9, 17]], [5, [2, 9, 17]], [7, [2, 9, 17]], [8, [2, 9, 17]], [10, [2, 9, 17]], [11, [2, 9, 17]], [12, [2, 9, 17]], [13, [2, 9, 17]], [15, [2, 9, 17]], [16, [17]], [21, [2, 9, 17]], [24, [17, 24]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "4": 1, "12": 12, "14": 2, "18": 5, "20": 2 }, "solucao": [4, 5, 2, 3, 1, 1, 3, 4, 2, 5, 3, 4, 5, 1, 2, 5, 2, 1, 4, 3, 2, 1, 3, 5, 4], "dicas": [[12, [12]], [0, [12, 18, 20]], [1, [12, 14, 20]], [2, [12, 18, 20]], [3, [4, 12, 20]], [4, [4, 12, 20]], [5, [12, 18, 20]], [6, [12, 14, 20]], [7, [12, 18, 20]], [8, [12, 18, 20]], [9, [4, 14, 20]], [10, [12, 14, 20]], [11, [12, 20]], [13, [12, 14, 20]], [14, [12, 14, 20]], [15, [12, 18, 20]], [16, [12, 20]], [17, [12, 18, 20]], [18, [12, 18, 20]], [19, [14, 18, 20]], [20, [12, 20]], [21, [12, 20]], [22, [12, 18, 20]], [23, [12, 18, 20]], [24, [12, 18, 20]]] },
-    { "n": 5, "grau": 2, "passos": 13, "pistas": { "0": 4, "2": 1, "4": 6, "14": 4, "17": 6 }, "solucao": [3, 2, 1, 4, 5, 1, 5, 4, 3, 2, 2, 3, 5, 1, 4, 5, 4, 3, 2, 1, 4, 1, 2, 5, 3], "dicas": [[2, [2, 4]], [1, [0, 2, 4]], [0, [0, 17]], [3, [0, 2, 4, 17]], [4, [4, 17]], [5, [17]], [6, [0, 4, 17]], [7, [0, 2, 4, 17]], [8, [4, 17]], [9, [4, 14, 17]], [10, [14, 17]], [11, [0, 4, 17]], [12, [4, 17]], [13, [0, 4, 14, 17]], [14, [14, 17]], [15, [14, 17]], [16, [0, 17]], [17, [4, 17]], [18, [0, 4, 14, 17]], [19, [14, 17]], [20, [14, 17]], [21, [4, 17]], [22, [4, 17]], [23, [14, 17]], [24, [14, 17]]] },
-    { "n": 5, "grau": 2, "passos": 23, "pistas": { "5": 5, "13": 5, "14": 1, "15": 5, "21": 4, "24": 4 }, "solucao": [2, 1, 4, 3, 5, 5, 2, 3, 1, 4, 3, 5, 2, 4, 1, 4, 3, 1, 5, 2, 1, 4, 5, 2, 3], "dicas": [[14, [13, 14]], [10, [5, 13, 15]], [13, [13, 15, 24]], [19, [5, 14, 15, 24]], [4, [5, 13, 15, 21]], [8, [13, 21]], [0, [5, 13, 15, 24]], [1, [5, 15, 24]], [2, [13, 15, 24]], [3, [13, 15, 21, 24]], [5, [5, 15, 24]], [6, [5, 15, 24]], [7, [15, 21, 24]], [9, [5, 14, 15, 24]], [11, [5, 15, 24]], [12, [5, 13, 24]], [15, [13, 15, 24]], [16, [13, 15, 24]], [17, [5, 13, 15, 24]], [18, [13, 15, 21, 24]], [20, [5, 15, 24]], [21, [15, 21, 24]], [22, [13, 21, 24]], [23, [5, 15, 21, 24]], [24, [21, 24]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "1": 2, "3": 8, "9": 1, "12": 5, "15": 7 }, "solucao": [1, 2, 4, 5, 3, 4, 5, 1, 3, 2, 2, 1, 3, 4, 5, 5, 3, 2, 1, 4, 3, 4, 5, 2, 1], "dicas": [[3, [3, 15]], [0, [1, 3]], [1, [1, 12]], [17, [3, 12, 15]], [15, [3, 15]], [2, [1, 3, 15]], [4, [9, 12, 15]], [5, [3, 12, 15]], [6, [1, 15]], [7, [3, 12, 15]], [8, [3, 9, 15]], [9, [9, 15]], [10, [3, 15]], [11, [3, 12, 15]], [12, [12, 15]], [13, [3, 12, 15]], [14, [3, 9, 15]], [16, [9, 15]], [18, [3, 12, 15]], [19, [3, 9, 12, 15]], [20, [3, 12, 15]], [21, [3, 9, 15]], [22, [3, 9, 12, 15]], [23, [3, 12, 15]], [24, [3, 12, 15]]] },
-    { "n": 5, "grau": 2, "passos": 16, "pistas": { "3": 1, "9": 3, "13": 3, "20": 4, "23": 3 }, "solucao": [1, 4, 5, 2, 3, 3, 1, 2, 5, 4, 2, 3, 1, 4, 5, 4, 5, 3, 1, 2, 5, 2, 4, 3, 1], "dicas": [[8, [3, 9, 13, 23]], [6, [13, 23]], [12, [13, 20]], [14, [3, 9, 13, 20]], [24, [13, 23]], [20, [20]], [0, [13, 20, 23]], [1, [13, 20, 23]], [2, [3, 13, 20, 23]], [3, [3, 9, 23]], [4, [3, 9, 13, 23]], [5, [13, 20, 23]], [7, [13, 23]], [9, [9, 23]], [10, [13, 20, 23]], [11, [9, 20, 23]], [13, [13, 23]], [15, [13, 20, 23]], [16, [9, 20, 23]], [17, [9, 23]], [18, [13, 23]], [19, [9, 13, 23]], [21, [13, 20, 23]], [22, [20, 23]], [23, [23]]] },
-    { "n": 5, "grau": 2, "passos": 28, "pistas": { "9": 4, "11": 2, "13": 7, "20": 4, "21": 3 }, "solucao": [1, 4, 2, 5, 3, 2, 5, 3, 1, 4, 3, 2, 5, 4, 1, 5, 1, 4, 3, 2, 4, 3, 1, 2, 5], "dicas": [[11, [11, 13]], [13, [11, 13]], [18, [9, 13, 20, 21]], [20, [9, 20]], [21, [9, 11, 13, 21]], [10, [9, 11]], [12, [9, 11, 13]], [14, [9, 11, 13, 21]], [22, [11, 20, 21]], [0, [9, 13, 21]], [1, [9, 11, 20, 21]], [2, [9, 13, 21]], [3, [9, 11, 21]], [4, [11, 13, 21]], [5, [11, 13, 21]], [6, [9, 11, 21]], [7, [9, 11, 21]], [8, [9, 13, 21]], [9, [9, 21]], [15, [20, 21]], [16, [11, 21]], [17, [9, 11, 13, 21]], [19, [9, 20, 21]], [23, [9, 13, 20, 21]], [24, [11, 21]]] },
-    { "n": 5, "grau": 2, "passos": 22, "pistas": { "6": 4, "9": 5, "11": 14, "15": 3, "24": 3 }, "solucao": [5, 1, 3, 2, 4, 4, 3, 2, 1, 5, 2, 5, 4, 3, 1, 3, 4, 1, 5, 2, 1, 2, 5, 4, 3], "dicas": [[11, [11]], [15, [11, 15]], [6, [6]], [14, [6, 11]], [16, [6, 11, 15]], [19, [6, 11]], [23, [6, 9, 11]], [1, [6, 11, 15]], [3, [6, 15]], [7, [6, 9, 15]], [8, [9, 11, 15]], [10, [6, 9, 11, 15]], [12, [11, 15]], [13, [11, 15]], [17, [6, 9, 11, 15]], [18, [6, 9, 11, 15]], [20, [6, 11, 15]], [21, [6, 9, 11, 15]], [0, [6, 9, 15, 24]], [2, [6, 9, 24]], [4, [6, 9, 11, 24]], [5, [6, 11, 15, 24]], [9, [6, 9, 24]], [22, [9, 11, 15, 24]], [24, [11, 24]]] },
-    { "n": 5, "grau": 2, "passos": 19, "pistas": { "1": 4, "12": 5, "16": 1, "18": 5, "19": 7, "20": 3 }, "solucao": [2, 5, 1, 4, 3, 4, 3, 5, 1, 2, 1, 4, 3, 2, 5, 5, 1, 2, 3, 4, 3, 2, 4, 5, 1], "dicas": [[16, [16, 19]], [17, [16, 18, 19]], [0, [1, 12, 18]], [3, [1, 12, 18]], [5, [1, 12, 18]], [10, [12, 18, 19]], [11, [1, 12, 16, 18]], [12, [12, 18]], [13, [1, 12, 18, 19]], [14, [12, 18, 19]], [15, [12, 16, 18, 19]], [18, [18]], [19, [18, 19]], [20, [18, 20]], [22, [1, 12, 18, 19]], [1, [1, 18, 20]], [2, [1, 19, 20]], [4, [1, 12, 18, 20]], [6, [1, 19, 20]], [7, [12, 20]], [8, [1, 18, 19, 20]], [9, [1, 12, 18, 20]], [21, [12, 16, 19, 20]], [23, [12, 18, 20]], [24, [1, 19, 20]]] },
-    { "n": 5, "grau": 2, "passos": 23, "pistas": { "1": 3, "3": 1, "11": 5, "14": 4, "18": 7, "20": 2 }, "solucao": [5, 4, 3, 1, 2, 2, 5, 4, 3, 1, 1, 3, 5, 2, 4, 4, 2, 1, 5, 3, 3, 1, 2, 4, 5], "dicas": [[8, [3, 11, 14, 18]], [1, [1, 11, 18]], [2, [1, 3, 11, 18]], [3, [3, 11, 18]], [7, [1, 11, 14, 18]], [10, [1, 11, 14, 18]], [11, [11, 14, 18]], [12, [1, 11, 18, 20]], [13, [1, 11, 14, 18]], [14, [11, 14, 18]], [15, [1, 11, 18]], [16, [1, 11, 14, 18, 20]], [17, [1, 11, 18]], [18, [11, 18]], [19, [11, 18, 20]], [20, [11, 18, 20]], [22, [11, 18, 20]], [23, [11, 18, 20]], [0, [1, 11, 18]], [4, [1, 3, 11, 18]], [5, [1, 11, 14, 18]], [6, [1, 11, 18]], [9, [1, 11, 14, 20]], [21, [1, 11, 14, 20]], [24, [1, 11, 18]]] }
+    { "n": 5, "pistas": { "4": 8, "17": 1, "18": 7, "20": 4, "23": 3 }, "solucao": [2, 3, 1, 4, 5, 5, 2, 3, 1, 4, 1, 5, 4, 2, 3, 3, 4, 2, 5, 1, 4, 1, 5, 3, 2], "dadas": [8, 17], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "6": 6, "10": 2, "13": 4, "17": 1, "24": 1 }, "solucao": [1, 3, 4, 2, 5, 5, 4, 3, 1, 2, 2, 1, 5, 4, 3, 3, 2, 1, 5, 4, 4, 5, 2, 3, 1], "dadas": [3, 14], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "1": 2, "5": 1, "13": 1, "16": 2, "17": 4, "20": 6 }, "solucao": [5, 3, 1, 4, 2, 1, 5, 3, 2, 4, 2, 4, 5, 1, 3, 3, 2, 4, 5, 1, 4, 1, 2, 3, 5], "dadas": [1, 8], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 3, "18": 4, "21": 1, "23": 3, "24": 2 }, "solucao": [4, 3, 2, 1, 5, 1, 5, 3, 2, 4, 2, 4, 1, 5, 3, 3, 2, 5, 4, 1, 5, 1, 4, 3, 2], "dadas": [14, 18], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "3": 6, "10": 2, "11": 4, "20": 2, "22": 2, "23": 1, "24": 5 }, "solucao": [5, 2, 1, 4, 3, 4, 1, 5, 3, 2, 2, 3, 4, 5, 1, 1, 5, 3, 2, 4, 3, 4, 2, 1, 5], "dadas": [12, 18], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "0": 5, "8": 1, "16": 8, "24": 5 }, "solucao": [3, 2, 4, 5, 1, 2, 1, 5, 3, 4, 1, 3, 2, 4, 5, 5, 4, 3, 1, 2, 4, 5, 1, 2, 3], "dadas": [2, 24], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 1, "2": 6, "4": 1, "6": 3, "19": 1, "21": 5 }, "solucao": [1, 3, 4, 5, 2, 5, 2, 1, 4, 3, 3, 1, 5, 2, 4, 4, 5, 2, 3, 1, 2, 4, 3, 1, 5], "dadas": [6, 15], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 3, "3": 2, "12": 3, "14": 2, "24": 2 }, "solucao": [4, 3, 1, 2, 5, 5, 2, 4, 3, 1, 1, 5, 3, 4, 2, 3, 1, 2, 5, 4, 2, 4, 5, 1, 3], "dadas": [5, 13], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "4": 9, "12": 1, "15": 1, "21": 4 }, "solucao": [4, 1, 2, 3, 5, 5, 2, 3, 1, 4, 2, 5, 1, 4, 3, 1, 3, 4, 5, 2, 3, 4, 5, 2, 1], "dadas": [6, 22], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "3": 4, "5": 7, "12": 7, "13": 4, "15": 4, "16": 1 }, "solucao": [3, 4, 1, 5, 2, 5, 3, 2, 1, 4, 2, 5, 4, 3, 1, 4, 1, 5, 2, 3, 1, 2, 3, 4, 5], "dadas": [5, 21], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "0": 1, "3": 6, "8": 2, "13": 4, "20": 1, "24": 1 }, "solucao": [1, 2, 3, 4, 5, 5, 3, 4, 2, 1, 2, 1, 5, 3, 4, 4, 5, 2, 1, 3, 3, 4, 1, 5, 2], "dadas": [14, 16], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "1": 2, "5": 1, "19": 4, "21": 3, "23": 1 }, "solucao": [5, 2, 1, 4, 3, 2, 3, 4, 5, 1, 4, 1, 2, 3, 5, 1, 5, 3, 2, 4, 3, 4, 5, 1, 2], "dadas": [4, 16], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "0": 1, "2": 7, "6": 1, "10": 4, "18": 7, "20": 4 }, "solucao": [2, 3, 5, 1, 4, 4, 1, 3, 2, 5, 3, 2, 4, 5, 1, 1, 5, 2, 4, 3, 5, 4, 1, 3, 2], "dadas": [3, 12], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 7, "7": 1, "14": 7, "16": 6, "19": 3 }, "solucao": [2, 5, 3, 4, 1, 4, 3, 1, 2, 5, 1, 2, 5, 3, 4, 5, 4, 2, 1, 3, 3, 1, 4, 5, 2], "dadas": [9, 21], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 4, "2": 2, "9": 3, "11": 3, "24": 4 }, "solucao": [5, 4, 3, 1, 2, 2, 1, 5, 4, 3, 1, 2, 4, 3, 5, 4, 3, 2, 5, 1, 3, 5, 1, 2, 4], "dadas": [8, 14], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "1": 1, "2": 6, "6": 2, "8": 1, "19": 2, "20": 2, "22": 1 }, "solucao": [2, 1, 4, 5, 3, 4, 2, 3, 1, 5, 5, 3, 1, 2, 4, 1, 4, 5, 3, 2, 3, 5, 2, 4, 1], "dadas": [10, 22], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "3": 5, "11": 5, "12": 2, "16": 3, "18": 2, "22": 3, "24": 1 }, "solucao": [1, 2, 5, 4, 3, 3, 5, 4, 1, 2, 5, 4, 2, 3, 1, 4, 3, 1, 2, 5, 2, 1, 3, 5, 4], "dadas": [0, 7], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "2": 1, "4": 6, "5": 1, "7": 7, "23": 7 }, "solucao": [2, 3, 1, 4, 5, 1, 5, 4, 3, 2, 5, 2, 3, 1, 4, 3, 4, 5, 2, 1, 4, 1, 2, 5, 3], "dadas": [0, 8], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 7, "10": 4, "15": 6, "24": 2 }, "solucao": [5, 4, 2, 3, 1, 1, 3, 4, 2, 5, 3, 2, 5, 1, 4, 4, 1, 3, 5, 2, 2, 5, 1, 4, 3], "dadas": [8, 12], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "7": 1, "11": 2, "13": 7, "24": 4 }, "solucao": [3, 1, 4, 2, 5, 5, 4, 1, 3, 2, 2, 3, 5, 4, 1, 4, 5, 2, 1, 3, 1, 2, 3, 5, 4], "dadas": [10, 16], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "0": 5, "9": 6, "15": 2, "19": 2 }, "solucao": [5, 1, 4, 3, 2, 4, 2, 3, 1, 5, 1, 3, 2, 5, 4, 2, 5, 1, 4, 3, 3, 4, 5, 2, 1], "dadas": [8, 20], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "2": 2, "6": 2, "8": 5, "18": 1, "20": 2, "22": 2, "24": 7 }, "solucao": [1, 4, 2, 5, 3, 5, 2, 1, 3, 4, 4, 3, 5, 2, 1, 3, 5, 4, 1, 2, 2, 1, 3, 4, 5], "dadas": [12, 23], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "3": 2, "9": 1, "11": 1, "13": 3, "14": 6, "20": 1 }, "solucao": [4, 5, 1, 2, 3, 1, 4, 3, 5, 2, 5, 1, 2, 3, 4, 3, 2, 5, 4, 1, 2, 3, 4, 1, 5], "dadas": [18, 21], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 5, "3": 1, "15": 3, "21": 3, "24": 1 }, "solucao": [5, 4, 2, 1, 3, 1, 5, 3, 2, 4, 4, 2, 1, 3, 5, 3, 1, 5, 4, 2, 2, 3, 4, 5, 1], "dadas": [19, 22], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "3": 2, "7": 1, "11": 4, "14": 1, "19": 6, "20": 2, "21": 6 }, "solucao": [3, 1, 5, 4, 2, 4, 2, 1, 5, 3, 5, 3, 4, 2, 1, 1, 5, 2, 3, 4, 2, 4, 3, 1, 5], "dadas": [15, 21], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "0": 1, "2": 1, "4": 6, "15": 1, "19": 4, "24": 5 }, "solucao": [2, 3, 1, 4, 5, 4, 1, 5, 3, 2, 3, 4, 2, 5, 1, 1, 5, 4, 2, 3, 5, 2, 3, 1, 4], "dadas": [14, 16], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "1": 1, "3": 3, "9": 4, "13": 3, "16": 1, "19": 2, "20": 6, "24": 5 }, "solucao": [5, 3, 4, 2, 1, 4, 5, 2, 1, 3, 1, 4, 5, 3, 2, 2, 1, 3, 5, 4, 3, 2, 1, 4, 5], "dadas": [8, 11], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "4": 1, "5": 1, "6": 7, "13": 3, "16": 1, "22": 5 }, "solucao": [5, 2, 4, 3, 1, 1, 4, 5, 2, 3, 2, 3, 1, 4, 5, 3, 1, 2, 5, 4, 4, 5, 3, 1, 2], "dadas": [1, 7], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "0": 5, "1": 2, "10": 1, "11": 3, "13": 1, "18": 3, "21": 3 }, "solucao": [4, 2, 3, 1, 5, 3, 1, 4, 5, 2, 1, 4, 5, 2, 3, 2, 5, 1, 3, 4, 5, 3, 2, 4, 1], "dadas": [6, 20], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "0": 1, "3": 5, "8": 2, "18": 5, "19": 1, "21": 3, "23": 7 }, "solucao": [1, 5, 3, 4, 2, 3, 1, 4, 2, 5, 4, 2, 5, 1, 3, 5, 4, 2, 3, 1, 2, 3, 1, 5, 4], "dadas": [10, 18], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 5, "4": 3, "6": 1, "10": 5, "13": 1, "20": 1, "22": 7 }, "solucao": [1, 4, 3, 2, 5, 5, 1, 4, 3, 2, 4, 5, 2, 1, 3, 3, 2, 1, 5, 4, 2, 3, 5, 4, 1], "dadas": [1, 24], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "2": 3, "3": 6, "11": 2, "12": 1, "19": 1, "21": 1, "24": 6 }, "solucao": [1, 3, 4, 5, 2, 2, 4, 5, 1, 3, 5, 2, 1, 3, 4, 4, 5, 3, 2, 1, 3, 1, 2, 4, 5], "dadas": [9, 23], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "4": 1, "6": 5, "8": 2, "16": 3, "17": 4 }, "solucao": [4, 3, 2, 5, 1, 5, 4, 1, 2, 3, 2, 1, 5, 3, 4, 1, 2, 3, 4, 5, 3, 5, 4, 1, 2], "dadas": [1, 18], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "9": 1, "13": 6, "15": 1, "23": 5 }, "solucao": [4, 2, 5, 1, 3, 3, 5, 4, 2, 1, 5, 4, 1, 3, 2, 1, 3, 2, 5, 4, 2, 1, 3, 4, 5], "dadas": [0, 18], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "2": 2, "6": 1, "8": 4, "9": 6, "16": 4, "19": 2, "23": 5 }, "solucao": [5, 4, 2, 1, 3, 2, 1, 5, 3, 4, 3, 5, 4, 2, 1, 4, 3, 1, 5, 2, 1, 2, 3, 4, 5], "dadas": [4, 20], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 10, "3": 1, "6": 1, "8": 4 }, "solucao": [5, 4, 2, 1, 3, 4, 1, 5, 3, 2, 3, 2, 4, 5, 1, 2, 3, 1, 4, 5, 1, 5, 3, 2, 4], "dadas": [11, 19], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "9": 3, "10": 1, "11": 2, "19": 3, "22": 4, "24": 2 }, "solucao": [3, 5, 2, 4, 1, 5, 4, 3, 1, 2, 1, 2, 4, 3, 5, 2, 3, 1, 5, 4, 4, 1, 5, 2, 3], "dadas": [1, 13], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "2": 3, "7": 1, "10": 9, "12": 3, "18": 8, "19": 1 }, "solucao": [2, 5, 4, 1, 3, 4, 3, 1, 2, 5, 5, 1, 2, 3, 4, 3, 2, 5, 4, 1, 1, 4, 3, 5, 2], "dadas": [3, 22], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 1, "4": 1, "6": 5, "10": 7, "18": 1, "24": 4 }, "solucao": [2, 5, 3, 4, 1, 3, 4, 1, 5, 2, 5, 1, 2, 3, 4, 4, 2, 5, 1, 3, 1, 3, 4, 2, 5], "dadas": [8, 11], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 3, "4": 5, "6": 4, "11": 1, "13": 2, "15": 1, "22": 4 }, "solucao": [3, 2, 1, 4, 5, 4, 3, 5, 1, 2, 5, 1, 3, 2, 4, 1, 4, 2, 5, 3, 2, 5, 4, 3, 1], "dadas": [8, 12], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 5, "3": 1, "10": 2, "11": 6, "21": 4, "24": 3 }, "solucao": [4, 5, 2, 1, 3, 3, 1, 5, 4, 2, 2, 4, 3, 5, 1, 1, 2, 4, 3, 5, 5, 3, 1, 2, 4], "dadas": [6, 20], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 1, "4": 7, "10": 1, "17": 1, "19": 2, "22": 4 }, "solucao": [3, 4, 2, 1, 5, 5, 1, 3, 2, 4, 1, 2, 5, 4, 3, 4, 5, 1, 3, 2, 2, 3, 4, 5, 1], "dadas": [15, 21], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "1": 2, "6": 1, "9": 2, "13": 1, "17": 5, "19": 3, "24": 6 }, "solucao": [3, 2, 5, 4, 1, 4, 1, 3, 5, 2, 5, 3, 2, 1, 4, 1, 5, 4, 2, 3, 2, 4, 1, 3, 5], "dadas": [8, 12], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 6, "5": 6, "8": 1, "11": 1, "13": 8, "20": 4 }, "solucao": [1, 4, 5, 2, 3, 4, 3, 2, 1, 5, 5, 1, 3, 4, 2, 2, 5, 4, 3, 1, 3, 2, 1, 5, 4], "dadas": [2, 15], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "6": 4, "12": 1, "15": 5 }, "solucao": [4, 5, 3, 1, 2, 1, 3, 2, 5, 4, 2, 4, 1, 3, 5, 3, 2, 5, 4, 1, 5, 1, 4, 2, 3], "dadas": [18, 20], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "4": 7, "9": 2, "14": 1, "15": 5, "24": 1 }, "solucao": [3, 1, 2, 4, 5, 2, 3, 1, 5, 4, 4, 5, 3, 2, 1, 5, 2, 4, 1, 3, 1, 4, 5, 3, 2], "dadas": [0, 9], "tecnica": 4, "passos": 23, "aperto": 3 },
+    { "n": 5, "pistas": { "2": 1, "8": 5, "14": 1, "15": 1, "17": 3, "23": 4 }, "solucao": [1, 3, 2, 5, 4, 4, 1, 5, 3, 2, 3, 5, 4, 2, 1, 2, 4, 3, 1, 5, 5, 2, 1, 4, 3], "dadas": [0, 11], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 1, "6": 7, "12": 5, "13": 1, "16": 3, "21": 4 }, "solucao": [2, 4, 1, 5, 3, 3, 5, 2, 4, 1, 4, 1, 3, 2, 5, 1, 2, 5, 3, 4, 5, 3, 4, 1, 2], "dadas": [2, 14], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 1, "2": 2, "4": 1, "10": 1, "18": 3, "20": 5, "21": 1, "24": 7 }, "solucao": [1, 4, 3, 5, 2, 3, 2, 1, 4, 5, 2, 5, 4, 1, 3, 4, 3, 5, 2, 1, 5, 1, 2, 3, 4], "dadas": [7, 11], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "1": 3, "4": 1, "5": 1, "15": 4, "18": 6, "21": 2 }, "solucao": [2, 3, 5, 4, 1, 1, 4, 3, 5, 2, 3, 5, 1, 2, 4, 4, 1, 2, 3, 5, 5, 2, 4, 1, 3], "dadas": [0, 8], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "4": 1, "11": 2, "12": 1, "14": 7, "17": 5, "24": 1 }, "solucao": [2, 3, 5, 4, 1, 3, 4, 2, 1, 5, 5, 2, 1, 3, 4, 1, 5, 4, 2, 3, 4, 1, 3, 5, 2], "dadas": [10, 19], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "2": 1, "5": 1, "14": 2, "18": 5, "19": 3, "21": 1 }, "solucao": [4, 5, 2, 3, 1, 1, 3, 4, 2, 5, 3, 4, 5, 1, 2, 5, 2, 1, 4, 3, 2, 1, 3, 5, 4], "dadas": [9, 13], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "0": 4, "2": 1, "4": 6, "13": 1, "14": 4, "18": 3 }, "solucao": [3, 2, 1, 4, 5, 1, 5, 4, 3, 2, 2, 3, 5, 1, 4, 5, 4, 3, 2, 1, 4, 1, 2, 5, 3], "dadas": [6, 17], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "3": 2, "5": 5, "6": 2, "13": 5, "14": 1, "21": 4, "23": 1, "24": 4 }, "solucao": [2, 1, 4, 3, 5, 5, 2, 3, 1, 4, 3, 5, 2, 4, 1, 4, 3, 1, 5, 2, 1, 4, 5, 2, 3], "dadas": [11, 17], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "9": 1, "12": 5, "15": 7, "17": 2, "20": 1, "24": 1 }, "solucao": [1, 2, 4, 5, 3, 4, 5, 1, 3, 2, 2, 1, 3, 4, 5, 5, 3, 2, 1, 4, 3, 4, 5, 2, 1], "dadas": [2, 11], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "3": 1, "6": 1, "9": 3, "20": 4, "23": 3 }, "solucao": [1, 4, 5, 2, 3, 3, 1, 2, 5, 4, 2, 3, 1, 4, 5, 4, 5, 3, 1, 2, 5, 2, 4, 3, 1], "dadas": [4, 15], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "2": 1, "9": 4, "11": 2, "13": 7, "16": 1, "21": 3 }, "solucao": [1, 4, 2, 5, 3, 2, 5, 3, 1, 4, 3, 2, 5, 4, 1, 5, 1, 4, 3, 2, 4, 3, 1, 2, 5], "dadas": [3, 22], "tecnica": 4, "passos": 23, "aperto": 2 },
+    { "n": 5, "pistas": { "8": 1, "9": 5, "15": 3, "17": 1, "20": 1, "24": 3 }, "solucao": [5, 1, 3, 2, 4, 4, 3, 2, 1, 5, 2, 5, 4, 3, 1, 3, 4, 1, 5, 2, 1, 2, 5, 4, 3], "dadas": [3, 11], "tecnica": 4, "passos": 23, "aperto": 1 },
+    { "n": 5, "pistas": { "6": 1, "12": 5, "16": 1, "18": 5, "19": 7, "20": 3 }, "solucao": [2, 5, 1, 4, 3, 4, 3, 5, 1, 2, 1, 4, 3, 2, 5, 5, 1, 2, 3, 4, 3, 2, 4, 5, 1], "dadas": [2, 9], "tecnica": 4, "passos": 23, "aperto": 0 },
+    { "n": 5, "pistas": { "0": 6, "1": 3, "3": 1, "11": 5, "13": 1, "14": 4, "21": 1 }, "solucao": [5, 4, 3, 1, 2, 2, 5, 4, 3, 1, 1, 3, 5, 2, 4, 4, 2, 1, 5, 3, 3, 1, 2, 4, 5], "dadas": [7, 18], "tecnica": 4, "passos": 23, "aperto": 2 }
   ];
 
   // src/jogo.js
@@ -2394,37 +2796,41 @@ dialog .botao {
     DIARIOS,
     AULAS,
     regras: regras_exports,
+    logica: logica_exports,
     Visual,
     cena,
     pronto: Promise.all([pronto, fontes]),
     anota: true,
     capitulos: [
       { nome: "Nascente", de: 0, ate: 7, texto: "Terrenos de 4 por 4. Uma pista por vez basta." },
-      { nome: "Encosta", de: 8, ate: 15, texto: "O terreno cresce para 5 por 5 e as cadeias ficam longas." },
-      { nome: "Serra", de: 16, ate: 23, texto: "Nenhuma pista resolve sozinha: é preciso cruzar duas." },
-      { nome: "Cordilheira", de: 24, ate: 31, texto: "Seis alturas e pouca pista. Para quem quer sofrer." }
+      { nome: "Encosta", de: 8, ate: 15, texto: "Cinco alturas. No começo, parte do terreno já vem pronta." },
+      { nome: "Serra", de: 16, ate: 23, texto: "Às vezes uma pista só não decide: junte duas." },
+      { nome: "Cordilheira", de: 24, ate: 31, texto: "Seis alturas e descidas longas. Sempre há uma casa que dá para decidir." }
     ],
     licoes: {
-      0: "Comece pela pista 1: a água não sai dali, então todas as vizinhas são mais altas.",
+      0: "Comece pela casa em destaque. Se travar, toque em Dica: ela mostra o porquê.",
       1: "Pista alta pede casa alta: a água precisa de uma descida longa para molhar tudo.",
-      2: "Preencha uma casa e toque nela: a água mostra quantas molham.",
+      2: "Preencha uma casa com pista e toque nela: a água mostra quantas molham.",
       3: "Use Anotar para guardar as alturas possíveis de cada casa.",
-      8: "Agora são 5 alturas. As pistas 1 e as mais altas continuam sendo a porta de entrada.",
-      16: "Daqui em diante uma pista só não basta. Procure duas que dividem as mesmas casas."
+      8: "Agora são 5 alturas. As casas com cadeado já vêm prontas: parta delas.",
+      10: "Em vez de perguntar o que vai na casa, pergunte: onde cabe o 5 nesta linha?",
+      16: "Daqui em diante, às vezes uma pista só não basta. Procure duas perto da mesma casa.",
+      24: "Seis alturas. Comece perto das casas prontas e das pistas 1."
     },
     textos: {
-      comeco: "Toque numa casa e escolha a altura.",
+      comeco: "Toque numa casa vazia e escolha a altura. As que têm cadeado já vêm prontas.",
       repetida: "Altura repetida na linha ou na coluna.",
       fixa: "Esta casa não muda.",
       fim: "O terreno está certo e a água correu como devia."
     },
     teclas: (n) => Array.from({ length: n }, (_, i) => ({ v: i + 1, nome: `Altura ${i + 1}`, html: String(i + 1) })),
     atalho: (tecla, n) => +tecla >= 1 && +tecla <= n ? +tecla : void 0,
+    palavras: { pista: "a pista", pistas: "as pistas", peca: (v) => `o ${v}` },
     pistaTexto: (p) => String(p),
     valorTexto: (v) => `altura ${v}`,
     lerCasa(nivel, v, j) {
       const p = nivel.pistas[j];
-      if (p === void 0) return "";
+      if (p === void 0) return "Casa sem pista: decida pela linha, pela coluna e pelas pistas em volta.";
       if (p === 1) return "Pista 1: a água fica parada aqui. Todas as vizinhas são mais altas.";
       return `Pista ${p}: a água que cai aqui molha ${p} casas, contando esta.`;
     },

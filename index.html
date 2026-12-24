@@ -40,7 +40,7 @@
   <div class="topo"><button id="aula-voltar" class="redondo" aria-label="Sair do tutorial"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="aula-barra" aria-hidden="true"></div><button id="aula-pular">Pular</button></div>
   <h1 id="aula-nome"></h1>
   <div id="aula-palco"><div id="aula-quadro"><canvas id="aula-tela" aria-hidden="true"></canvas><div id="aula-casas" role="group" aria-label="Tabuleiro da aula"></div></div></div>
-  <div id="fala"><p id="fala-texto" aria-live="polite" aria-atomic="true"></p><button id="aula-ajuda" hidden>Me ajude</button></div>
+  <div id="fala"><div id="fala-texto" aria-live="polite" aria-atomic="true"></div><button id="aula-ajuda" hidden>Me ajude</button></div>
   <div id="aula-acao"></div>
 </main>
 
@@ -48,6 +48,7 @@
   <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
   <div id="palco"><div id="quadro"><canvas id="tela" aria-hidden="true"></canvas><div id="casas" role="group" aria-label="Tabuleiro"></div></div></div>
   <p id="aviso" aria-live="polite" aria-atomic="true"></p>
+  <section id="explica" aria-live="polite" hidden><div id="motivos"></div><div class="dupla"><button id="fechar-dica" class="botao">Eu preencho</button><button id="preencher" class="botao forte">Preencher</button></div></section>
   <div id="teclas"></div>
   <div class="ferramentas">
     <button id="desfazer" class="ferramenta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Desfazer</button>

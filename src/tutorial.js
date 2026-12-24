@@ -1,6 +1,6 @@
 // Tutorial jogável: aulas curtas em que a pessoa aprende mexendo no tabuleiro.
 // Igual nos três jogos. As aulas de cada um ficam em aulas.js, com o significado de cada campo.
-import { acharDica, encaixar, montarCasas, montarTeclas, rotularCasas, textoDica } from "./tabuleiro.js";
+import { acharDica, destacar, encaixar, montarCasas, montarTeclas, pintarMotivos, rotularCasas } from "./tabuleiro.js";
 
 const $ = (id) => document.getElementById(id);
 const VAZIO = -1, FEITA = 1, PULADA = 2;
@@ -27,6 +27,7 @@ export function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
     aula = fila[k];
     i = 0;
     nivel = { ...aula.nivel };
+    dica = null;
     v = [...aula.v]; notas = v.map(() => 0); fixas = v.map((x) => x !== VAZIO);
     visual = new Visual($("aula-tela"), nivel, calmo);
     montarCasas($("aula-casas"), nivel, tocarCasa);
@@ -69,6 +70,8 @@ export function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
   function pintar() {
     visual.por({ v, notas, sel, foco: pronto ? null : foco, ...regras.conferir(nivel, v) });
     rotularCasas($("aula-casas"), cfg, nivel, v, sel);
+    destacar($("aula-casas"), dica && (dica.explicada ? dica : { faixa: dica.faixa }));
+    $("aula-ajuda").textContent = !dica ? "Me ajude" : !dica.explicada ? "Por quê?" : dica.marcar ? "Marcar com o ponto" : "Preencher";
     const chama = pronto ? [] : passo.marque ? passo.marque.casas.filter((j) => v[j] !== passo.marque.valor && j !== sel) : passo.toque !== undefined && (!passo.procure || erros > 1) ? [passo.toque] : [];
     [...$("aula-casas").children].forEach((b, j) => b.classList.toggle("chama", chama.includes(j)));
     const certa = passo.ponha?.[1] ?? passo.conta?.[2] ?? (passo.marque && sel >= 0 ? passo.marque.valor : undefined);
@@ -179,15 +182,32 @@ export function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
     else falar(cfg.lerCasa(nivel, v, sel) || passo.fala);
   }
 
-  function ajudar() {
+  function ajudar() {                             // como no jogo: onde olhar, por quê, preencher
+    if (pronto) return;
+    if (dica?.explicada) {
+      const d = dica;
+      dica = null;
+      if (!d.marcar) { sel = d.casa; return jogar(d.valor); }
+      for (const j of d.marcar) por(j, d.valor);
+      foco = null; sel = VAZIO;
+      falar(passo.fala);
+      return pintar();
+    }
+    if (dica) {
+      dica.explicada = true;
+      foco = dica.foco; sel = dica.casa;
+      pintar();
+      falar("");
+      pintarMotivos($("fala-texto"), cfg, nivel, dica);
+      return ajustar();
+    }
     const d = acharDica(cfg, nivel, v);
-    if (!d || pronto) return;
-    if (d.errada !== undefined) { sel = d.errada; foco = { casas: [sel], pistas: [], erro: true }; dica = null; falar("Esta casa está errada. Toque no mesmo valor para apagar.", true); return pintar(); }
-    sel = d.casa;
-    if (dica === d.casa) { dica = null; return jogar(nivel.solucao[sel]); }
-    dica = d.casa;
-    foco = { casas: [d.casa], pistas: d.pistas };
-    falar(textoDica(cfg, nivel, d.pistas) + " Toque de novo para preencher.");
+    if (!d) return;
+    if (d.errada !== undefined) { sel = d.errada; foco = { casas: [sel], pistas: [], erro: true }; falar(d.texto, true); return pintar(); }
+    dica = d;
+    foco = d.faixa ? { casas: [], pistas: [] } : d.foco;
+    sel = d.faixa ? VAZIO : d.casa;
+    falar(d.onde);
     som.tocar("dica");
     pintar();
   }

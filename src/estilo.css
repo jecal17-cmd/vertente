@@ -70,8 +70,8 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;str
 #aula-quadro{position:relative}
 #aula-tela{display:block;width:100%;height:100%}
 #fala{min-height:104px;background:var(--cartao);border-radius:var(--raio);padding:12px 16px;display:grid;align-content:center;justify-items:center;text-align:center}
-#fala p{font-weight:600;font-size:17px;line-height:1.34}
-#fala.ruim p{color:var(--ruim)}
+#fala-texto{font-weight:600;font-size:17px;line-height:1.34}
+#fala.ruim #fala-texto{color:var(--ruim)}
 #aula-ajuda{min-height:44px;padding:0 18px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #aula-acao{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin-top:10px;min-height:72px;align-items:center}
 #aula-acao .botao{min-height:60px;animation:chega .3s ease-out both}
@@ -95,6 +95,24 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;str
 .tecla img{height:46px;max-width:92%;object-fit:contain;pointer-events:none}
 .tecla.gasta{opacity:.38}
 #teclas.anotando .tecla,#aula-acao.anotando .tecla{background:var(--casa);color:var(--tinta);font-size:19px;box-shadow:inset 0 0 0 2px var(--acento)}
+/* dica explicada: por que cada opção cai */
+.explicando #aviso,.explicando #teclas,.explicando .ferramentas{display:none}
+#explica{background:var(--cartao);border-radius:var(--raio);padding:12px 14px 14px;margin-top:6px}
+#motivos h2,#fala-texto h2{font:var(--peso-titulo) 19px/1.2 var(--fonte-titulo);text-align:center}
+#motivos ul,#fala-texto ul{margin:8px 0;padding:0;list-style:none;display:grid;gap:5px;text-align:left}
+#motivos li,#fala-texto li{display:flex;align-items:center;font-size:15px;line-height:1.25;font-weight:600}
+#motivos p,#fala-texto p{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1.25;text-align:center}
+#motivos p .peca,#fala-texto p .peca{margin:0 0 0 8px}
+.peca{flex:none;min-width:28px;height:28px;padding:0 4px;border-radius:8px;margin-right:5px;display:grid;place-items:center;background:var(--tecla);color:var(--tecla-tinta);font:700 16px/1 var(--fonte);box-shadow:0 0 0 1.5px var(--trilho)}
+.peca .seta{width:20px;height:20px}
+.peca img,.peca .ant img{height:22px;width:auto}
+.peca .ant b{font-size:15px}
+.peca+span,.letra+span{margin-left:4px}
+.letra{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffc400;color:#2b1d00;font-size:14px;margin-right:5px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dupla .botao{min-height:50px;font-size:16px;padding:0 6px}
+.casa.faixa{background:rgb(255 196 0/.17);box-shadow:inset 0 0 0 1px rgb(255 196 0/.6)}
+.casa[data-letra]::after{content:attr(data-letra);position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#ffc400;color:#2b1d00;font:800 14px/26px var(--fonte);text-align:center}
 .ferramentas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}
 .ferramenta{min-height:54px;border-radius:14px;background:var(--cartao);font-size:13px;font-weight:700;display:grid;place-items:center;align-content:center;gap:1px;transition:transform .12s}
 .ferramenta.apagado{color:var(--tinta2)}
@@ -110,5 +128,5 @@ dialog p{margin:10px 0;text-align:center}
 .vitrine{display:grid;place-items:center;margin-top:12px}
 #demo-texto{min-height:3em;font-weight:600}
 dialog .botao{width:100%;margin-top:8px}
-@media (max-height:640px){#fala{min-height:88px;padding:8px 14px}#fala p{font-size:16px}#aula-nome{font-size:21px;margin-top:0}.tecla{height:50px}.ferramenta{min-height:46px}#aviso{min-height:38px;font-size:15px}}
+@media (max-height:640px){#fala{min-height:88px;padding:8px 14px}#fala-texto{font-size:16px}#motivos li,#fala-texto li{font-size:14px}#aula-nome{font-size:21px;margin-top:0}.tecla{height:50px}.ferramenta{min-height:46px}#aviso{min-height:38px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

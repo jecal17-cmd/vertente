@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { AULAS } from "../src/aulas.js";
 import { NIVEIS } from "../src/niveis.js";
-import { CAPITULOS_SUAVES, resolver } from "../tools/gente.mjs";
+import { maisSimples } from "../src/deducao.js";
+import * as logica from "../src/logica.js";
 import { conferir, linhaColuna, molhar } from "../src/regras.js";
 
 const VALORES = (n) => Array.from({ length: n }, (_, i) => i + 1);
@@ -75,6 +76,10 @@ test("as aulas têm nomes próprios e entram antes de níveis que existem", () =
   for (const a of AULAS) assert.ok(a.antes >= 0 && a.antes < NIVEIS.length, a.id);
 });
 
-test("os capítulos de uma pista por vez saem com raciocínio de vizinhança", () => {
-  NIVEIS.slice(0, CAPITULOS_SUAVES + 1).forEach((nivel, i) => assert.equal(resolver(nivel).falta, 0, `nível ${i + 1}`));
+test("a ajuda do tutorial consegue explicar cada aula até o fim", () => {
+  for (const aula of AULAS) for (const [p, inicio, nome] of passos(aula)) if (p.livre) {
+    const v = [...inicio];
+    for (let o; (o = maisSimples(logica.jogadas(aula.nivel, v))); ) for (const j of o.marcar ?? [o.casa]) v[j] = o.valor;
+    aula.nivel.solucao.forEach((x, j) => assert.ok(v[j] === x || logica.dispensa(x), nome));
+  }
 });

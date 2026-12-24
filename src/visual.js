@@ -195,6 +195,7 @@ export class Visual extends Quadro {
   }
 
   marcas() {
+    for (const j of this.nivel.dadas ?? []) this.cadeado(j, this.topoX(j) + this.c * 0.17, this.topoY(j) + this.c * 0.8, this.c * 0.2);
     const { g, c, e, t } = this, contorno = (j, cor, l) => {
       g.strokeStyle = cor; g.lineWidth = l; this.caixa(this.topoX(j) + 1.5, this.topoY(j) + 1.5, c - 3, c - 3, c * 0.1); g.stroke();
     };
@@ -202,7 +203,8 @@ export class Visual extends Quadro {
     if (e.sel >= 0) { contorno(e.sel, "rgba(16,50,60,.55)", 6); contorno(e.sel, "#fff", 3); }
     if (this.agua && !this.agua.festa) {
       const qtd = [...this.agua.ordem.keys()].filter((j) => this.nivelAgua(j) > 0.4).length, o = this.agua.origem;
-      if (qtd) {
+      // o número só aparece onde há pista para conferir (ou numa aula sem pistas)
+      if (qtd && (e.estados[o] || !Object.keys(this.nivel.pistas).length)) {
         const fim = qtd === this.agua.ordem.size, est = e.estados[o];
         this.etiqueta(qtd === 1 ? "molhou 1" : `molhou ${qtd}`, this.topoX(o) + c / 2, this.topoY(o) - c * 0.2, Math.max(13, c * 0.22),
           fim && est === "ok" ? "#0b7d5b" : fim && est === "erro" ? "#c8371f" : "#0b4f63", "#fff");

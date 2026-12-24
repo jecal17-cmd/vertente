@@ -78,8 +78,9 @@ const emSegundoPlano = () => !sh("dumpsys activity activities | grep -E 'mResume
 
 const guardado = () => js(`JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")}))`);
 const carregar = () => ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo iniciar");
-const { solucao, pistas } = NIVEIS[0];
-const jogadas = solucao.map((x, j) => [j, x]).filter(([j, x]) => !(appId.endsWith("cobertura") && (x === 0 || pistas[j] !== undefined)));
+const { solucao, dadas } = NIVEIS[0];
+// as casas que hoje já vêm prontas ficam por último: na versão anterior talvez precisem ser preenchidas, na nova o toque não muda nada
+const jogadas = solucao.map((x, j) => [j, x]).filter(([, x]) => !(appId.endsWith("cobertura") && x === 0)).sort((a, b) => dadas.includes(a[0]) - dadas.includes(b[0]));
 const jogar = ([j, x]) => js(`(()=>{const c=document.querySelector('#casas .casa[data-j="${j}"]');if(c.getAttribute('aria-pressed')!=='true')c.click();document.querySelector('#teclas .tecla[data-v="${x}"]').click()})()`);
 async function fechar() {                                  // sai pela tecla Início e encerra o processo, como quem fecha pela lista de recentes
   sh("input keyevent 3");                                  // ao pausar, o Android conclui a gravação
@@ -145,7 +146,7 @@ for (const aula of AULAS.filter((a) => a.antes === 0)) for (const [i, p] of aula
   if (p.ponha) await tecla(p.ponha[1]);
   if (p.anote) for (const x of p.anote[1]) await tecla(x);
   if (p.marque) for (const j of p.marque.casas) { await naAula(j); await tecla(p.marque.valor); }
-  if (p.livre) for (let q = 0; q < 60 && !(await js("!!document.getElementById('aula-seguir')")) && (await js("!document.getElementById('aula-ajuda').hidden")); q++) await js("document.getElementById('aula-ajuda').click()");
+  if (p.livre) for (let q = 0; q < 150 && !(await js("!!document.getElementById('aula-seguir')")) && (await js("!document.getElementById('aula-ajuda').hidden")); q++) await js("document.getElementById('aula-ajuda').click()");
   await ate(() => js("!!document.getElementById('aula-seguir')"), `o passo ${i + 1} de ${aula.id} terminar`);
   if (p.certo) assert.equal(await js("document.getElementById('fala-texto').textContent"), p.certo);
   if (p.livre) { await espera(900); foto(`2-aula-${aula.id}`); }
@@ -168,7 +169,7 @@ await ate(async () => (await guardado()).partidas.n0?.v[jogadas[0][0]] === jogad
 await espera(1200);
 foto("3-jogada");
 passo("primeira jogada com o dedo");
-for (const q of jogadas.slice(1)) await jogar(q);
+for (const q of jogadas.slice(1)) if (!dadas.includes(q[0])) await jogar(q);
 await espera(1300);
 foto("4-vitoria");
 await ate(async () => (await janela()) === "fim", "a vitória aparecer", 8);
@@ -179,7 +180,7 @@ passo("nível 1 vencido");
 await js("document.querySelector('#fim [data-fechar]').click()");
 const cheias = () => js("[...document.querySelectorAll('#casas .casa')].filter(c=>/altura|antena de|seta|redemoinho/.test(c.ariaLabel)).length");
 const antesDeLimpar = await cheias();
-await tocarAte("#limpar", async () => (await cheias()) === 0, "Limpar esvaziar o tabuleiro");
+await tocarAte("#limpar", async () => (await cheias()) === dadas.length, "Limpar deixar só as casas prontas");
 await tocarAte("#desfazer", async () => (await cheias()) === antesDeLimpar, "Desfazer trazer tudo de volta");
 const antes = await guardado();
 await fechar();
@@ -190,11 +191,21 @@ assert.match(await js("document.getElementById('jogar').textContent"), /Continua
 assert.deepEqual(await guardado(), antes, "a última jogada se perdeu");
 passo("progresso guardado mesmo fechando o app logo depois de jogar");
 await tocarAte("#jogar", async () => (await tela()) === "jogo", "continuar no nível 2");
+// dica: diz onde olhar, explica o porquê e só então preenche
+const explica = () => js("!document.getElementById('explica').hidden"), prontas = () => js("[...document.querySelectorAll('#casas .casa')].filter(c=>/altura|antena de|marcada|seta|redemoinho/.test(c.ariaLabel)).length");
+const haviam = await prontas();
+await tocar("#dica"); await ate(() => js("document.getElementById('dica').textContent.trim()==='Por quê?'"), "a dica dizer onde olhar");
+await tocarAte("#dica", explica, "a dica explicar o porquê");
+await espera(500); foto("6-dica");
+voltar(); await ate(async () => !(await explica()) && (await tela()) === "jogo", "Voltar fechar a explicação sem sair do nível");
+await js("document.getElementById('dica').click()"); await js("document.getElementById('dica').click()");
+await tocarAte("#preencher", async () => (await prontas()) > haviam, "a dica preencher a casa");
+passo("dica que explica");
 await js("document.querySelector('#jogo [data-regras]').click()"); await ate(async () => (await janela()) === "regras", "abrir as regras");
 
 voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela");
 voltar(); await ate(async () => (await tela()) === "niveis", "Voltar ir para os níveis");
-await espera(400); foto("6-niveis");
+await espera(400); foto("7-niveis");
 voltar(); await ate(async () => (await tela()) === "inicio", "Voltar ir para o início");
 voltar(); await ate(emSegundoPlano, "Voltar sair do app");
 passo("botão Voltar em todas as telas");

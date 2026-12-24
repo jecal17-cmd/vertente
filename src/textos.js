@@ -9,5 +9,6 @@ export const TEXTOS = {
     "Preencha com alturas, sem repetir na linha nem na coluna.",
     "A água cai numa casa e escorre para toda vizinha mais baixa, em cadeia.",
     "A pista diz quantas casas molham, contando a primeira.",
+    "Nunca é preciso chutar: sempre há uma casa que dá para decidir. A Dica mostra qual e por quê.",
   ],
 };

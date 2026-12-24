@@ -84,6 +84,16 @@ export class Quadro {
     g.fillStyle = fundo; g.fill();
     this.texto(s, x, y + 0.5, tam, cor);
   }
+  cadeado(j, x, y, tam) {                                           // casa que já veio pronta
+    if (!this.nivel.dadas?.includes(j)) return;
+    const g = this.g;
+    for (const cor of ["rgba(0,0,0,.45)", "#fff"]) {
+      const f = cor === "#fff" ? 0 : tam * 0.13;
+      g.strokeStyle = g.fillStyle = cor; g.lineWidth = tam * 0.17 + f * 2;
+      g.beginPath(); g.arc(x, y - tam * 0.1, tam * 0.25, Math.PI, 0); g.stroke();
+      this.caixa(x - tam * 0.4 - f, y - tam * 0.1 - f, tam * 0.8 + f * 2, tam * 0.6 + f * 2, tam * 0.12); g.fill();
+    }
+  }
   soltar(lista) { if (!this.calmo) this.particulas.push(...lista.map((q) => ({ t0: this.t, vida: 1, g: 0, ...q }))); }
   andarParticulas() {
     const g = this.g;
