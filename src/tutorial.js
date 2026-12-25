@@ -13,8 +13,9 @@ export function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
 
   // ---------- quando mostrar ----------
   const basicas = AULAS.filter((a) => a.antes === 0);
-  // As básicas vêm antes da primeira partida; as outras, na estreia do nível em que a ideia aparece.
-  const pendentes = (n) => AULAS.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || (a.antes === n && !dados.feitos["n" + n] && !dados.partidas["n" + n])));
+  // As básicas vêm antes da primeira partida; as outras, na estreia do nível em que a ideia aparece. Quem pula níveis
+  // vê o que ficou para trás. `ate`: último nível da trilha que conta (-1 no desafio do dia).
+  const pendentes = (ate) => AULAS.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || (a.antes <= ate && !dados.feitos["n" + a.antes] && !dados.partidas["n" + a.antes])));
   const comecou = () => basicas.every((a) => dados.aulas[a.id]);
 
   function comecar(lista, fim) {                  // fim: { texto do último botão, aoTerminar, aoSair, pular }

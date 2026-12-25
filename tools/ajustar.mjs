@@ -12,15 +12,16 @@ import * as logica from "../src/logica.js";
 import { DIARIOS, NIVEIS } from "../src/niveis.js";
 import { planoDiario, planoNivel, pistaDe, podeDar, simpatia, TENTATIVAS } from "./plano.mjs";
 
-export function ajustar(original, plano, semente) {
+// `firme`: não afrouxa o plano; devolve null se o sorteio não servir (usado por gerar_enigmas.mjs).
+export function ajustar(original, plano, semente, { tentativas = TENTATIVAS(original.n), firme = false } = {}) {
   let r = semente * 7919 + 17;
   const sorte = () => (r = (r * 16807) % 2147483647) / 2147483647, embaralha = (l) => l.map((x) => [sorte(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const { n, solucao } = original, casas = solucao.map((_, j) => j);
   let melhor = null;
 
-  for (let t = 0; t < TENTATIVAS(n); t++) {
+  for (let t = 0; t < tentativas; t++) {
     // sem saída na medida pedida: mais uma casa pronta, depois um raciocínio a mais, depois os dois
-    const etapa = melhor?.etapa ?? Math.floor((t / TENTATIVAS(n)) * 4), teto = Math.min(4, plano.teto + [0, 0, 1, 2][etapa]), prontas = plano.dadas + [0, 1, 1, 2][etapa];
+    const etapa = firme ? 0 : melhor?.etapa ?? Math.floor((t / tentativas) * 4), teto = Math.min(4, plano.teto + [0, 0, 1, 2][etapa]), prontas = plano.dadas + [0, 1, 1, 2][etapa];
     const nivel = { n, pistas: { ...original.pistas }, solucao, dadas: [] };
     const resolve = (pistas = nivel.pistas, ate = teto) => percorrer(logica, { ...nivel, pistas }, ate);
     const falha = (pistas = nivel.pistas, ate = teto) => falta(logica, { ...nivel, pistas }, ate);
@@ -32,6 +33,8 @@ export function ajustar(original, plano, semente) {
       const vizinhas = nivel.dadas.filter((d) => Math.floor(d / n) === Math.floor(j / n) || d % n === j % n).length;
       if (nivel.dadas.length < prontas && !nivel.dadas.includes(j) && podeDar(nivel, j) && vizinhas < rodada) nivel.dadas.push(j);
     }
+    // se nem com todas as pistas possíveis sai, não adianta procurar
+    if (firme && falha(Object.fromEntries(casas.map((j) => [j, pistaDe(nivel, j)]).filter(([, p]) => p !== undefined)))) continue;
     // pistas: entra a que mais destrava, entre algumas sorteadas
     let resta = falha();
     while (resta) {
@@ -63,9 +66,10 @@ export function ajustar(original, plano, semente) {
     if (!melhor || nota < melhor.nota) melhor = { nota, nivel, agora, comPista, treina, etapa };
     if (nota === 0) break;
   }
+  if (!melhor && firme) return null;
   if (!melhor) throw new Error("nenhuma combinação saiu só com lógica visível");
   const { nivel, agora } = melhor;
-  return { n, pistas: nivel.pistas, solucao, dadas: nivel.dadas.sort((a, b) => a - b), tecnica: Math.max(...agora.passos.map((p) => p.tecnica)), passos: agora.passos.length,
+  return { nota: melhor.nota, n, pistas: nivel.pistas, solucao, dadas: nivel.dadas.sort((a, b) => a - b), tecnica: Math.max(...agora.passos.map((p) => p.tecnica)), passos: agora.passos.length,
     aperto: agora.larguras.slice(0, -2).filter((k) => k === 1).length, relato: `nota ${melhor.nota.toFixed(1)}, ${Math.round(melhor.comPista * 100)}% das jogadas usam pista${plano.treina && !melhor.treina ? ", não treina" : ""}` };
 }
 
@@ -83,7 +87,7 @@ if (process.argv[1]?.endsWith("ajustar.mjs")) {
     const todos = [...NIVEIS.map((x, i) => [x, planoNivel(i), i + 1]), ...DIARIOS.map((x, i) => [x, planoDiario(x), 1001 + i])], prontos = [];
     todos.forEach(([x, plano, id], k) => {
       if (k % +partes !== +parte) return;
-      const { relato, ...limpo } = x.tecnica ? x : ajustar(x, plano, id);
+      const { relato, nota, ...limpo } = x.tecnica ? x : ajustar(x, plano, id);
       if (relato) console.log(`${id > 1000 ? "desafio " + (id - 1000) : "nível " + id}: ${limpo.dadas.length} prontas, ${Object.keys(x.pistas).length} → ${Object.keys(limpo.pistas).length} pistas, técnica ${limpo.tecnica}, aperto ${limpo.aperto}, ${relato}`);
       prontos.push([k, limpo]);
     });

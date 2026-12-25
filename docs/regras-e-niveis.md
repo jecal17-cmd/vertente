@@ -50,6 +50,23 @@ Antes da versão 0.3.0 não era assim. O gerador media a dificuldade enxergando 
 
 A solução de cada nível nunca muda, então quem tem partida salva continua de onde parou. Os campos `tecnica`, `passos` e `aperto` de cada nível guardam o que saiu.
 
+## Mil enigmas por dificuldade
+
+Cada capítulo é uma dificuldade e tem mil enigmas:
+
+- **1 a 8, a trilha** (`src/niveis.js`): ensinam um raciocínio de cada vez, seguindo o plano acima.
+- **9 a 1000** (`src/enigmas.js`): gerados por `tools/gerar_enigmas.mjs`, na medida dos últimos níveis da trilha.
+
+O gerador sorteia uma solução, escolhe casas prontas e pistas, e só aceita o que sai inteiro com lógica visível e fica perto do plano (`LIMITE`, em `tools/plano.mjs`). Depois põe em ordem pelo esforço: a soma dos raciocínios pedidos, com peso maior para os difíceis e para os momentos com um lugar só para olhar. Cada bloco de 50 começa mais leve e termina mais difícil, e cada bloco começa um pouco acima do anterior.
+
+O 4×4 só tem 576 soluções possíveis. Por isso, no primeiro capítulo, a mesma solução aparece até três vezes, sempre com outras pistas e a mais de 100 enigmas de distância. Fora do 4×4, nenhuma solução se repete no jogo inteiro.
+
+Quando termina a trilha de um capítulo, a pessoa escolhe: subir de dificuldade ou ficar. Se fica, o jogo segue naquele capítulo até o 1000.
+
+`npm test` resolve todos os enigmas do começo ao fim só com jogadas que se explicam. Numa amostra, confere ainda a solução única por outro algoritmo e momentos sorteados da partida. Com `TUDO=1 npm test`, essas provas valem para todos.
+
+O progresso é salvo pelo número do enigma. Por isso o arquivo entregue não pode mudar de ordem: para aumentar, só acrescentando no fim.
+
 ## Tutorial
 
 As aulas ficam em `src/aulas.js`. Cada uma ensina uma dedução num tabuleiro pequeno, na ordem em que o jogo precisa dela. `npm test` confere, contra todos os tabuleiros possíveis, que cada resposta pedida é a única que serve com o que está à vista, e que as aulas de cruzamento precisam mesmo das duas pistas.
@@ -64,6 +81,7 @@ O gerador compara o tabuleiro com todos os possíveis no 4×4 e no 5×5. No 6×6
 pip install numpy
 python3 tools/gerar_niveis.py src/niveis.js tools/niveis6x6.json
 node tools/ajustar.mjs
+node tools/gerar_enigmas.mjs    # só antes de entregar: troca todos os enigmas de lugar
 npm test
 ```
 

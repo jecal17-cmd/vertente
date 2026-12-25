@@ -30,6 +30,16 @@
   <div id="lista"></div>
 </main>
 
+<main id="enigmas" class="tela" hidden>
+  <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="enigmas-nome"></h1><span></span></div>
+  <div class="paginas">
+    <button id="bloco-antes" class="redondo" aria-label="Bloco anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button>
+    <div class="escolha"><select id="bloco" aria-label="Escolher bloco de enigmas"></select></div>
+    <button id="bloco-depois" class="redondo" aria-label="Próximo bloco"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button>
+  </div>
+  <div id="grade" class="bolas"></div>
+</main>
+
 <main id="aprender" class="tela" hidden>
   <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Como jogar</h1><span></span></div>
   <div id="aulas"></div>
@@ -45,7 +55,7 @@
 </main>
 
 <main id="jogo" class="tela" hidden>
-  <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
+  <div class="topo"><button id="jogo-voltar" class="redondo" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
   <div id="palco"><div id="quadro"><canvas id="tela" aria-hidden="true"></canvas><div id="casas" role="group" aria-label="Tabuleiro"></div></div></div>
   <p id="aviso" aria-live="polite" aria-atomic="true"></p>
   <section id="explica" aria-live="polite" hidden><div id="motivos"></div><div class="dupla"><button id="fechar-dica" class="botao">Eu preencho</button><button id="preencher" class="botao forte">Preencher</button></div></section>
@@ -70,6 +80,7 @@
   <h2 id="fim-t">Resolvido!</h2>
   <p id="fim-texto"></p>
   <button id="proximo" class="botao forte">Próximo nível</button>
+  <button id="ficar" class="botao" hidden></button>
   <button class="botao" data-fechar>Ver o tabuleiro</button>
 </dialog>
 <script src="app.js"></script>

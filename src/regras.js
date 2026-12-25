@@ -37,6 +37,9 @@ export function molhar(n, v, j) {
   return ordem;
 }
 
+// Número que uma pista mostra nesta casa.
+export const valorDaPista = (n, solucao, j) => molhar(n, solucao, j).size;
+
 // "aberta" enquanto alguma vizinha vazia ainda pode mudar a conta.
 export function estadoPista(n, v, j, pista) {
   if (v[j] === VAZIO) return "aberta";

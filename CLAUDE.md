@@ -28,9 +28,13 @@ Ao terminar uma mudança, explique em português simples o que mudou e diga o co
 - `src/tabuleiro.js`: casas, teclas, encaixe e escolha da dica, usados pela partida e pelo tutorial.
 - `src/cena.js`: o que se mexe na tela inicial, nas coordenadas do cenário (900 × 1600). `src/abertura.js` cuida da escala.
 - `src/base.js`: tudo que é igual nos três jogos (Vertente, Cobertura e Correnteza). O que varia entra pelo objeto `cfg` montado em `src/jogo.js`.
-- `base.js`, `deducao.js`, `tutorial.js`, `tabuleiro.js`, `abertura.js`, `quadro.js`, `som.js`, `estilo.css`, `android.js`, `index.html`, `tools/montar.mjs`, `tools/ajustar.mjs` e `tools/testar_apk.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
+- `base.js`, `acervo.js`, `deducao.js`, `tutorial.js`, `tabuleiro.js`, `abertura.js`, `quadro.js`, `som.js`, `estilo.css`, `android.js`, `index.html`, `tools/montar.mjs`, `tools/ajustar.mjs`, `tools/gerar_enigmas.mjs`, `tools/testar_apk.mjs`, `tests/logica.test.mjs` e `tests/enigmas.test.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
 - `src/android.js`: só entra no app Android. Trata o botão Voltar e repete cada gravação no armazenamento nativo, porque o localStorage do Android demora a ir para o disco.
-- `src/niveis.js` é gerado. Para mudar níveis, altere `tools/gerar_niveis.py` e rode `python3 tools/gerar_niveis.py src/niveis.js tools/niveis6x6.json && node tools/ajustar.mjs` (precisa de Python com numpy). O segundo comando escolhe as pistas e as casas prontas de cada nível seguindo `tools/plano.mjs`.
+- `src/niveis.js` é gerado e guarda a trilha (os 8 primeiros de cada capítulo) e os desafios do dia. Para mudar níveis, altere `tools/gerar_niveis.py` e rode `python3 tools/gerar_niveis.py src/niveis.js tools/niveis6x6.json && node tools/ajustar.mjs` (precisa de Python com numpy). O segundo comando escolhe as pistas e as casas prontas de cada nível seguindo `tools/plano.mjs`.
+- `src/enigmas.js` é gerado por `node tools/gerar_enigmas.mjs`: completa cada capítulo até 1000, com a mesma régua de `tools/plano.mjs`. `src/acervo.js` traduz índice em capítulo e posição (trilha: 0 a 31; enigmas: 1000 × (capítulo + 1) + posição, contando de 0) e lê o formato compacto, uma letra por casa.
+- O progresso é salvo pelo índice. **Não rode `gerar_enigmas.mjs` de novo depois de entregar**: os enigmas mudariam de lugar. Para aumentar, acrescente no fim.
+- Nível resolvido não guarda a partida (só `feitos`); reabre com a solução. Assim o salvamento não cresce com milhares de partidas.
+- `TUDO=1 npm test` faz em todos os enigmas as provas que `npm test` faz numa amostra.
 
 Não troque a solução de um nível já entregue: quem tem partida salva nele ficaria com um tabuleiro impossível. Acrescentar pista pode.
 

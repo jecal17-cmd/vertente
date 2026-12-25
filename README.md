@@ -14,7 +14,7 @@ Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa,
 2. Quando a água cai numa casa, ela escorre para toda vizinha (acima, abaixo, esquerda, direita) mais baixa, e dali continua descendo.
 3. A pista diz quantas casas ficam molhadas, contando a primeira.
 
-O protótipo tem 32 níveis em 4 capítulos (4×4, 5×5, 5×5 difícil e 6×6) e 60 desafios do dia. Nenhum nível exige chute. A dica mostra onde olhar, explica por que cada opção cai e só então preenche. Há também desfazer, anotações, som e salvamento automático no aparelho.
+O protótipo tem 4000 enigmas, mil em cada uma das 4 dificuldades (4×4, 5×5, 5×5 difícil e 6×6), e 60 desafios do dia. Os 8 primeiros de cada dificuldade formam a trilha que ensina; depois dela, a pessoa escolhe subir ou ficar. Nenhum enigma exige chute. A dica mostra onde olhar, explica por que cada opção cai e só então preenche. Há também desfazer, anotações, som e salvamento automático no aparelho.
 
 Na primeira partida, o jogo ensina jogando: 5 aulas básicas e 2 mais adiante (anotar e cruzar duas pistas). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
@@ -48,7 +48,9 @@ src/
   tema.css             cores e fontes
   regras.js            as regras do jogo, sem nada de tela
   visual.js            desenho e animação do tabuleiro (canvas)
-  niveis.js            níveis gerados; não edite à mão
+  niveis.js            trilha e desafios do dia, gerados; não edite à mão
+  enigmas.js           os outros enigmas de cada dificuldade, gerados; não edite à mão
+  acervo.js            endereço de cada enigma e leitura do formato compacto
   base.js              telas, partida, desfazer, salvamento
   tutorial.js          conduz as aulas
   logica.js            por que cada opção não serve: a dica e a prova de que não há chute
@@ -63,6 +65,7 @@ tools/
     niveis6x6.json     os 6×6 já prontos
   plano.mjs            medida de cada nível: casas prontas, raciocínio permitido, folga
   ajustar.mjs          escolhe as pistas que seguem o plano sem exigir chute
+  gerar_enigmas.mjs    completa cada dificuldade até mil enigmas
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
   testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida

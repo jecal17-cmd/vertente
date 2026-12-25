@@ -1,5 +1,6 @@
 // Telas, partida, salvamento, dica e desfazer. Igual nos três jogos: o que muda vem em `cfg` (ver jogo.js).
 import { criarAbertura } from "./abertura.js";
+import { BLOCO, criarAcervo } from "./acervo.js";
 import { comeco } from "./deducao.js";
 import { criarSom } from "./som.js";
 import { acharDica, destacar, encaixar, montarCasas, montarTeclas, pintarMotivos, rotularCasas } from "./tabuleiro.js";
@@ -9,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 const VAZIO = -1;
 
 export function iniciar(cfg) {
-  const { NIVEIS, DIARIOS, regras, Visual } = cfg;
+  const { DIARIOS, regras, Visual } = cfg, acervo = criarAcervo(cfg);
   const CHAVE = cfg.id + ":v1";
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0 };
@@ -29,17 +30,37 @@ export function iniciar(cfg) {
   // ---------- partida ----------
   const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const doDia = () => { const d = new Date(); return DIARIOS[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % DIARIOS.length]; };
-  const capitulo = (i) => cfg.capitulos.find((c) => i >= c.de && i <= c.ate);
+  const capitulo = (i) => cfg.capitulos[acervo.onde(i).c];
+
+  // ---------- o que vem depois ----------
+  const feito = (i) => !!dados.feitos["n" + i];
+  const quantosFeitos = (c) => { let q = 0; for (let k = acervo.quantos(c) - 1; k >= 0; k--) if (feito(acervo.indice(c, k))) q++; return q; };
+  // Primeiro por resolver no capítulo, da posição `de` em diante; se não houver, volta ao começo. -1: tudo resolvido.
+  function porResolver(c, de = 0, total = acervo.quantos(c)) {
+    for (let q = 0; q < total; q++) { const i = acervo.indice(c, (de + q) % total); if (!feito(i)) return i; }
+    return -1;
+  }
+  // A trilha leva de um capítulo ao outro; quem passa dela e escolhe continuar no capítulo fica nele até o fim.
+  function seguinte(i) {
+    const { c, k } = acervo.onde(i), ultimo = cfg.capitulos.length - 1;
+    if (k < acervo.trilha(c)) {
+      for (let q = c; q <= ultimo; q++) { const s = porResolver(q, q === c ? k + 1 : 0, acervo.trilha(q)); if (s >= 0) return s; }
+    }
+    for (let q = 0; q <= ultimo; q++) { const s = porResolver((c + q) % (ultimo + 1), q ? 0 : k + 1); if (s >= 0) return s; }
+    return -1;
+  }
+  const continuar = () => { const u = acervo.existe(dados.ultimo) ? dados.ultimo : 0; return feito(u) ? seguinte(u) : u; };
 
   function abrir(chave) {
     const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
-    const nivel = diario ? doDia() : NIVEIS[i];
-    const aulas = tutorial.pendentes(i);
+    const nivel = diario ? doDia() : acervo.nivel(i);
+    const aulas = tutorial.pendentes(diario ? -1 : Math.min(i, capitulo(i).ate));   // depois da trilha valem as aulas do capítulo todo
     if (aulas.length) {
-      const destino = diario ? "Jogar o desafio" : i ? `Jogar ${capitulo(i).nome} ${i - capitulo(i).de + 1}` : "Jogar o nível 1";
+      const destino = diario ? "Jogar o desafio" : i ? `Jogar ${acervo.nome(i)}` : "Jogar o nível 1";
       return tutorial.comecar(aulas, { texto: destino, pular: true, aoTerminar: () => abrir(chave) });
     }
-    const salvo = dados.partidas[chave];
+    // nível resolvido não guarda a partida: reabre com a solução
+    const salvo = dados.partidas[chave] ?? (dados.feitos[chave] ? { v: nivel.solucao.map((x) => (cfg.logica.dispensa(x) ? VAZIO : x)) } : undefined);
     const n2 = nivel.n ** 2;
     p = {
       chave, i, diario, nivel, sel: -1, foco: null, dica: null, anotar: false, passado: [],
@@ -53,7 +74,7 @@ export function iniciar(cfg) {
     montarCasas($("casas"), nivel, tocarCasa);
     montarTeclas($("teclas"), cfg.teclas(nivel.n), colocar);
     if (i === 0 && intocado()) p.foco = acharDica(cfg, nivel, p.v).foco;   // o primeiro nível já diz por onde começar
-    $("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
+    $("titulo").textContent = diario ? "Desafio do dia" : acervo.nome(i);
     ajustar();
     atualizar();
     ir("jogo");
@@ -109,17 +130,20 @@ export function iniciar(cfg) {
     atualizar();
     const nova = !dados.feitos[p.chave];
     dados.feitos[p.chave] = 1;
+    delete dados.partidas[p.chave];
     gravar();
     visual.vitoria();
     som.tocar("vitoria");
     avisar("Resolvido!");
-    const prox = p.diario ? -1 : p.i + 1;
-    const temProx = prox >= 0 && prox < NIVEIS.length;
-    $("fim-texto").textContent = p.diario ? "Amanhã tem outro." : temProx && capitulo(prox) !== capitulo(p.i)
-      ? `${capitulo(p.i).nome} completa. Próximo capítulo: ${capitulo(prox).nome}. ${capitulo(prox).texto}`
-      : temProx ? (nova ? cfg.textos.fim : "Mais uma vez resolvido.") : "Você chegou ao último nível.";
-    $("proximo").textContent = temProx ? "Próximo nível" : "Ver níveis";
-    $("proximo").onclick = () => { $("fim").close(); temProx ? abrir("n" + prox) : ir("niveis"); };
+    const prox = p.diario ? -1 : seguinte(p.i), c = p.diario ? -1 : acervo.onde(p.i).c;
+    const sobe = prox >= 0 && capitulo(prox) !== capitulo(p.i), fica = sobe ? porResolver(c, acervo.trilha(c)) : -1;
+    const conta = p.diario ? "" : `${capitulo(p.i).nome}: ${quantosFeitos(c)} de ${acervo.quantos(c)}.`;
+    $("fim-texto").textContent = p.diario ? "Amanhã tem outro." : prox < 0 ? "Você resolveu todos os enigmas do jogo!"
+      : sobe ? `${conta} Próxima dificuldade: ${capitulo(prox).nome}. ${capitulo(prox).texto}` : `${nova ? cfg.textos.fim : "Mais uma vez resolvido."} ${conta}`;
+    const botao = (id, i, texto) => { $(id).textContent = texto; $(id).onclick = () => { $("fim").close(); i >= 0 ? abrir("n" + i) : ir("niveis"); }; };
+    botao("proximo", prox, prox < 0 ? "Ver níveis" : sobe ? `Ir para ${acervo.nome(prox)}` : "Próximo nível");
+    botao("ficar", fica, fica < 0 ? "" : `Ficar: ${acervo.nome(fica)}`);
+    $("ficar").hidden = fica < 0;
     esperaFim = setTimeout(() => { if (location.hash === "#jogo") $("fim").showModal(); }, calmo ? 300 : 2600);
   }
 
@@ -193,7 +217,7 @@ export function iniciar(cfg) {
     const licao = !p.diario && cfg.licoes[p.i];
     const cumpridas = cfg.anota && !s.completo && !intocado() && Object.values(s.estados).every((e) => e === "ok");
     avisar(s.repetidas.size ? cfg.textos.repetida : (p.sel >= 0 && cfg.lerCasa(p.nivel, p.v, p.sel))
-      || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco : "")), s.repetidas.size > 0);
+      || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco + ["", " A que tem cadeado já vem pronta.", " As que têm cadeado já vêm prontas."][Math.min(2, p.nivel.dadas.length)] : "")), s.repetidas.size > 0);
   }
 
   let ultimoAviso = "";
@@ -241,36 +265,79 @@ export function iniciar(cfg) {
 
   // ---------- telas ----------
   function pintarInicio() {
-    const prox = NIVEIS.findIndex((_, i) => !dados.feitos["n" + i]);
-    const i = prox < 0 ? 0 : prox;
-    const c = capitulo(i);
+    const i = continuar();
     const novo = !tutorial.comecou();
-    $("jogar").innerHTML = novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
+    $("jogar").innerHTML = i < 0 ? "Rever os níveis" : novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${acervo.nome(i)}` : "Jogar";
     $("aprender-abrir").classList.toggle("novidade", !novo && tutorial.basicas.some((a) => dados.aulas[a.id] !== tutorial.FEITA));
-    $("jogar").onclick = () => { som.acordar(); abrir("n" + i); };
+    $("jogar").onclick = () => { som.acordar(); i < 0 ? ir("niveis") : abrir("n" + i); };
     $("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
     $("som").setAttribute("aria-pressed", dados.som);
     $("som").setAttribute("aria-label", dados.som ? "Som ligado" : "Som desligado");
   }
 
+  // Botões de `total` posições do capítulo `c`, a partir de `de`.
+  function bolas(c, de, total) {
+    let html = "";
+    for (let k = de; k < Math.min(de + total, acervo.quantos(c)); k++) {
+      const i = acervo.indice(c, k), ok = feito(i), salva = !ok && dados.partidas["n" + i], fixo = salva && acervo.nivel(i);
+      const meio = salva && salva.v.some((x, j) => x !== VAZIO && regras.editavel(fixo, j));
+      html += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${acervo.nome(i)}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${k + 1}</button>`;
+    }
+    return html;
+  }
+  const ligarBolas = (el) => el.querySelectorAll(".nivel").forEach((b) => { b.onclick = () => { som.acordar(); abrir("n" + b.dataset.i); }; });
+  // Posição em que a pessoa está no capítulo: o último aberto ou, se já resolvido, o próximo.
+  function posicao(c) {
+    const u = acervo.existe(dados.ultimo) ? acervo.onde(dados.ultimo) : { c: -1 };
+    const i = u.c !== c ? porResolver(c) : feito(dados.ultimo) ? porResolver(c, u.k + 1) : dados.ultimo;
+    return i < 0 ? 0 : acervo.onde(i).k;
+  }
+
+  const JANELA = 8;                                         // quantos aparecem em cada capítulo, sem abrir a lista inteira
   function pintarNiveis() {
-    $("lista").innerHTML = cfg.capitulos.map((c) => {
-      let feitos = 0, bolas = "";
-      for (let i = c.de; i <= c.ate; i++) {
-        const ok = dados.feitos["n" + i], meio = !ok && dados.partidas["n" + i]?.v.some((x, j) => x !== VAZIO && regras.editavel(NIVEIS[i], j));
-        feitos += ok ? 1 : 0;
-        bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
-      }
-      return `<section><header><h2>${c.nome}</h2><span>${feitos} de ${c.ate - c.de + 1}</span></header><p>${c.texto}</p><div class="bolas">${bolas}</div></section>`;
+    $("lista").innerHTML = cfg.capitulos.map((cap, c) => {
+      const feitos = quantosFeitos(c), total = acervo.quantos(c);
+      return `<section><header><h2>${cap.nome}</h2><span>${feitos} de ${total}</span></header><div class="barra"><i style="width:${feitos && Math.max(2, (100 * feitos) / total)}%"></i></div><p>${cap.texto}</p>`
+        + `<div class="bolas">${bolas(c, Math.floor(posicao(c) / JANELA) * JANELA, JANELA)}</div><button class="botao todos" data-c="${c}">Ver todos os ${total}</button></section>`;
     }).join("");
-    $("lista").querySelectorAll(".nivel").forEach((b) => { b.onclick = () => { som.acordar(); abrir("n" + b.dataset.i); }; });
+    ligarBolas($("lista"));
+    $("lista").querySelectorAll(".todos").forEach((b) => { b.onclick = () => { aberto = null; abrirBloco(+b.dataset.c); }; });
+  }
+
+  // Todos os enigmas de um capítulo, em blocos de 50.
+  let aberto = null;                                        // { c, b }: capítulo e bloco à mostra
+  function abrirBloco(c, k = posicao(c)) {
+    aberto = { c, b: Math.floor(k / BLOCO) };
+    ir("enigmas");
+  }
+  function pintarEnigmas() {
+    aberto ??= { c: acervo.onde(Math.max(0, continuar())).c, b: 0 };
+    const { c, b } = aberto, total = acervo.quantos(c), blocos = Math.ceil(total / BLOCO);
+    $("enigmas-nome").textContent = cfg.capitulos[c].nome;
+    $("bloco").innerHTML = Array.from({ length: blocos }, (_, q) => {
+      const de = q * BLOCO, ate = Math.min(de + BLOCO, total);
+      let ok = 0;
+      for (let k = de; k < ate; k++) if (feito(acervo.indice(c, k))) ok++;
+      return `<option value="${q}">${de + 1} a ${ate}${ok ? (ok === ate - de ? " ✓" : ` (${ok} de ${ate - de})`) : ""}</option>`;
+    }).join("");
+    $("bloco").value = b;
+    $("bloco-antes").disabled = b === 0;
+    $("bloco-depois").disabled = b === blocos - 1;
+    $("grade").innerHTML = bolas(c, b * BLOCO, BLOCO);
+    ligarBolas($("grade"));
+  }
+  const mudarBloco = (b) => { aberto.b = b; pintarEnigmas(); $("enigmas").scrollTop = 0; };
+  // Ao sair da partida: quem veio da lista completa volta para o bloco em que estava.
+  function sairDoJogo() {
+    const { c, k } = p && !p.diario ? acervo.onde(p.i) : { c: 0, k: 0 };
+    if (k >= acervo.trilha(c)) abrirBloco(c, k); else ir("niveis");
   }
 
   // Lista de aulas: as básicas primeiro, depois as que o jogo traz mais adiante.
   function pintarAprender() {
     const item = (a) => {
-      const feita = dados.aulas[a.id] === tutorial.FEITA, c = a.antes ? capitulo(a.antes) : null;
-      return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${c ? `<em>${c.nome} ${a.antes - c.de + 1}</em>` : ""}</span></button>`;
+      const feita = dados.aulas[a.id] === tutorial.FEITA, quando = a.antes ? acervo.nome(a.antes) : "";
+      return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${quando && `<em>${quando}</em>`}</span></button>`;
     };
     const depois = cfg.AULAS.filter((a) => a.antes);
     $("aulas").innerHTML = `<section><h2>O básico</h2>${tutorial.basicas.map(item).join("")}</section>`
@@ -286,18 +353,19 @@ export function iniciar(cfg) {
     });
   }
 
-  const TELAS = ["inicio", "niveis", "jogo", "aula", "aprender"];
+  const TELAS = ["inicio", "niveis", "enigmas", "jogo", "aula", "aprender"];
   function ir(tela) {
     if (location.hash !== "#" + tela) location.hash = tela; else mostrar();
   }
   function mostrar() {
     let tela = location.hash.slice(1);
     if (!TELAS.includes(tela) || (tela === "aula" && !tutorial.ativo())) tela = "inicio";
-    if (tela === "jogo" && !p) return abrir("n" + Math.min(dados.ultimo, NIVEIS.length - 1));
+    if (tela === "jogo" && !p) return abrir("n" + (acervo.existe(dados.ultimo) ? dados.ultimo : 0));
     document.body.dataset.tela = tela;
     for (const t of TELAS) $(t).hidden = t !== tela;
     if (tela === "inicio") pintarInicio();
     if (tela === "niveis") pintarNiveis();
+    if (tela === "enigmas") pintarEnigmas();
     if (tela === "aprender") pintarAprender();
     if (tela === "aula") requestAnimationFrame(tutorial.ajustar);
     if (tela === "jogo") requestAnimationFrame(ajustar); else { clearTimeout(esperaFim); clearTimeout(esperaAjuda); }
@@ -309,6 +377,10 @@ export function iniciar(cfg) {
   const abertura = criarAbertura($("vida"), cfg.cena, calmo);
   $("dia").onclick = () => { som.acordar(); abrir("d" + hoje()); };
   $("ver-niveis").onclick = () => ir("niveis");
+  $("jogo-voltar").onclick = sairDoJogo;
+  $("bloco").onchange = () => mudarBloco(+$("bloco").value);
+  $("bloco-antes").onclick = () => mudarBloco(aberto.b - 1);
+  $("bloco-depois").onclick = () => mudarBloco(aberto.b + 1);
   $("som").onclick = () => { dados.som = !dados.som; gravar(); pintarInicio(); som.acordar(); som.tocar("tocar", 3); };
   document.querySelectorAll("[data-ir]").forEach((b) => { b.onclick = () => { b.closest("dialog")?.close(); ir(b.dataset.ir); }; });
   document.querySelectorAll("[data-regras]").forEach((b) => { b.onclick = mostrarRegras; });
@@ -342,7 +414,8 @@ export function iniciar(cfg) {
     const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
     if (janela) janela.close();
     else if (tela === "jogo" && p.dica) $("fechar-dica").click();
-    else if (tela === "jogo") ir("niveis");
+    else if (tela === "jogo") sairDoJogo();
+    else if (tela === "enigmas") ir("niveis");
     else if (tela === "aula") tutorial.sair();
     else if (tela === "niveis" || tela === "aprender") ir("inicio");
     else return;

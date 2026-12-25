@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { AULAS } from "../src/aulas.js";
+import { ler } from "../src/acervo.js";
+import { ENIGMAS } from "../src/enigmas.js";
 import { NIVEIS } from "../src/niveis.js";
 
 const [APK, ANTERIOR] = process.argv.slice(2);
@@ -206,6 +208,24 @@ await js("document.querySelector('#jogo [data-regras]').click()"); await ate(asy
 voltar(); await ate(async () => (await janela()) === "", "Voltar fechar a janela");
 voltar(); await ate(async () => (await tela()) === "niveis", "Voltar ir para os níveis");
 await espera(400); foto("7-niveis");
+// lista completa de um capítulo: abre o enigma 1000, resolve e volta para o mesmo bloco
+await tocarAte("#lista .todos", async () => (await tela()) === "enigmas", "abrir a lista completa");
+await js("(()=>{const s=document.getElementById('bloco');s.value=s.options.length-1;s.dispatchEvent(new Event('change'))})()");
+await ate(() => js("[...document.querySelectorAll('#grade .nivel')].pop().textContent === '1000'"), "o último bloco aparecer");
+await espera(400); foto("8-enigmas");
+await js("[...document.querySelectorAll('#grade .nivel')].pop().click()");
+await espera(600);
+if ((await tela()) === "aula") await js("document.getElementById('aula-pular').click()");
+await ate(async () => (await tela()) === "jogo" && (await js("document.getElementById('titulo').textContent")).endsWith(" 1000"), "abrir o enigma 1000");
+const { n: lado, casas: letras } = ENIGMAS[0], ultimo = ler(lado, letras.slice(-lado * lado));
+for (const [j, x] of ultimo.solucao.entries()) if (!ultimo.dadas.includes(j) && !(appId.endsWith("cobertura") && x === 0)) await jogar([j, x]);
+await ate(async () => (await janela()) === "fim", "o enigma 1000 ser resolvido", 8);
+assert.equal((await guardado()).feitos.n1999, 1);
+foto("9-enigma-1000");
+voltar(); await ate(async () => (await janela()) === "", "Voltar fechar o aviso de fim");
+voltar(); await ate(async () => (await tela()) === "enigmas" && (await js("document.getElementById('bloco').value")) === "19", "Voltar para o bloco de onde saiu");
+voltar(); await ate(async () => (await tela()) === "niveis", "Voltar para os níveis");
+passo("lista completa e enigma 1000");
 voltar(); await ate(async () => (await tela()) === "inicio", "Voltar ir para o início");
 voltar(); await ate(emSegundoPlano, "Voltar sair do app");
 passo("botão Voltar em todas as telas");

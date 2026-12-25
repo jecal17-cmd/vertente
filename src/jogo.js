@@ -2,6 +2,7 @@
 import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
 import { cena } from "./cena.js";
+import { ENIGMAS } from "./enigmas.js";
 import * as logica from "./logica.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
@@ -11,7 +12,7 @@ const fontes = Promise.all(["900 30px 'Nunito Variable'", "400 30px 'Young Serif
 
 iniciar({
   id: "vertente",
-  NIVEIS, DIARIOS, AULAS, regras, logica, Visual, cena,
+  NIVEIS, ENIGMAS, DIARIOS, AULAS, regras, logica, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: true,
   capitulos: [
@@ -31,7 +32,7 @@ iniciar({
     24: "Seis alturas. Comece perto das casas prontas e das pistas 1.",
   },
   textos: {
-    comeco: "Toque numa casa vazia e escolha a altura. As que têm cadeado já vêm prontas.",
+    comeco: "Toque numa casa vazia e escolha a altura.",
     repetida: "Altura repetida na linha ou na coluna.",
     fixa: "Esta casa não muda.",
     fim: "O terreno está certo e a água correu como devia.",

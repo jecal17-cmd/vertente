@@ -7,9 +7,9 @@
 //   largura, aperto, folga    em até `aperto` momentos pode haver menos de `largura` casas decidíveis; para isso
 //                             entram até `folga` pistas a mais
 //   pistas, alta              acima disso, há pistas demais ou pistas altas demais
-import { molhar } from "../src/regras.js";
+import { valorDaPista } from "../src/regras.js";
 
-export const pistaDe = ({ n, solucao }, j) => molhar(n, solucao, j).size;
+export const pistaDe = ({ n, solucao }, j) => valorDaPista(n, solucao, j);
 export const simpatia = (p) => (p === 1 ? 9 : -p);          // pista 1 é a mais fácil de ler; as altas exigem mais conta
 export const podeDar = () => true;
 
@@ -22,3 +22,7 @@ export const planoNivel = (i) => ({
   largura: 2, aperto: [0, 0, 1, 1, 2, 3, 4, 5][i % 8], folga: 2,
 });
 export const planoDiario = ({ n }) => ({ ...base(n), dadas: n === 6 ? 5 : 2, teto: 4, treina: 4, comPista: 0.42, largura: 2, aperto: 3, folga: 2 });
+
+// Para tools/gerar_enigmas.mjs: nota máxima de um enigma (0 é o plano à risca) e como sortear uma solução.
+export const LIMITE = 1;
+export const novaSolucao = (n, { latino }) => latino().map((x) => x + 1);

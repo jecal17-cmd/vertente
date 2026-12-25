@@ -37,17 +37,30 @@ body[data-tela=inicio] .pano::after{opacity:0}
 svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #som[aria-pressed=true] .mudo,#som[aria-pressed=false] .onda{display:none}
 
-#niveis,#aprender{overflow-y:auto}
+#niveis,#enigmas,#aprender{overflow-y:auto}
 #lista{display:grid;gap:14px;padding:14px 0 24px}
 #lista section{background:var(--cartao);border-radius:var(--raio);padding:16px}
 #lista header{display:flex;justify-content:space-between;align-items:baseline}
 #lista h2{font:var(--peso-titulo) 21px/1.2 var(--fonte-titulo)}
 #lista header span{font-weight:700;color:var(--tinta2)}
-#lista p{margin:4px 0 14px;color:var(--tinta2)}
+#lista p{margin:0 0 12px;color:var(--tinta2)}
 .bolas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .nivel{height:54px;border-radius:14px;font-weight:700;font-size:19px;background:var(--casa);border:2px solid transparent}
 .nivel.meio{border-color:var(--acento)}
 .nivel.ok{background:var(--feito);color:var(--feito-tinta)}
+.barra{height:8px;border-radius:4px;background:var(--trilho);overflow:hidden;margin:10px 0 8px}
+.barra i{display:block;height:100%;border-radius:4px;background:var(--feito)}
+#lista .todos{width:100%;min-height:48px;margin-top:10px;font-size:16px;background:none;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--trilho)}
+.paginas{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-gap:8px;margin:10px 0 12px;flex:none}
+.redondo:disabled{opacity:.35}
+.escolha{position:relative}
+.escolha::after{content:"";position:absolute;right:18px;top:19px;width:8px;height:8px;border:solid var(--tinta);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
+#bloco{width:100%;height:48px;border:0;border-radius:24px;padding:0 40px;background:var(--cartao);color:var(--tinta);font:700 17px/1 var(--fonte);text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none}
+#bloco:focus{outline:0}
+#bloco:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+#bloco option{background:var(--dialogo);color:var(--tinta)}
+#grade{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:var(--cartao);border-radius:var(--raio);padding:10px;margin-bottom:14px;flex:none}
+#grade .nivel{height:48px;font-size:17px}
 
 #aulas{display:grid;gap:14px;padding:14px 0}
 #aulas section{background:var(--cartao);border-radius:var(--raio);padding:14px 12px 8px}

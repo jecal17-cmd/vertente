@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { ler } from "../src/acervo.js";
+import { ENIGMAS } from "../src/enigmas.js";
 import { DIARIOS, NIVEIS } from "../src/niveis.js";
 import { conferir, estadoPista, linhaColuna, molhar, vizinhas, VAZIO } from "../src/regras.js";
 
@@ -52,7 +54,9 @@ test("repetição na linha é apontada nas duas casas", () => {
   assert.deepEqual([...conferir({ n: 3, pistas: {} }, v).repetidas], [0, 2]);
 });
 
-const TODOS = [...NIVEIS.map((v, i) => [`nível ${i + 1}`, v]), ...DIARIOS.map((v, i) => [`diário ${i + 1}`, v])];
+// Enigmas depois da trilha: um a cada 25 (todos, com TUDO=1). As outras provas deles estão em enigmas.test.mjs.
+const ENIGMA = ENIGMAS.flatMap(({ n, casas }, c) => casas.match(new RegExp(`.{${n * n}}`, "g")).map((t, q) => [`capítulo ${c + 1}, enigma ${q + 9}`, t, n])).filter((_, q) => process.env.TUDO || q % 25 === 7).map(([nome, t, n]) => [nome, ler(n, t)]);
+const TODOS = [...NIVEIS.map((v, i) => [`nível ${i + 1}`, v]), ...DIARIOS.map((v, i) => [`diário ${i + 1}`, v]), ...ENIGMA];
 
 test("toda solução gravada passa nas regras", () => {
   for (const [nome, nivel] of TODOS) assert.ok(conferir(nivel, nivel.solucao).ok, nome);
