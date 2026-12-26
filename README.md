@@ -18,6 +18,8 @@ O protótipo tem 4000 enigmas, mil em cada uma das 4 dificuldades (4×4, 5×5, 5
 
 Na primeira partida, o jogo ensina jogando: 5 aulas básicas e 2 mais adiante (anotar e cruzar duas pistas). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
+O jogo abre com a vinheta da Bentevi Apps, a mesma dos outros apps da casa: inteira na primeira abertura do dia, curta nas outras; um toque pula. A música é própria (viola dedilhada e flauta) e traz o som do lugar: riacho e pássaros, com um bem-te-vi ao longe. Os volumes ficam em **Ajustes**, e **Mais jogos** mostra os outros jogos da casa.
+
 ## Jogar agora
 
 **No Android:** baixe [vertente.apk](https://github.com/jecal17-cmd/vertente/raw/apk/vertente.apk) pelo celular e abra. Detalhes em [docs/android.md](docs/android.md).
@@ -57,7 +59,11 @@ src/
   deducao.js           parte comum da lógica
   tabuleiro.js         casas, teclas e escolha da dica, usados pela partida e pelo tutorial
   abertura.js          liga a cena ao cenário da tela inicial
-  quadro.js som.js estilo.css
+  vinheta.js           abertura Bentevi Apps (vinheta-motor.js é o motor de todos os apps da casa)
+  jogos.js             painel "Mais jogos"
+  som.js               toques, música com som ambiente e volumes
+  marca.css            cores e letra da marca Bentevi
+  quadro.js estilo.css
 tools/
   montar.mjs           junta tudo em dist/index.html (ou em www/, para o app)
   gerar_niveis.py      gera e gradua os níveis
@@ -66,6 +72,7 @@ tools/
   plano.mjs            medida de cada nível: casas prontas, raciocínio permitido, folga
   ajustar.mjs          escolhe as pistas que seguem o plano sem exigir chute
   gerar_enigmas.mjs    completa cada dificuldade até mil enigmas
+  trilha.py            compõe a música e o som ambiente
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
   testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida

@@ -10,7 +10,8 @@
 <link rel="icon" href="{{ICONE}}">
 <link rel="stylesheet" href="app.css">
 </head>
-<body data-tela="inicio">
+<body data-tela="inicio" class="abrindo">
+<div id="vinheta" role="img" aria-label="Bentevi Apps. Toque para pular"><div class="vn-dentro"><div class="vn-palco"></div><div class="wm"><span>Ben</span><span class="y">te</span><span>vi</span><i></i></div><div class="wsub">apps</div><p>Toque para pular</p></div></div>
 <div class="pano" aria-hidden="true"><canvas id="vida"></canvas></div>
 
 <main id="inicio" class="tela">
@@ -20,8 +21,9 @@
     <div class="par"><button id="dia" class="botao">Desafio do dia</button><button id="ver-niveis" class="botao">Níveis</button></div>
     <div class="par">
       <button id="aprender-abrir" class="botao" data-ir="aprender">Como jogar</button>
-      <button id="som" class="botao" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><path class="onda" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.300a8 8 0 0 1 0 11.400"/><path class="mudo" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+      <button class="botao" data-ir="ajustes">Ajustes</button>
     </div>
+    <button class="assina" data-ir="jogos" aria-label="Um jogo Bentevi Apps. Ver mais jogos"><span class="passaro"><img src="{{PASSARO}}" alt=""></span><span class="nome wm">Ben<span class="y">te</span>vi<small>apps</small></span><span class="mais"><span class="amostra"></span>Mais jogos</span></button>
   </div>
 </main>
 
@@ -44,6 +46,27 @@
   <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Como jogar</h1><span></span></div>
   <div id="aulas"></div>
   <button class="botao" data-regras>Regras em resumo</button>
+</main>
+
+<main id="ajustes" class="tela" hidden>
+  <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Ajustes</h1><span></span></div>
+  <section class="cartao">
+    <label class="volume"><b>Sons</b><output id="vsom-n"></output><input id="vsom" type="range" min="0" max="100" step="5"></label>
+    <label class="volume"><b>Música e ambiente</b><output id="vmus-n"></output><input id="vmus" type="range" min="0" max="100" step="5"></label>
+  </section>
+  <section class="cartao sobre">
+    <div class="assina selo"><span class="passaro"><img src="{{PASSARO}}" alt=""></span><span class="nome wm">Ben<span class="y">te</span>vi<small>apps</small></span></div>
+    <p>{{NOME}} é um jogo da Bentevi Apps, jogos e apps com cara de Brasil.</p>
+    <a class="botao" href="https://www.instagram.com/benteviapps/" target="_blank" rel="noopener">@benteviapps no Instagram</a>
+    <button class="botao" data-ir="jogos">Mais jogos</button>
+    <p class="miudo">Versão {{VERSAO}}. Arte gerada com inteligência artificial (Gemini) e recortada para o jogo. Música e sons feitos por código. O canto do bem-te-vi é uma gravação real.</p>
+  </section>
+</main>
+
+<main id="jogos" class="tela" hidden>
+  <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Mais jogos</h1><span></span></div>
+  <p class="intro">Outros jogos feitos pela Bentevi Apps.</p>
+  <div id="vitrine-jogos"></div>
 </main>
 
 <main id="aula" class="tela" hidden>

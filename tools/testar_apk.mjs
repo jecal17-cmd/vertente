@@ -79,7 +79,7 @@ const voltar = () => sh("input keyevent 4");
 const emSegundoPlano = () => !sh("dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'").includes(PACOTE);
 
 const guardado = () => js(`JSON.parse(localStorage.getItem(${JSON.stringify(appId.split(".").pop() + ":v1")}))`);
-const carregar = () => ate(() => js("!!document.getElementById('jogar')?.onclick"), "o jogo iniciar");
+const carregar = () => ate(() => js("!!document.getElementById('jogar')?.onclick && !document.getElementById('vinheta')"), "a vinheta acabar e o jogo iniciar");
 const { solucao, dadas } = NIVEIS[0];
 // as casas que hoje já vêm prontas ficam por último: na versão anterior talvez precisem ser preenchidas, na nova o toque não muda nada
 const jogadas = solucao.map((x, j) => [j, x]).filter(([, x]) => !(appId.endsWith("cobertura") && x === 0)).sort((a, b) => dadas.includes(a[0]) - dadas.includes(b[0]));
@@ -133,6 +133,18 @@ console.log(`  tela inicial visível em ${((Date.now() - inicio) / 1000).toFixed
 await espera(1500);
 foto("1-inicio");
 passo("abre em modo avião");
+
+// vinheta: finge que é a primeira abertura do dia, confere que ela toca e pula com o botão Voltar
+await js(`(()=>{const k=${JSON.stringify(appId.split(".").pop() + ":v1")},d=JSON.parse(localStorage.getItem(k));delete d.vinheta;localStorage.setItem(k,JSON.stringify(d));location.reload()})()`);
+await ate(() => js("Number(document.querySelectorAll('#vinheta .vn-palco img').length) > 0 && !!document.getElementById('jogar').onclick"), "a vinheta aparecer");
+await espera(700); foto("0-vinheta");
+voltar(); await ate(() => js("!document.getElementById('vinheta')"), "Voltar pular a vinheta", 3);
+assert.ok(!emSegundoPlano(), "o Voltar da vinheta não pode sair do app");
+await espera(4000); console.log("  música e ambiente:", (await js("document.body.dataset.musica")) ?? "sem saída de áudio neste emulador");
+await tocarAte(".assina", async () => (await tela()) === "jogos", "abrir Mais jogos");
+await espera(500); foto("0-mais-jogos");
+voltar(); await ate(async () => (await tela()) === "inicio", "Voltar sair de Mais jogos");
+passo("vinheta Bentevi Apps e Mais jogos");
 
 // tutorial: o primeiro toque é de verdade; o resto vai pelo roteiro das aulas
 await tocarAte("#jogar", async () => (await tela()) === "aula", "o toque em Começar abrir o tutorial");

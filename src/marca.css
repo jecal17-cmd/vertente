@@ -1,0 +1,27 @@
+/* Marca Bentevi Apps (guia: feira-viva/docs/marca/identidade-visual-bentevi-apps.md). Igual nos três jogos.
+   O jogo mantém as próprias cores; a marca só aparece na vinheta, na assinatura do início e em Sobre. */
+@font-face{font-family:"Baloo Bentevi";src:url("../assets/fontes/bentevi.woff2") format("woff2");font-weight:800}
+:root{--bv-creme:#fff6d9;--bv-verde:#1d4a3f;--bv-ouro:#e0a800;--bv-amarelo:#f7c51e;--bv-musgo:#557a6e;--bv-fonte:"Baloo Bentevi","Trebuchet MS",sans-serif}
+
+#vinheta{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:var(--bv-creme);display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .5s}
+#vinheta.saindo{opacity:0;pointer-events:none}
+.vn-dentro{display:flex;flex-direction:column;align-items:center;text-align:center}
+#vinheta .wm{position:relative;margin-top:10px;font:800 clamp(44px,13vw,64px)/1 var(--bv-fonte);letter-spacing:-1px;color:var(--bv-verde)}
+#vinheta .wm span{display:inline-block;opacity:0}
+.wm .y{color:var(--bv-ouro)}
+#vinheta .wm i{position:absolute;left:4%;right:4%;bottom:-6px;height:7px;border-radius:7px;background:var(--bv-amarelo);transform-origin:left;transform:scaleX(0)}
+#vinheta .wsub{margin-top:16px;font:800 15px/1 var(--bv-fonte);letter-spacing:6px;text-indent:6px;text-transform:uppercase;color:var(--bv-musgo);opacity:0}
+#vinheta p{margin-top:26px;font-size:14px;font-weight:600;color:var(--bv-musgo)}
+body.abrindo #inicio *{animation-play-state:paused!important}
+
+/* assinatura: cartão creme com o pássaro, o nome e a porta para os outros jogos */
+.assina{display:grid;grid-template-columns:auto 1fr auto;align-items:center;width:100%;min-height:56px;padding:4px 14px 4px 6px;border-radius:var(--raio);background:var(--bv-creme);color:var(--bv-verde);text-align:left}
+button.assina:active{transform:scale(.98)}
+.assina.selo{width:auto;padding-right:20px;box-shadow:0 0 0 1px rgb(29 74 63/.12)}
+.passaro{width:48px;height:48px;border-radius:50%;background:var(--bv-amarelo);overflow:hidden;display:block}
+.passaro img{display:block;width:40px;margin:0 0 0 3px}
+.assina .nome{padding-left:10px;font:800 21px/1 var(--bv-fonte)}
+.assina .nome small{display:block;margin-top:2px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--bv-musgo)}
+.assina .mais{font-weight:700;font-size:14px;text-align:right}
+.amostra{display:flex;justify-content:flex-end;margin-bottom:3px}
+.amostra img{width:22px;height:22px;border-radius:6px;margin-left:4px}

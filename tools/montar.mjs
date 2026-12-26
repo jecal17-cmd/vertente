@@ -11,15 +11,17 @@ const APP = process.argv.includes("--app"), SAIDA = APP ? "www" : "dist";
 const opcoes = {
   entryPoints: { app: APP ? "src/android.js" : "src/jogo.js", estilo: "src/tudo.css" },
   bundle: true, write: false, outdir: "dist", charset: "utf8", format: "iife", target: "chrome80",
-  loader: { ".webp": "dataurl", ".jpg": "dataurl", ".png": "dataurl", ".woff2": "dataurl" },
+  loader: { ".webp": "dataurl", ".jpg": "dataurl", ".png": "dataurl", ".woff2": "dataurl", ".ogg": "dataurl", ".mp3": "dataurl" },
 };
 
 async function gravar(saida) {
   const js = saida.outputFiles.find((f) => f.path.endsWith("app.js")).text;
   const css = saida.outputFiles.find((f) => f.path.endsWith("estilo.css")).text;
   const icone = "data:image/png;base64," + (await readFile("assets/icone-192.png")).toString("base64");
+  const passaro = "data:image/webp;base64," + (await readFile("assets/bentevi/assinatura.webp")).toString("base64");
+  const VERSAO = JSON.parse(await readFile("package.json", "utf8")).version;
   let html = await readFile("index.html", "utf8");
-  const trocas = { ...TEXTOS, ICONE: icone, REGRAS: TEXTOS.REGRAS.map((r) => `<li>${r}</li>`).join("") };
+  const trocas = { ...TEXTOS, ICONE: icone, PASSARO: passaro, VERSAO, REGRAS: TEXTOS.REGRAS.map((r) => `<li>${r}</li>`).join("") };
   html = html.replace(/\{\{(\w+)\}\}/g, (_, k) => trocas[k]);
   html = html.replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${css}</style>`);
   html = html.replace('<script src="app.js"></script>', () => `<script>\n${js.replaceAll("</script", "<\\/script")}</script>`);

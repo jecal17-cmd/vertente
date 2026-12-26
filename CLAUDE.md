@@ -28,7 +28,11 @@ Ao terminar uma mudança, explique em português simples o que mudou e diga o co
 - `src/tabuleiro.js`: casas, teclas, encaixe e escolha da dica, usados pela partida e pelo tutorial.
 - `src/cena.js`: o que se mexe na tela inicial, nas coordenadas do cenário (900 × 1600). `src/abertura.js` cuida da escala.
 - `src/base.js`: tudo que é igual nos três jogos (Vertente, Cobertura e Correnteza). O que varia entra pelo objeto `cfg` montado em `src/jogo.js`.
-- `base.js`, `acervo.js`, `deducao.js`, `tutorial.js`, `tabuleiro.js`, `abertura.js`, `quadro.js`, `som.js`, `estilo.css`, `android.js`, `index.html`, `tools/montar.mjs`, `tools/ajustar.mjs`, `tools/gerar_enigmas.mjs`, `tools/testar_apk.mjs`, `tests/logica.test.mjs` e `tests/enigmas.test.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
+- `base.js`, `acervo.js`, `deducao.js`, `tutorial.js`, `tabuleiro.js`, `abertura.js`, `quadro.js`, `som.js`, `vinheta.js`, `vinheta-motor.js`, `jogos.js`, `estilo.css`, `marca.css`, `tudo.css`, `android.js`, `index.html`, `tools/montar.mjs`, `tools/ajustar.mjs`, `tools/gerar_enigmas.mjs`, `tools/trilha.py`, `tools/testar_apk.mjs`, `tests/logica.test.mjs`, `tests/enigmas.test.mjs` e `tests/marca.test.mjs` são cópias idênticas nos três repositórios. Ao corrigir um, avise que os outros dois precisam da mesma correção.
+- `src/vinheta.js`: abertura com a vinheta Bentevi Apps, com as regras dos outros apps: inteira na primeira abertura do dia (`dados.vinheta`), 1,5 s nas outras, toque ou Voltar pula, `?intro=0` não mostra. `src/vinheta-motor.js` é cópia de `feira-viva/docs/arte/vinheta/vinheta-motor.js`: não mude aqui.
+- `src/jogos.js`: painel "Mais jogos". O mesmo conteúdo está na Quitanda Zen e na Rota (feira-viva), no Bentevi e no Lume. Ao mudar a situação de um jogo, mude em todos. **O Ler Brincando não recebe o painel**, por causa do público infantil.
+- `src/som.js`: toques sintetizados, música em loop (`assets/musica.ogg`, feita por `python3 tools/trilha.py vertente assets/musica.ogg`) e o canto da vinheta. Volumes `vSom` e `vMus` em `dados`, de 0 a 1.
+- `src/marca.css`: a marca Bentevi (guia em `feira-viva/docs/marca/`). O logotipo fica sempre sobre creme, sem trocar as cores. É "Bentevi Apps", nunca "Bentevi Games".
 - `src/android.js`: só entra no app Android. Trata o botão Voltar e repete cada gravação no armazenamento nativo, porque o localStorage do Android demora a ir para o disco.
 - `src/niveis.js` é gerado e guarda a trilha (os 8 primeiros de cada capítulo) e os desafios do dia. Para mudar níveis, altere `tools/gerar_niveis.py` e rode `python3 tools/gerar_niveis.py src/niveis.js tools/niveis6x6.json && node tools/ajustar.mjs` (precisa de Python com numpy). O segundo comando escolhe as pistas e as casas prontas de cada nível seguindo `tools/plano.mjs`.
 - `src/enigmas.js` é gerado por `node tools/gerar_enigmas.mjs`: completa cada capítulo até 1000, com a mesma régua de `tools/plano.mjs`. `src/acervo.js` traduz índice em capítulo e posição (trilha: 0 a 31; enigmas: 1000 × (capítulo + 1) + posição, contando de 0) e lê o formato compacto, uma letra por casa.
@@ -43,7 +47,7 @@ Formato de um nível: `n` (tamanho), `pistas` (casa: valor), `solucao`, `dadas` 
 ## Convenções
 
 - Nomes, comentários e textos em português. JavaScript puro, sem framework.
-- Cores e fontes só em `src/tema.css`; textos de tela só em `src/textos.js`, `src/jogo.js` e `src/aulas.js`; os motivos das dicas, em `src/logica.js` e `src/tabuleiro.js`.
+- Cores e fontes do jogo só em `src/tema.css`; as da marca, em `src/marca.css`; textos de tela só em `src/textos.js`, `src/jogo.js` e `src/aulas.js`; os motivos das dicas, em `src/logica.js` e `src/tabuleiro.js`.
 - Respeite `calmo` (pessoa que pediu menos movimento): tudo precisa ser legível parado.
 - Alvos de toque com 44 px ou mais. A tela precisa caber em 360 × 640.
 - O código precisa rodar no Chrome 80 (Android antigo). Evite `gap` em flex e funções de JavaScript mais novas que isso; o esbuild só converte a sintaxe.

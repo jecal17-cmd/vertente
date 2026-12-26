@@ -2,9 +2,11 @@
 import { criarAbertura } from "./abertura.js";
 import { BLOCO, criarAcervo } from "./acervo.js";
 import { comeco } from "./deducao.js";
+import { amostra, lista } from "./jogos.js";
 import { criarSom } from "./som.js";
 import { acharDica, destacar, encaixar, montarCasas, montarTeclas, pintarMotivos, rotularCasas } from "./tabuleiro.js";
 import { criarTutorial } from "./tutorial.js";
+import { criarVinheta } from "./vinheta.js";
 
 const $ = (id) => document.getElementById(id);
 const VAZIO = -1;
@@ -13,16 +15,20 @@ export function iniciar(cfg) {
   const { DIARIOS, regras, Visual } = cfg, acervo = criarAcervo(cfg);
   const CHAVE = cfg.id + ":v1";
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0 };
+  let dados = { feitos: {}, partidas: {}, ultimo: 0 };
   try { dados = { ...dados, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") }; } catch { /* sem armazenamento: joga sem salvar */ }
   // Quem já resolveu algum nível numa versão sem tutorial não é obrigado a passar por ele (2 = dispensada).
   dados.aulas ??= Object.keys(dados.feitos).length ? Object.fromEntries(cfg.AULAS.filter((a) => a.antes === 0).map((a) => [a.id, 2])) : {};
+  // Até a 0.4 havia só ligar e desligar (som); quem estava no mudo continua no mudo.
+  dados.vSom ??= dados.som === false ? 0 : 1;
+  dados.vMus ??= dados.som === false ? 0 : 1;
+  delete dados.som;
   const gravar = () => {
     const valor = JSON.stringify(dados);
     try { localStorage.setItem(CHAVE, valor); } catch { /* idem */ }
     dispatchEvent(new CustomEvent("gravou", { detail: { chave: CHAVE, valor } }));
   };
-  const som = criarSom(cfg.sons, () => dados.som);
+  const som = criarSom(cfg.sons, dados);
 
   let p = null;            // partida atual
   let visual = null, demo = null, rolando = 0, esperaFim = 0, esperaAjuda = 0;
@@ -233,7 +239,7 @@ export function iniciar(cfg) {
       const tela = document.body.dataset.tela;
       if (tela === "jogo" && visual) visual.quadro(t / 1000);
       if (tela === "aula") tutorial.quadro(t / 1000);
-      if (tela === "inicio") abertura(t / 1000);
+      if (tela === "inicio" && !vinheta.ativa()) abertura(t / 1000);
       if (demo && $("regras").open) demo.passo(t / 1000);
     }
     rolando = requestAnimationFrame(laco);
@@ -271,8 +277,20 @@ export function iniciar(cfg) {
     $("aprender-abrir").classList.toggle("novidade", !novo && tutorial.basicas.some((a) => dados.aulas[a.id] !== tutorial.FEITA));
     $("jogar").onclick = () => { som.acordar(); i < 0 ? ir("niveis") : abrir("n" + i); };
     $("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
-    $("som").setAttribute("aria-pressed", dados.som);
-    $("som").setAttribute("aria-label", dados.som ? "Som ligado" : "Som desligado");
+  }
+
+  // ---------- ajustes ----------
+  function pintarAjustes() {
+    for (const k of ["vSom", "vMus"]) {
+      const id = k.toLowerCase(), v = Math.round(dados[k] * 100);
+      $(id).value = v;
+      $(id + "-n").textContent = v ? v + "%" : "Desligado";
+    }
+  }
+  function mudarVolume(k) {
+    dados[k] = +$(k.toLowerCase()).value / 100;
+    pintarAjustes();
+    som.ajustar();
   }
 
   // Botões de `total` posições do capítulo `c`, a partir de `de`.
@@ -353,7 +371,7 @@ export function iniciar(cfg) {
     });
   }
 
-  const TELAS = ["inicio", "niveis", "enigmas", "jogo", "aula", "aprender"];
+  const TELAS = ["inicio", "niveis", "enigmas", "jogo", "aula", "aprender", "ajustes", "jogos"];
   function ir(tela) {
     if (location.hash !== "#" + tela) location.hash = tela; else mostrar();
   }
@@ -367,6 +385,7 @@ export function iniciar(cfg) {
     if (tela === "niveis") pintarNiveis();
     if (tela === "enigmas") pintarEnigmas();
     if (tela === "aprender") pintarAprender();
+    if (tela === "ajustes") pintarAjustes();
     if (tela === "aula") requestAnimationFrame(tutorial.ajustar);
     if (tela === "jogo") requestAnimationFrame(ajustar); else { clearTimeout(esperaFim); clearTimeout(esperaAjuda); }
     $(tela).scrollTop = 0;
@@ -381,7 +400,14 @@ export function iniciar(cfg) {
   $("bloco").onchange = () => mudarBloco(+$("bloco").value);
   $("bloco-antes").onclick = () => mudarBloco(aberto.b - 1);
   $("bloco-depois").onclick = () => mudarBloco(aberto.b + 1);
-  $("som").onclick = () => { dados.som = !dados.som; gravar(); pintarInicio(); som.acordar(); som.tocar("tocar", 3); };
+  for (const k of ["vSom", "vMus"]) {
+    const barra = $(k.toLowerCase());
+    barra.oninput = () => mudarVolume(k);
+    barra.onchange = () => { gravar(); if (k === "vSom") som.tocar("tocar", 3); };
+  }
+  document.querySelector(".amostra").innerHTML = amostra(cfg.id);
+  $("vitrine-jogos").innerHTML = lista(cfg.id);
+  addEventListener("pointerup", som.acordar);              // o navegador só libera som depois de um toque
   document.querySelectorAll("[data-ir]").forEach((b) => { b.onclick = () => { b.closest("dialog")?.close(); ir(b.dataset.ir); }; });
   document.querySelectorAll("[data-regras]").forEach((b) => { b.onclick = mostrarRegras; });
   document.querySelectorAll("[data-fechar]").forEach((b) => { b.onclick = () => b.closest("dialog").close(); });
@@ -412,17 +438,25 @@ export function iniciar(cfg) {
   // Botão Voltar do Android (ver android.js): fecha a janela aberta ou sobe uma tela; no início, deixa o app sair.
   addEventListener("voltar", (e) => {
     const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
-    if (janela) janela.close();
+    if (vinheta.ativa()) vinheta.pular();
+    else if (janela) janela.close();
     else if (tela === "jogo" && p.dica) $("fechar-dica").click();
     else if (tela === "jogo") sairDoJogo();
     else if (tela === "enigmas") ir("niveis");
     else if (tela === "aula") tutorial.sair();
-    else if (tela === "niveis" || tela === "aprender") ir("inicio");
+    else if (["niveis", "aprender", "ajustes", "jogos"].includes(tela)) ir("inicio");
     else return;
     e.preventDefault();
   });
   addEventListener("hashchange", mostrar);
   new ResizeObserver(ajustar).observe($("palco"));
+
+  const curta = dados.vinheta === hoje();
+  dados.vinheta = hoje();
+  gravar();
+  som.acordar();
+  const vinheta = criarVinheta({ el: $("vinheta"), curta, calmo, som, aoTerminar: som.liberarMusica });
+  if (!vinheta.ativa()) som.liberarMusica();
 
   cfg.pronto.then(() => { mostrar(); rolando ||= requestAnimationFrame(laco); });
 }
