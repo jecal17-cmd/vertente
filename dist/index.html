@@ -2324,7 +2324,7 @@ button.assina:active {
         depois(canto + (calmo ? 2 : 3.3), fim);
       }
     }
-    return { ativa: () => ativa, pular: fim };
+    return { ativa: () => ativa, naTela: () => el.isConnected, pular: fim };
   }
 
   // src/base.js
@@ -2847,7 +2847,7 @@ button.assina:active {
     });
     addEventListener("voltar", (e) => {
       const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
-      if (vinheta.ativa()) vinheta.pular();
+      if (vinheta.naTela()) vinheta.pular();
       else if (janela) janela.close();
       else if (tela === "jogo" && p.dica) $2("fechar-dica").click();
       else if (tela === "jogo") sairDoJogo();

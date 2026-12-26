@@ -135,10 +135,14 @@ foto("1-inicio");
 passo("abre em modo avião");
 
 // vinheta: finge que é a primeira abertura do dia, confere que ela toca e pula com o botão Voltar
-await js(`(()=>{const k=${JSON.stringify(appId.split(".").pop() + ":v1")},d=JSON.parse(localStorage.getItem(k));delete d.vinheta;localStorage.setItem(k,JSON.stringify(d));location.reload()})()`);
-await ate(() => js("Number(document.querySelectorAll('#vinheta .vn-palco img').length) > 0 && !!document.getElementById('jogar').onclick"), "a vinheta aparecer");
-await espera(700); foto("0-vinheta");
-voltar(); await ate(() => js("!document.getElementById('vinheta')"), "Voltar pular a vinheta", 3);
+// (duas vezes: a foto demora no emulador, e a vinheta poderia acabar antes do Voltar)
+const vinhetaInteira = async () => {
+  await js(`(()=>{const k=${JSON.stringify(appId.split(".").pop() + ":v1")},d=JSON.parse(localStorage.getItem(k));delete d.vinheta;localStorage.setItem(k,JSON.stringify(d));location.reload()})()`);
+  await ate(() => js("Number(document.querySelectorAll('#vinheta .vn-palco img').length) > 0 && !!document.getElementById('jogar').onclick"), "a vinheta aparecer");
+};
+await vinhetaInteira(); await espera(700); foto("0-vinheta");
+await ate(() => js("!document.getElementById('vinheta')"), "a vinheta terminar sozinha");
+await vinhetaInteira(); voltar(); await ate(() => js("!document.getElementById('vinheta')"), "Voltar pular a vinheta", 3);
 assert.ok(!emSegundoPlano(), "o Voltar da vinheta não pode sair do app");
 await espera(4000); console.log("  música e ambiente:", (await js("document.body.dataset.musica")) ?? "sem saída de áudio neste emulador");
 await tocarAte(".assina", async () => (await tela()) === "jogos", "abrir Mais jogos");

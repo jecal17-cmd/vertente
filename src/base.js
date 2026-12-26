@@ -438,7 +438,7 @@ export function iniciar(cfg) {
   // Botão Voltar do Android (ver android.js): fecha a janela aberta ou sobe uma tela; no início, deixa o app sair.
   addEventListener("voltar", (e) => {
     const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
-    if (vinheta.ativa()) vinheta.pular();
+    if (vinheta.naTela()) vinheta.pular();
     else if (janela) janela.close();
     else if (tela === "jogo" && p.dica) $("fechar-dica").click();
     else if (tela === "jogo") sairDoJogo();

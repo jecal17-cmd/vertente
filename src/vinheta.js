@@ -33,5 +33,6 @@ export function criarVinheta({ el, curta, calmo, som, aoTerminar }) {
       depois(canto + (calmo ? 2 : 3.3), fim);
     }
   }
-  return { ativa: () => ativa, pular: fim };
+  // naTela vai até o fim do esmaecer: quem aperta Voltar no último instante pula a vinheta, não sai do jogo
+  return { ativa: () => ativa, naTela: () => el.isConnected, pular: fim };
 }
