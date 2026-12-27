@@ -1,0 +1,4 @@
+Primeira versão de teste da Vertente.
+• 4.000 enigmas em quatro dificuldades: Nascente, Encosta, Serra e Cordilheira, de 4×4 a 6×6.
+• Aulas dentro do jogo, desafio do dia e dicas que explicam o porquê.
+Conte o que achou: em que nível parou e o que não ficou claro?

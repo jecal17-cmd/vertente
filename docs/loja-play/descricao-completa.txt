@@ -1,0 +1,22 @@
+A água cai, escorre para as casas mais baixas e conta quantas molhou. Com esse número, você descobre a altura de cada pedaço do terreno.
+
+Vertente é um quebra-cabeça de dedução para quem gosta de sudoku e quer uma regra nova. O tabuleiro é uma encosta em terraços, e a pista é a própria água.
+
+COMO FUNCIONA
+• Preencha o terreno com alturas, sem repetir na linha nem na coluna.
+• A água que cai numa casa desce para toda vizinha mais baixa, em cadeia.
+• A pista diz quantas casas ficam molhadas, contando a primeira.
+• Toque numa casa e veja a água correr no relevo que você montou.
+
+SEM CHUTE
+Todo tabuleiro tem uma única solução, e sempre há uma casa que dá para decidir pelo que está à vista. Se travar, a Dica mostra qual é e explica o porquê, em vez de só dar a resposta.
+
+O QUE TEM NO JOGO
+• 4.000 enigmas em quatro dificuldades: Nascente, Encosta, Serra e Cordilheira, de 4×4 a 6×6.
+• Um desafio novo todo dia.
+• Aulas curtas dentro do jogo: você aprende jogando.
+• Desfazer, anotar e apagar à vontade, sem cronômetro e sem vidas.
+• Funciona sem internet e não pede cadastro.
+• Música e ambiente próprios, com volumes separados.
+
+Um jogo brasileiro da Bentevi Apps.

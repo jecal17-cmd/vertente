@@ -28,11 +28,9 @@ Se o teste falhar, o APK anterior continua no lugar e as telas da falha vão par
 
 O fluxo gera também o AAB assinado quando o repositório tem os quatro *secrets*, os mesmos nomes usados no Ler Brincando: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD` (Settings → Secrets and variables → Actions). O arquivo sai no pacote da execução, como `vertente-play-N.aab`.
 
-Crie a chave de upload no seu computador e guarde o arquivo e a senha com cópia de segurança. Ela nunca vai para o repositório:
+A chave de upload é uma só para Vertente, Cobertura e Correnteza. Ela fica no computador do Jean (`Documentos/Bentevi-chaves/bentevi-jogos-upload.jks`), com cópia de segurança, e nunca vai para o repositório.
 
-```bash
-keytool -genkeypair -v -keystore vertente-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
-```
+Textos, imagens e respostas da Play Console: [loja-play/LEIAME.md](loja-play/LEIAME.md).
 
 A chave `android/app/teste.keystore` é pública de propósito e só assina o APK de teste. Não a use na Play.
 

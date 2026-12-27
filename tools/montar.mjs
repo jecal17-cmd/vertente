@@ -19,9 +19,10 @@ async function gravar(saida) {
   const css = saida.outputFiles.find((f) => f.path.endsWith("estilo.css")).text;
   const icone = "data:image/png;base64," + (await readFile("assets/icone-192.png")).toString("base64");
   const passaro = "data:image/webp;base64," + (await readFile("assets/bentevi/assinatura.webp")).toString("base64");
-  const VERSAO = JSON.parse(await readFile("package.json", "utf8")).version;
+  const { name, version: VERSAO } = JSON.parse(await readFile("package.json", "utf8"));
+  const PRIVACIDADE = `https://github.com/jecal17-cmd/${name}/blob/main/PRIVACIDADE.md`;
   let html = await readFile("index.html", "utf8");
-  const trocas = { ...TEXTOS, ICONE: icone, PASSARO: passaro, VERSAO, REGRAS: TEXTOS.REGRAS.map((r) => `<li>${r}</li>`).join("") };
+  const trocas = { ...TEXTOS, ICONE: icone, PASSARO: passaro, VERSAO, PRIVACIDADE, REGRAS: TEXTOS.REGRAS.map((r) => `<li>${r}</li>`).join("") };
   html = html.replace(/\{\{(\w+)\}\}/g, (_, k) => trocas[k]);
   html = html.replace('<link rel="stylesheet" href="app.css">', () => `<style>\n${css}</style>`);
   html = html.replace('<script src="app.js"></script>', () => `<script>\n${js.replaceAll("</script", "<\\/script")}</script>`);
