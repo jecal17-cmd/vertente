@@ -27,6 +27,15 @@ As capturas são telas reais do jogo, com título por cima.
 | Classificação | Jogo; "não" para violência, medo, sexo, linguagem, drogas, apostas, interação entre pessoas, localização e compras |
 | Notícias, saúde, finanças, governo | Não |
 | Categoria e contato | Quebra-cabeça; jecal17@gmail.com |
+| Comerciante (UE) | Sim, herda o status da conta |
+| Recursos gerados com IA | Todos rotulados (ícone, destaque e capturas): a arte veio do Gemini |
+
+## Teste fechado (faixa Alpha)
+
+- Testadores: lista de e-mails **Testadores Iniciais**; feedback em jecal17@gmail.com
+- Países: todos (178)
+- [Painel do app](https://play.google.com/console/u/0/developers/7783785564022970789/app/4974241416665784301/app-dashboard)
+- Falta enviar o AAB (`vertente-play-N.aab`, no pacote da execução do fluxo App Android) e mandar para revisão
 
 ## Quando entrarem os anúncios
 
